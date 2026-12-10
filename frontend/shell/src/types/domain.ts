@@ -185,10 +185,33 @@ export interface CandidateMatchPreview {
   reasons: string[];
 }
 
+/** 后端挂载模块描述（来自 GET /api/common/modules） */
+export interface MountedBackendModule {
+  id: string;
+  name: string;
+  owner: string;
+  branch: string;
+  apiPrefix: string;
+  mode: string;
+  summary: string;
+}
+
+/** 平台壳后端连接态 */
+export interface BackendRuntimeMeta {
+  mode: 'LIVE_API' | 'MOCK_FALLBACK';
+  healthy: boolean;
+  databaseStatus: string;
+  mountedModules: MountedBackendModule[];
+  tokenPresent: boolean;
+  permissions: PermissionCode[];
+  lastTraceId?: string;
+}
+
 /** 权限检查与运行时上下文（传给所有挂载模块） */
 export interface ShellRuntimeContext {
   currentUser: User;
   db: MockDatabase;
+  backend: BackendRuntimeMeta;
   hasPermission: (perm: PermissionCode) => boolean;
   navigate: (routeId: string) => void;
   notify: (msg: string, tone?: 'info' | 'success' | 'error') => void;
@@ -220,8 +243,14 @@ export interface ShellRuntimeContext {
       decision: 'TO_CONFIRM' | 'TERMINATE',
       note: string
     ) => ActionResult;
-    adminToggleService: (serviceId: string) => ActionResult;
-    adminAddService: (input: Omit<ServiceItem, 'serviceId' | 'isActive'>) => ActionResult;
+    adminToggleService: (serviceId: string) => ActionResult | Promise<ActionResult>;
+    adminAddService: (
+      input: Omit<ServiceItem, 'serviceId' | 'isActive'>
+    ) => ActionResult | Promise<ActionResult>;
+    adminToggleUserStatus: (userId: string) => Promise<ActionResult>;
+    loginWithPassword: (account: string, password: string) => Promise<ActionResult>;
+    probeBackend403: () => Promise<ActionResult>;
+    refreshFromBackend: () => Promise<void>;
     resetDemoData: () => void;
   };
 }

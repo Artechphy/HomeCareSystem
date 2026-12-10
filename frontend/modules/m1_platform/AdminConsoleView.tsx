@@ -12,10 +12,10 @@ export function AdminConsoleView({ ctx }: { ctx: ShellRuntimeContext }) {
 
   const exceptionCount = db.workOrders.filter((w) => w.status === 'EXCEPTION').length;
 
-  const handleAddService = (e: React.FormEvent) => {
+  const handleAddService = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    const res = actions.adminAddService({
+    const res = await actions.adminAddService({
       category,
       name: name.trim(),
       defaultDurationMin: duration,
@@ -124,8 +124,8 @@ export function AdminConsoleView({ ctx }: { ctx: ShellRuntimeContext }) {
                       <button
                         type="button"
                         className={`btn btn-sm ${s.isActive ? '' : 'btn-primary'}`}
-                        onClick={() => {
-                          const res = actions.adminToggleService(s.serviceId);
+                        onClick={async () => {
+                          const res = await actions.adminToggleService(s.serviceId);
                           notify(res.message, res.ok ? 'success' : 'error');
                         }}
                       >
@@ -216,8 +216,56 @@ export function AdminConsoleView({ ctx }: { ctx: ShellRuntimeContext }) {
 
       <div className="card">
         <div className="card-head">
+          <h2>三方账号状态管控（M1 维护 · 实时生效）</h2>
+          <span className="badge badge-brand">
+            {ctx.backend.mode === 'LIVE_API'
+              ? `PG16 实时持久化 · TraceId ${ctx.backend.lastTraceId ?? '-'}`
+              : '本地 Mock 模式'}
+          </span>
+        </div>
+        <div className="table-wrapper" tabIndex={0} role="region" aria-labelledby="cap-admin-users">
+          <table className="data-table">
+            <caption id="cap-admin-users">三方账号状态管理表</caption>
+            <thead>
+              <tr>
+                <th scope="col">用户 ID</th>
+                <th scope="col">姓名 / 角色</th>
+                <th scope="col">联系电话</th>
+                <th scope="col">当前状态与操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {db.users.map((u) => (
+                <tr key={u.userId}>
+                  <th scope="row" className="mono">{u.userId}</th>
+                  <td>
+                    <strong>{u.name}</strong>{' '}
+                    <span className="badge badge-neutral">{u.role}</span>
+                  </td>
+                  <td className="mono">{u.phone}</td>
+                  <td>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${u.status === 'ACTIVE' ? '' : 'btn-primary'}`}
+                      onClick={async () => {
+                        const res = await actions.adminToggleUserStatus(u.userId);
+                        notify(res.message, res.ok ? 'success' : 'error');
+                      }}
+                    >
+                      {u.status === 'ACTIVE' ? 'ACTIVE（点此暂停）' : 'PAUSED（点此恢复）'}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="card-head">
           <h2>三方角色与资源权限矩阵（RBAC 鉴权基线）</h2>
-          <span className="badge badge-neutral">路由守卫 + 操作级权限拦截，非仅隐藏按钮</span>
+          <span className="badge badge-neutral">路由守卫 + 服务端注解双层拦截，非仅隐藏按钮</span>
         </div>
         <div className="table-wrapper" tabIndex={0} role="region" aria-labelledby="cap-rbac">
           <table className="data-table">

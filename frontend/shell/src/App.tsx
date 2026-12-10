@@ -114,8 +114,13 @@ function ShellFrame({
 
   const mobileTabs = authorizedRoutes.filter((r) => r.id !== 'm1-data-model').slice(0, 4);
 
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [loginAccount, setLoginAccount] = useState('U-ADMIN-01');
+  const [loginPassword, setLoginPassword] = useState('HomeCare@2026');
+  const [loginBusy, setLoginBusy] = useState(false);
+
   const handleRoleSwitch = (role: RoleCode) => {
-    switchUserByRole(role);
+    void switchUserByRole(role);
     // 切换至老人端时，默认引导进入大字关怀体验（用户可随时在工具条切回标准）
     if (role === 'ELDER' && a11yMode === 'standard') {
       onChangeA11yMode('care-large');
@@ -123,21 +128,52 @@ function ShellFrame({
     ctx.navigate(defaultRouteForRole(role));
   };
 
+  const handleManualLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginBusy(true);
+    const res = await ctx.actions.loginWithPassword(loginAccount, loginPassword);
+    setLoginBusy(false);
+    if (res.ok) {
+      setLoginOpen(false);
+      const targetUser = ctx.db.users.find(
+        (u) => u.userId === loginAccount.trim() || u.phone === loginAccount.trim()
+      );
+      if (targetUser) {
+        ctx.navigate(defaultRouteForRole(targetUser.role));
+      }
+    }
+    ctx.notify(res.message, res.ok ? 'success' : 'error');
+  };
+
   const renderUnauthorized = () => (
     <section className="card" role="alert">
-      <span className="badge badge-danger">403 Forbidden · 路由级 RBAC 拦截</span>
+      <span className="badge badge-danger">403 Forbidden · 路由级 + 后端双层 RBAC 拦截</span>
       <h1 style={{ marginTop: '0.65rem' }}>当前角色无权访问「{currentRoute.label}」</h1>
       <p className="page-subtitle" style={{ marginBottom: '1rem' }}>
         当前会话角色为 <strong className="mono">{ctx.currentUser.role}</strong>，该视图仅允许{' '}
         <strong className="mono">{currentRoute.allowedRoles.join(' / ')}</strong> 访问。本界面演示平台框架不依赖“仅隐藏前端按钮”实现权限控制。
       </p>
-      <button
-        type="button"
-        className="btn btn-primary"
-        onClick={() => ctx.navigate(defaultRouteForRole(ctx.currentUser.role))}
-      >
-        返回我的合法工作入口
-      </button>
+      <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => ctx.navigate(defaultRouteForRole(ctx.currentUser.role))}
+        >
+          返回我的合法工作入口
+        </button>
+        {ctx.backend.mode === 'LIVE_API' && (
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={async () => {
+              const res = await ctx.actions.probeBackend403();
+              ctx.notify(res.message, res.ok ? 'info' : 'error');
+            }}
+          >
+            实测后端接口 403 拦截
+          </button>
+        )}
+      </div>
     </section>
   );
 
@@ -227,7 +263,9 @@ function ShellFrame({
           <div>
             <div className="brand-title">安居照护 · 居家养老服务平台</div>
             <div className="brand-sub">
-              政务适老化风格样张 · M1 平台框架 &amp; 8 类对象 Mock 数据视图
+              {ctx.backend.mode === 'LIVE_API'
+                ? `Spring Boot 3 + PG16 实时联调中 · 数据库 ${ctx.backend.databaseStatus} · 已挂载 ${ctx.backend.mountedModules.length} 个后端模块`
+                : '政务适老化风格样张 · 本地 Mock 离线模式（未连接 8080 后端）'}
             </div>
           </div>
         </div>
@@ -271,6 +309,15 @@ function ShellFrame({
           >
             <Accessibility size={16} aria-hidden="true" />
             关怀工具条
+          </button>
+
+          <button
+            type="button"
+            className="topbar-ghost-btn"
+            onClick={() => setLoginOpen(true)}
+          >
+            <Lock size={16} aria-hidden="true" />
+            {ctx.backend.mode === 'LIVE_API' ? 'JWT 实名登录' : '账号登录'}
           </button>
 
           <button
@@ -358,7 +405,11 @@ function ShellFrame({
         <div className="shell-body">
           <aside className="sidebar" aria-label="模块导航与角色账号切换">
             <div>
-              <p className="nav-section-title">当前登录态（Mock 会话）</p>
+              <p className="nav-section-title">
+                {ctx.backend.mode === 'LIVE_API'
+                  ? '当前登录态（Spring Boot JWT）'
+                  : '当前登录态（Mock 会话）'}
+              </p>
               <div
                 style={{
                   padding: '0.7rem 0.8rem',
@@ -456,6 +507,41 @@ function ShellFrame({
         <ArrowUp size={18} aria-hidden="true" />
         回顶部
       </button>
+
+      <ModalDialog
+        open={loginOpen}
+        title="三方统一身份登录（BCrypt + JWT）"
+        onClose={() => setLoginOpen(false)}
+      >
+        <form className="form-grid" onSubmit={handleManualLogin}>
+          <p className="field-hint" style={{ margin: 0 }}>
+            支持输入账号 ID（如 <code className="mono">U-ELDER-01</code>、<code className="mono">U-WORKER-01</code>、<code className="mono">U-ADMIN-01</code>）或手机号，演示种子默认密码 <code className="mono">HomeCare@2026</code>。
+          </p>
+          <div className="field">
+            <label htmlFor="login-account">用户 ID 或手机号</label>
+            <input
+              id="login-account"
+              type="text"
+              required
+              value={loginAccount}
+              onChange={(e) => setLoginAccount(e.target.value)}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="login-password">登录密码</label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              value={loginPassword}
+              onChange={(e) => setLoginPassword(e.target.value)}
+            />
+          </div>
+          <button type="submit" className="btn btn-primary btn-full" disabled={loginBusy}>
+            {loginBusy ? '正在校验凭证...' : '登录并签发 JWT'}
+          </button>
+        </form>
+      </ModalDialog>
 
       {/* T/NIFA 27-2023 适老化规范：用带「我知道了」按钮的模态弹窗替代自动消失的 Toast */}
       <ModalDialog

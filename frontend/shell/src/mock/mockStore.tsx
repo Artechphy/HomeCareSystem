@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { ApiClientError, getAuthToken, m1Api, setAuthToken } from '../api/client';
 import type {
   ActionResult,
+  BackendRuntimeMeta,
   CandidateMatchPreview,
   MockDatabase,
   PermissionCode,
@@ -13,6 +15,7 @@ import type {
 import { INITIAL_MOCK_DB, ROLE_PERMISSIONS } from './seedData';
 
 const STORAGE_KEY = 'home_care_m1_mock_db_v1';
+const DEMO_PASSWORD = 'HomeCare@2026';
 
 function toMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(':').map(Number);
@@ -49,8 +52,8 @@ interface MockShellProviderProps {
 
 interface InternalStoreValue {
   ctx: ShellRuntimeContext;
-  switchUserByRole: (role: RoleCode) => void;
-  switchUserById: (userId: string) => void;
+  switchUserByRole: (role: RoleCode) => Promise<void>;
+  switchUserById: (userId: string) => Promise<void>;
   activeRoute: string;
 }
 
@@ -64,6 +67,15 @@ export function MockShellProvider({
 }: MockShellProviderProps) {
   const [db, setDb] = useState<MockDatabase>(() => loadInitialDb());
   const [currentUserId, setCurrentUserId] = useState<string>('U-ELDER-01');
+  const [liveUser, setLiveUser] = useState<User | null>(null);
+  const [backend, setBackend] = useState<BackendRuntimeMeta>({
+    mode: 'MOCK_FALLBACK',
+    healthy: false,
+    databaseStatus: 'DISCONNECTED',
+    mountedModules: [],
+    tokenPresent: Boolean(getAuthToken()),
+    permissions: ROLE_PERMISSIONS.ELDER,
+  });
 
   useEffect(() => {
     try {
@@ -73,35 +85,164 @@ export function MockShellProvider({
     }
   }, [db]);
 
+  const syncLiveCatalogAndUsers = useCallback(async (role: RoleCode, user: User) => {
+    const svcRes = await m1Api.fetchServices();
+    let liveUsers: User[] | null = null;
+    if (role === 'ADMIN') {
+      const usersRes = await m1Api.fetchUsers();
+      liveUsers = usersRes.data.items;
+    }
+    setDb((prev) => ({
+      ...prev,
+      serviceItems: svcRes.data.items,
+      users: liveUsers
+        ? liveUsers
+        : prev.users.map((u) => (u.userId === user.userId ? { ...u, ...user } : u)),
+    }));
+    setBackend((prev) => ({ ...prev, lastTraceId: svcRes.traceId }));
+  }, []);
+
+  const applyAuthenticatedSession = useCallback(
+    async (user: User, permissions: PermissionCode[], traceId?: string) => {
+      setLiveUser(user);
+      setCurrentUserId(user.userId);
+      setBackend((prev) => ({
+        ...prev,
+        mode: 'LIVE_API',
+        healthy: true,
+        tokenPresent: true,
+        permissions,
+        lastTraceId: traceId ?? prev.lastTraceId,
+      }));
+      await syncLiveCatalogAndUsers(user.role, user);
+    },
+    [syncLiveCatalogAndUsers]
+  );
+
+  const loginWithPassword = useCallback(
+    async (account: string, password: string): Promise<ActionResult> => {
+      try {
+        const res = await m1Api.login(account.trim(), password);
+        setAuthToken(res.data.token);
+        await applyAuthenticatedSession(res.data.user, res.data.permissions, res.traceId);
+        return {
+          ok: true,
+          message: `已通过 Spring Boot + PG16 验密登录：${res.data.user.name}（${res.data.user.role}，TraceId: ${res.traceId}）。`,
+        };
+      } catch (err) {
+        if (err instanceof ApiClientError) {
+          return {
+            ok: false,
+            code: String(err.code),
+            message: `登录失败（HTTP ${err.httpStatus} / code=${err.code}）：${err.message}`,
+          };
+        }
+        return {
+          ok: false,
+          code: 'NETWORK',
+          message: '无法连接后端服务（127.0.0.1:8080），当前可继续在本地 Mock 模式体验。',
+        };
+      }
+    },
+    [applyAuthenticatedSession]
+  );
+
+  const refreshFromBackend = useCallback(async () => {
+    try {
+      const [healthRes, modulesRes] = await Promise.all([
+        m1Api.checkHealth(),
+        m1Api.fetchModules(),
+      ]);
+      const healthy = healthRes.data.application === 'UP' && healthRes.data.database === 'UP';
+      setBackend((prev) => ({
+        ...prev,
+        mode: healthy ? 'LIVE_API' : 'MOCK_FALLBACK',
+        healthy,
+        databaseStatus: healthRes.data.database,
+        mountedModules: modulesRes.data,
+        lastTraceId: healthRes.traceId,
+      }));
+      if (!healthy) return;
+
+      if (getAuthToken()) {
+        try {
+          const meRes = await m1Api.fetchMe();
+          await applyAuthenticatedSession(meRes.data.user, meRes.data.permissions, meRes.traceId);
+          return;
+        } catch {
+          setAuthToken(null);
+        }
+      }
+
+      const demoRes = await m1Api.login('U-ELDER-01', DEMO_PASSWORD);
+      setAuthToken(demoRes.data.token);
+      await applyAuthenticatedSession(demoRes.data.user, demoRes.data.permissions, demoRes.traceId);
+    } catch {
+      setBackend((prev) => ({
+        ...prev,
+        mode: 'MOCK_FALLBACK',
+        healthy: false,
+        databaseStatus: 'OFFLINE',
+      }));
+    }
+  }, [applyAuthenticatedSession]);
+
+  useEffect(() => {
+    void refreshFromBackend();
+  }, [refreshFromBackend]);
+
   const currentUser: User = useMemo(() => {
+    if (backend.mode === 'LIVE_API' && liveUser && liveUser.userId === currentUserId) {
+      return liveUser;
+    }
     return db.users.find((u) => u.userId === currentUserId) ?? db.users[0];
-  }, [db.users, currentUserId]);
+  }, [backend.mode, currentUserId, db.users, liveUser]);
 
   const hasPermission = useCallback(
-    (perm: PermissionCode) => ROLE_PERMISSIONS[currentUser.role].includes(perm),
-    [currentUser.role]
+    (perm: PermissionCode) => {
+      if (backend.mode === 'LIVE_API') {
+        return backend.permissions.includes(perm);
+      }
+      return ROLE_PERMISSIONS[currentUser.role].includes(perm);
+    },
+    [backend.mode, backend.permissions, currentUser.role]
   );
 
   const switchUserByRole = useCallback(
-    (role: RoleCode) => {
-      const target = db.users.find((u) => u.role === role);
-      if (target) {
-        setCurrentUserId(target.userId);
-        onNotify(`已切换身份：${target.name}（${role}）`, 'info');
+    async (role: RoleCode) => {
+      const target =
+        db.users.find((u) => u.role === role) ??
+        INITIAL_MOCK_DB.users.find((u) => u.role === role);
+      if (!target) return;
+      if (backend.mode === 'LIVE_API') {
+        const res = await loginWithPassword(target.userId, DEMO_PASSWORD);
+        if (!res.ok) {
+          onNotify(res.message, 'error');
+        }
+        return;
       }
+      setCurrentUserId(target.userId);
+      onNotify(`已切换身份：${target.name}（${role}）`, 'info');
     },
-    [db.users, onNotify]
+    [backend.mode, db.users, loginWithPassword, onNotify]
   );
 
   const switchUserById = useCallback(
-    (userId: string) => {
+    async (userId: string) => {
+      if (backend.mode === 'LIVE_API') {
+        const res = await loginWithPassword(userId, DEMO_PASSWORD);
+        if (!res.ok) {
+          onNotify(res.message, 'error');
+        }
+        return;
+      }
       const target = db.users.find((u) => u.userId === userId);
       if (target) {
         setCurrentUserId(target.userId);
         onNotify(`已切换账号：${target.name}`, 'info');
       }
     },
-    [db.users, onNotify]
+    [backend.mode, db.users, loginWithPassword, onNotify]
   );
 
   const previewMatch = useCallback(
@@ -673,9 +814,38 @@ export function MockShellProvider({
   );
 
   const adminToggleService = useCallback(
-    (serviceId: string): ActionResult => {
+    async (serviceId: string): Promise<ActionResult> => {
       if (!hasPermission('m1:service:write')) {
         return { ok: false, code: '403', message: '权限拒绝：仅平台管理员可维护服务项目目录。' };
+      }
+      const existing = db.serviceItems.find((s) => s.serviceId === serviceId);
+      if (!existing) {
+        return { ok: false, code: '11004', message: `未找到服务项目 ${serviceId}。` };
+      }
+      if (backend.mode === 'LIVE_API') {
+        try {
+          const res = await m1Api.updateServiceStatus(serviceId, !existing.isActive);
+          setDb((prev) => ({
+            ...prev,
+            serviceItems: prev.serviceItems.map((s) =>
+              s.serviceId === serviceId ? res.data : s
+            ),
+          }));
+          setBackend((prev) => ({ ...prev, lastTraceId: res.traceId }));
+          return {
+            ok: true,
+            message: `已持久化更新服务项目 ${serviceId} 为「${res.data.isActive ? '上架' : '下架'}」（PostgreSQL 16 已落库，TraceId: ${res.traceId}）。`,
+          };
+        } catch (err) {
+          if (err instanceof ApiClientError) {
+            return {
+              ok: false,
+              code: String(err.code),
+              message: `后端拒绝操作（HTTP ${err.httpStatus} / code=${err.code}）：${err.message}`,
+            };
+          }
+          return { ok: false, code: 'NETWORK', message: '调用后端服务上下架接口失败。' };
+        }
       }
       setDb((prev) => ({
         ...prev,
@@ -685,13 +855,36 @@ export function MockShellProvider({
       }));
       return { ok: true, message: `已更新服务项目 ${serviceId} 的上架状态（老人端大厅同步生效）。` };
     },
-    [hasPermission]
+    [backend.mode, db.serviceItems, hasPermission]
   );
 
   const adminAddService = useCallback(
-    (input: Omit<ServiceItem, 'serviceId' | 'isActive'>): ActionResult => {
+    async (input: Omit<ServiceItem, 'serviceId' | 'isActive'>): Promise<ActionResult> => {
       if (!hasPermission('m1:service:write')) {
         return { ok: false, code: '403', message: '权限拒绝：仅平台管理员可新增服务项目。' };
+      }
+      if (backend.mode === 'LIVE_API') {
+        try {
+          const res = await m1Api.createService(input);
+          setDb((prev) => ({
+            ...prev,
+            serviceItems: [...prev.serviceItems, res.data],
+          }));
+          setBackend((prev) => ({ ...prev, lastTraceId: res.traceId }));
+          return {
+            ok: true,
+            message: `已持久化新增服务项目「${res.data.name}」（${res.data.serviceId}，PostgreSQL 16 已落库，TraceId: ${res.traceId}）。`,
+          };
+        } catch (err) {
+          if (err instanceof ApiClientError) {
+            return {
+              ok: false,
+              code: String(err.code),
+              message: `后端校验拒绝（HTTP ${err.httpStatus} / code=${err.code}）：${err.message}`,
+            };
+          }
+          return { ok: false, code: 'NETWORK', message: '调用后端新增服务接口失败。' };
+        }
       }
       const serviceId = `SVC-${String(db.serviceItems.length + 1).padStart(2, '0')}`;
       setDb((prev) => ({
@@ -700,8 +893,76 @@ export function MockShellProvider({
       }));
       return { ok: true, message: `已新增服务项目「${input.name}」（${serviceId}）。` };
     },
-    [db.serviceItems.length, hasPermission]
+    [backend.mode, db.serviceItems.length, hasPermission]
   );
+
+  const adminToggleUserStatus = useCallback(
+    async (userId: string): Promise<ActionResult> => {
+      const target = db.users.find((u) => u.userId === userId);
+      if (!target) {
+        return { ok: false, code: '11002', message: `未找到账号 ${userId}。` };
+      }
+      const nextStatus: 'ACTIVE' | 'PAUSED' = target.status === 'ACTIVE' ? 'PAUSED' : 'ACTIVE';
+      if (backend.mode === 'LIVE_API') {
+        try {
+          const res = await m1Api.updateUserStatus(userId, nextStatus);
+          setDb((prev) => ({
+            ...prev,
+            users: prev.users.map((u) => (u.userId === userId ? { ...u, ...res.data } : u)),
+          }));
+          setBackend((prev) => ({ ...prev, lastTraceId: res.traceId }));
+          return {
+            ok: true,
+            message: `已更新账号 ${res.data.name}（${userId}）状态为 ${res.data.status}（TraceId: ${res.traceId}）。`,
+          };
+        } catch (err) {
+          if (err instanceof ApiClientError) {
+            return {
+              ok: false,
+              code: String(err.code),
+              message: `操作被后端拒绝（HTTP ${err.httpStatus} / code=${err.code}）：${err.message}`,
+            };
+          }
+          return { ok: false, code: 'NETWORK', message: '调用账号状态更新接口失败。' };
+        }
+      }
+      if (userId === currentUser.userId) {
+        return { ok: false, code: '11008', message: '管理员不可暂停当前登录的本人账号。' };
+      }
+      setDb((prev) => ({
+        ...prev,
+        users: prev.users.map((u) => (u.userId === userId ? { ...u, status: nextStatus } : u)),
+      }));
+      return { ok: true, message: `已切换账号 ${target.name} 状态为 ${nextStatus}（Mock）。` };
+    },
+    [backend.mode, currentUser.userId, db.users]
+  );
+
+  const probeBackend403 = useCallback(async (): Promise<ActionResult> => {
+    if (backend.mode !== 'LIVE_API') {
+      return {
+        ok: false,
+        code: 'MOCK',
+        message: '当前处于离线 Mock 模式，启动 Spring Boot 3 后端后可实测真实 HTTP 403 拦截。',
+      };
+    }
+    try {
+      await m1Api.fetchAdminOverview();
+      return {
+        ok: true,
+        message: '当前身份为 ADMIN，后端已合法放行 GET /api/m1/admin/overview（HTTP 200）。',
+      };
+    } catch (err) {
+      if (err instanceof ApiClientError) {
+        return {
+          ok: false,
+          code: String(err.code),
+          message: `后端真实拦截成功！GET /api/m1/admin/overview 返回 HTTP ${err.httpStatus}，业务错误码 ${err.code}（${err.message}），TraceId: ${err.traceId ?? 'N/A'}。`,
+        };
+      }
+      return { ok: false, code: 'NETWORK', message: '后端探测请求失败。' };
+    }
+  }, [backend.mode]);
 
   const resetDemoData = useCallback(() => {
     const fresh = structuredClone(INITIAL_MOCK_DB);
@@ -711,13 +972,17 @@ export function MockShellProvider({
     } catch {
       // ignore
     }
-    onNotify('已重置全部 8 类核心对象的 Mock 演示数据。', 'info');
-  }, [onNotify]);
+    if (backend.mode === 'LIVE_API') {
+      void refreshFromBackend();
+    }
+    onNotify('已重置 Mock 演示数据并重新同步后端状态。', 'info');
+  }, [backend.mode, onNotify, refreshFromBackend]);
 
   const ctx: ShellRuntimeContext = useMemo(
     () => ({
       currentUser,
       db,
+      backend,
       hasPermission,
       navigate: onNavigate,
       notify: onNotify,
@@ -734,6 +999,10 @@ export function MockShellProvider({
         adminResolveException,
         adminToggleService,
         adminAddService,
+        adminToggleUserStatus,
+        loginWithPassword,
+        probeBackend403,
+        refreshFromBackend,
         resetDemoData,
       },
     }),
@@ -741,6 +1010,8 @@ export function MockShellProvider({
       adminAddService,
       adminResolveException,
       adminToggleService,
+      adminToggleUserStatus,
+      backend,
       confirmContract,
       createReservation,
       currentUser,
@@ -749,10 +1020,13 @@ export function MockShellProvider({
       elderConfirmCompletion,
       generateNextContractOrder,
       hasPermission,
+      loginWithPassword,
       onNavigate,
       onNotify,
       previewMatch,
+      probeBackend403,
       raiseException,
+      refreshFromBackend,
       resetDemoData,
       workerCheckIn,
       workerCheckOut,
