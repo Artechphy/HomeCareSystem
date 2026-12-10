@@ -45,3 +45,6 @@ coverage/
 playwright-report/
 test-results/
 *.tmp
+
+# Local design reference packs (outside module ownership boundaries)
+assets/
