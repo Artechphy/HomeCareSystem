@@ -1,5 +1,7 @@
--- M1 数据模型 SQL 草案，待 ADR-001 冻结数据库引擎后适配
--- 使用 ANSI SQL / MySQL 8 通用写法。下列外键均位于 M1 模块内。
+-- M1 PostgreSQL 16 建表脚本。先在空库执行本文件，再执行 02_seed.sql。
+-- 各脚本均在事务中执行。现有数据库若已导入旧草案，应按差异迁移。
+
+BEGIN;
 
 -- 三端共用账号。保留 Mock 的字符串标识和联系电话格式。
 CREATE TABLE m1_user (
@@ -34,7 +36,7 @@ CREATE TABLE m1_elder_profile (
 CREATE TABLE m1_worker_profile (
     user_id VARCHAR(32) NOT NULL,
     user_role VARCHAR(8) NOT NULL DEFAULT 'WORKER',
-    rating DECIMAL(3,2),
+    rating NUMERIC(3,2),
     completed_orders INTEGER,
     available_summary TEXT,
     CONSTRAINT pk_m1_worker_profile PRIMARY KEY (user_id),
@@ -51,7 +53,7 @@ CREATE TABLE m1_service_item (
     category VARCHAR(32) NOT NULL,
     name VARCHAR(64) NOT NULL,
     default_duration_min INTEGER NOT NULL,
-    hourly_rate DECIMAL(10,2) NOT NULL,
+    hourly_rate NUMERIC(10,2) NOT NULL,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     description TEXT NOT NULL,
     CONSTRAINT pk_m1_service_item PRIMARY KEY (service_id),
@@ -75,3 +77,15 @@ CREATE INDEX ix_m1_user_role_status ON m1_user (role, status);
 CREATE INDEX ix_m1_service_active_category ON m1_service_item (is_active, category);
 -- 主键支持按人员查技能，反向索引支持按服务查有此技能的人员。
 CREATE INDEX ix_m1_skill_service_worker ON m1_worker_skill (service_id, worker_id);
+
+-- M1 服务目录的并发安全编号。前五个编号保留给课程样张。
+CREATE SEQUENCE m1_service_id_seq AS BIGINT START WITH 6;
+
+-- 凭证独立存储，仅供认证流程读取。
+CREATE TABLE sys_user_credential (
+    user_id VARCHAR(32) PRIMARY KEY REFERENCES m1_user (user_id) ON DELETE CASCADE,
+    password_hash VARCHAR(100) NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+COMMIT;

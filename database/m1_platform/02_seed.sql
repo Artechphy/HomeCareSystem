@@ -1,6 +1,8 @@
--- M1 数据模型 SQL 草案，待 ADR-001 冻结数据库引擎后适配
+-- M1 PostgreSQL 16 课程演示种子。
 -- 数据来自 frontend/shell/src/mock/seedData.ts 的 INITIAL_MOCK_DB。
 -- 先执行 01_schema.sql，在空的 M1 表中按依赖顺序一次性导入。
+
+BEGIN;
 
 -- 三角色账号，显示名和联系方式均保留样张原值。
 INSERT INTO m1_user (user_id, role, name, phone, status) VALUES
@@ -40,3 +42,14 @@ INSERT INTO m1_worker_skill (worker_id, service_id) VALUES
     ('U-WORKER-03', 'SVC-02'),
     ('U-WORKER-03', 'SVC-03'),
     ('U-WORKER-03', 'SVC-04');
+
+-- 六个账号的统一演示密码为 HomeCare@2026，仅供课程演示与联调。
+INSERT INTO sys_user_credential (user_id, password_hash) VALUES
+    ('U-ELDER-01', '$2b$12$O5I5ngMx4ixHteK6EVYsDOmcYVIipXwJZJXcDCxEJtmBGxsE6jsBy'),
+    ('U-ELDER-02', '$2b$12$CWBU605WpMKcrrDlMrouSOlJ5885H1cpoGErEg8T/lcLrhumb901K'),
+    ('U-WORKER-01', '$2b$12$R0oPG/pcD5RS7DuJ.9cT1uE31u8ZMVE41d/VR7uU8M4ZxGwKrVW8i'),
+    ('U-WORKER-02', '$2b$12$PR8BqoIx6OEEzjghPEQpRegQWKqX77ByCPAIOBYZEnLfLGWyNTADq'),
+    ('U-WORKER-03', '$2b$12$rVJqV08h5x3ytdSG4pVu6.xM29aValclr3n2MM7IoaUJfgnJfPUOC'),
+    ('U-ADMIN-01', '$2b$12$AehUFVkp7xk2320LVKWYv.YGvfo/LHzPq.0fLFqBdBIQJSI5Y2Ap.');
+
+COMMIT;

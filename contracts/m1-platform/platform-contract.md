@@ -143,6 +143,13 @@ public interface M1PlatformFacade {
 | `GET /api/m1/services/{serviceId}/workers` | `@RequireAuth` | 查询具备该服务技能且 `status=ACTIVE` 的劳务列表（供 M2 派单消费） |
 | `GET /api/m1/admin/overview` | `ADMIN` | 平台管理概览：分角色用户数、上架服务数、技能覆盖数与模块挂载状态 |
 
+### M1 请求与返回字段
+
+- 登录优先使用 `{account, password}`，也可用 `{userId, password}` 或 `{phone, password}`。每个请求填写一个账号字段。成功返回 `{token, expiresAt, user, permissions}`，`me` 返回 `{user, permissions}`。`logout` 返回 `{loggedOut: true}`，客户端随后清除无状态令牌。令牌默认有效 8 小时，可用 `HOMECARE_JWT_TTL` 配置。联调实例可配置至少 32 字节的 `HOMECARE_JWT_SECRET` 保持重启前后签名一致，否则启动时生成进程内密钥。
+- 目录及用户列表使用 `page`、`pageSize`（默认 `1`、`20`，每页最多 `100`），返回共享 `PageResult`。新增与编辑服务提交 `category`、`name`、`defaultDurationMin`、`hourlyRate`、`description`。新增返回 HTTP `201`，由数据库序列分配 `SVC-` 编号且默认上架。服务上下架提交 `{isActive}`，账号状态提交 `{status}`。
+- 档案 `PUT` 完整替换本角色的可编辑字段，省略的字段保存为空。技能 `PUT` 提交 `{serviceIds}`，重复项合并，空数组清空。技能读取与更新返回 `{workerId, serviceIds, serviceItems}`。劳务候选查询返回 `{userId, role, name, status}` 摘要，派单消费方还须校验目录上架状态和 M2 时间条件。
+- 概览返回 `users`（按角色的 `total`、`active`、`paused`）、`services`（`total`、`active`、`inactive`）、`skills`（`totalMappings`、`workersWithSkills`、`perService`）和 `modules`。
+
 ### M1 专属错误码（`11000–11999`）
 
 | 错误码 | HTTP 状态 | 含义 |
