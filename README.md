@@ -4,6 +4,8 @@
 
 ## 1. 核心入口文档
 
+**[四模块开发导航](docs/baseline/development-design/README.md)** · [接口、SQL、Mock 和复跑方法](contracts/shared/development-kit/README.md)（小组评审稿）
+
 - **业务与分工基线**：[docs/baseline/overall-architecture.md](docs/baseline/overall-architecture.md)
 - **Git 分支协作手册（人 & AI Agent 共读）**：[docs/git-branch-handbook.md](docs/git-branch-handbook.md)
 - **关键路径图与里程碑排期**：[docs/critical-path.md](docs/critical-path.md)

@@ -1,0 +1,29 @@
+{
+  "operationId": "reserve",
+  "status": 409,
+  "request": {
+    "serviceDate": "2027-01-04",
+    "startTime": "09:00",
+    "endTime": "11:00",
+    "items": [
+      {
+        "serviceId": "SVC-01",
+        "minutes": 80,
+        "hourlyRate": 45
+      },
+      {
+        "serviceId": "SVC-02",
+        "minutes": 40,
+        "hourlyRate": 40
+      }
+    ],
+    "requestId": "Q4"
+  },
+  "response": {
+    "data": null,
+    "code": 12003,
+    "message": "您当前时段已有安排",
+    "traceId": "demo-reserve",
+    "timestamp": "2026-12-10T09:00:00+08:00"
+  }
+}
