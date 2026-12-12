@@ -1,0 +1,14 @@
+{
+  "operationId": "checkIn",
+  "status": 400,
+  "request": {
+    "code": "999999"
+  },
+  "response": {
+    "data": null,
+    "code": 13004,
+    "message": "服务码无效",
+    "traceId": "demo-checkIn",
+    "timestamp": "2027-01-04T09:00:00+08:00"
+  }
+}

@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Git branch ownership guard for home-care 4-member collaboration.
+# Checks both uncommitted changes and commits ahead of base branch (develop/main).
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "$REPO_ROOT" ]]; then
+  echo "[ERROR] Not inside a Git repository." >&2
+  exit 2
+fi
+cd "$REPO_ROOT"
+
+BRANCH="$(git branch --show-current)"
+if [[ -z "$BRANCH" ]]; then
+  echo "[ERROR] Detached HEAD detected. Checkout your module branch before committing." >&2
+  exit 2
+fi
+
+BASE_BRANCH=""
+if git show-ref --verify --quiet refs/heads/develop; then
+  BASE_BRANCH="develop"
+elif git show-ref --verify --quiet refs/heads/main; then
+  BASE_BRANCH="main"
+fi
+
+ALLOWED_PATTERNS=()
+ROLE_LABEL=""
+
+case "$BRANCH" in
+  main|develop)
+    echo "[FAIL] Direct development on protected branch '$BRANCH' is prohibited." >&2
+    echo "       Switch to your module branch (feat/m1-platform, feat/m2-dispatch, feat/m3-fulfillment, feat/m4-contract) or contract/align-*." >&2
+    exit 1
+    ;;
+  feat/m1-*|fix/m1-*|docs/m1-*)
+    ROLE_LABEL="Member 1 (Platform Framework)"
+    ALLOWED_PATTERNS=(
+      "docs/report/m1-platform/"
+      "contracts/m1-platform/"
+      "database/m1_platform/"
+      "backend/core/"
+      "backend/modules/m1_platform/"
+      "frontend/shell/"
+      "frontend/modules/m1_platform/"
+      "tests/m1_platform/"
+    )
+    ;;
+  feat/m2-*|fix/m2-*|docs/m2-*)
+    ROLE_LABEL="Member 2 (Dispatch & Time Window)"
+    ALLOWED_PATTERNS=(
+      "docs/report/m2-dispatch/"
+      "contracts/m2-dispatch/"
+      "database/m2_dispatch/"
+      "backend/modules/m2_dispatch/"
+      "frontend/modules/m2_dispatch/"
+      "tests/m2_dispatch/"
+    )
+    ;;
+  feat/m3-*|fix/m3-*|docs/m3-*)
+    ROLE_LABEL="Member 3 (Fulfillment & WorkOrder)"
+    ALLOWED_PATTERNS=(
+      "docs/report/m3-fulfillment/"
+      "contracts/m3-fulfillment/"
+      "database/m3_fulfillment/"
+      "backend/modules/m3_fulfillment/"
+      "frontend/modules/m3_fulfillment/"
+      "tests/m3_fulfillment/"
+    )
+    ;;
+  feat/m4-*|fix/m4-*|docs/m4-*)
+    ROLE_LABEL="Member 4 (Long-Term Contract)"
+    ALLOWED_PATTERNS=(
+      "docs/report/m4-contract/"
+      "contracts/m4-contract/"
+      "database/m4_contract/"
+      "backend/modules/m4_contract/"
+      "frontend/modules/m4_contract/"
+      "tests/m4_contract/"
+    )
+    ;;
+  contract/align-*)
+    ROLE_LABEL="Cross-Module Contract & ADR Alignment"
+    ALLOWED_PATTERNS=(
+      "contracts/"
+      "docs/adr/"
+      "docs/baseline/"
+      "docs/git-branch-handbook.md"
+      "docs/critical-path.md"
+      "README.md"
+      "AGENTS.md"
+      ".agent/skills/home-care-report/SKILL.md"
+      ".agent/skills/home-care-report/report-map.md"
+      ".agent/skills/home-care-report/record-template.md"
+      ".agent/skills/home-care-report/record.py"
+      ".gitignore"
+      "scripts/"
+      "docker-compose.yml"
+      "docker-compose.yaml"
+    )
+    ;;
+  release/*)
+    ROLE_LABEL="Release & Integration Assembly"
+    ALLOWED_PATTERNS=(
+      "docs/report/shared/"
+      "database/schema/"
+      "tests/e2e/"
+      "scripts/"
+    )
+    ;;
+  *)
+    echo "[FAIL] Unrecognized branch naming: '$BRANCH'." >&2
+    echo "       Expected: feat/m{1..4}-*, fix/m{1..4}-*, docs/m{1..4}-*, contract/align-*, or release/*." >&2
+    exit 1
+    ;;
+esac
+
+# Collect changed files: commits ahead of base + staged + unstaged + untracked
+TMP_LIST="$(mktemp)"
+trap 'rm -f "$TMP_LIST"' EXIT
+
+if [[ -n "$BASE_BRANCH" ]] && git rev-parse --verify HEAD >/dev/null 2>&1; then
+  git diff --name-only "${BASE_BRANCH}...HEAD" >> "$TMP_LIST" 2>/dev/null || true
+fi
+git diff --name-only --cached >> "$TMP_LIST" 2>/dev/null || true
+git diff --name-only >> "$TMP_LIST" 2>/dev/null || true
+git ls-files --others --exclude-standard >> "$TMP_LIST" 2>/dev/null || true
+
+CHANGED_FILES="$(sort -u "$TMP_LIST" | sed '/^$/d')"
+
+if [[ -z "$CHANGED_FILES" ]]; then
+  echo "[PASS] Branch '$BRANCH' ($ROLE_LABEL): no changed files detected."
+  exit 0
+fi
+
+VIOLATIONS=()
+while IFS= read -r file; do
+  matched=0
+  for pat in "${ALLOWED_PATTERNS[@]}"; do
+    if [[ "$pat" == */ ]]; then
+      if [[ "$file" == "$pat"* ]]; then
+        matched=1
+        break
+      fi
+    else
+      if [[ "$file" == "$pat" ]]; then
+        matched=1
+        break
+      fi
+    fi
+  done
+  if [[ "$matched" -eq 0 ]]; then
+    VIOLATIONS+=("$file")
+  fi
+done <<< "$CHANGED_FILES"
+
+if [[ "${#VIOLATIONS[@]}" -gt 0 ]]; then
+  echo "[FAIL] Ownership violation detected on branch '$BRANCH' ($ROLE_LABEL):" >&2
+  for v in "${VIOLATIONS[@]}"; do
+    echo "  - $v" >&2
+  done
+  echo "" >&2
+  echo "Allowed paths for this branch:" >&2
+  for pat in "${ALLOWED_PATTERNS[@]}"; do
+    echo "  * $pat" >&2
+  done
+  echo "" >&2
+  echo "Remediation: revert out-of-bounds files (e.g., git checkout ${BASE_BRANCH:-main} -- <file>) or use a contract/align-* branch after team alignment." >&2
+  exit 1
+fi
+
+COUNT="$(printf '%s\n' "$CHANGED_FILES" | wc -l | tr -d ' ')"
+echo "[PASS] Branch '$BRANCH' ($ROLE_LABEL): all $COUNT changed file(s) are within allowed ownership boundaries."
+exit 0

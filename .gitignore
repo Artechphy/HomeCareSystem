@@ -1,0 +1,50 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+.pnpm-store/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Java / Spring Boot (if selected in M2)
+target/
+.gradle/
+*.jar
+*.war
+*.class
+
+# Python / uv (if selected in M2)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Test & Coverage Artifacts (keep curated report screenshots under docs/report/ or tests/*/evidence/)
+coverage/
+playwright-report/
+test-results/
+*.tmp
+
+# Local design reference packs (outside module ownership boundaries)
+assets/

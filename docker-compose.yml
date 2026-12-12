@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: home-care-pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_DATABASE:-home_care}
+      POSTGRES_USER: ${PG_USER:-home_care}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-home_care}
+      TZ: Asia/Shanghai
+      PGTZ: Asia/Shanghai
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - home_care_pg16_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-home_care} -d ${PG_DATABASE:-home_care}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  home_care_pg16_data:
