@@ -96,7 +96,7 @@ flowchart LR
 | `feat/m2-*`, `fix/m2-*` | `docs/report/m2-dispatch/`<br>`contracts/m2-dispatch/`<br>`database/m2_dispatch/`<br>`backend/modules/m2_dispatch/`<br>`frontend/modules/m2_dispatch/`<br>`tests/m2_dispatch/` | 表：`m2_*`<br>API：`/api/m2/*`<br>错误码：`12000-12999`<br>图表：`m2_fig_*` |
 | `feat/m3-*`, `fix/m3-*` | `docs/report/m3-fulfillment/`<br>`contracts/m3-fulfillment/`<br>`database/m3_fulfillment/`<br>`backend/modules/m3_fulfillment/`<br>`frontend/modules/m3_fulfillment/`<br>`tests/m3_fulfillment/` | 表：`m3_*`<br>API：`/api/m3/*`<br>错误码：`13000-13999`<br>图表：`m3_fig_*` |
 | `feat/m4-*`, `fix/m4-*` | `docs/report/m4-contract/`<br>`contracts/m4-contract/`<br>`database/m4_contract/`<br>`backend/modules/m4_contract/`<br>`frontend/modules/m4_contract/`<br>`tests/m4_contract/` | 表：`m4_*`<br>API：`/api/m4/*`<br>错误码：`14000-14999`<br>图表：`m4_fig_*` |
-| `contract/align-*` | `contracts/`<br>`docs/adr/`<br>`docs/baseline/`<br>`docs/git-branch-handbook.md`<br>`docs/critical-path.md`<br>`README.md`, `AGENTS.md`, `.gitignore`<br>`scripts/` 及根目录工程配置（如 `docker-compose.yml`） | 公共规范与跨模块决策 |
+| `contract/align-*` | `contracts/`<br>`docs/adr/`<br>`docs/baseline/`<br>`docs/git-branch-handbook.md`<br>`docs/critical-path.md`<br>`README.md`, `AGENTS.md`, `.gitignore`<br>`.agent/skills/home-care-report/` 下仅限 `SKILL.md`、`report-map.md`、`record-template.md`、`record.py`<br>`scripts/` 及根目录工程配置（如 `docker-compose.yml`） | 公共规范与跨模块决策 |
 | `release/*` | `docs/report/shared/`<br>`database/schema/`<br>`tests/e2e/`<br>`scripts/` | 最终报告总装、全量 SQL 导出与 E2E 联调证据 |
 
 ### 2.2 五大零冲突隔离机制
@@ -115,6 +115,7 @@ flowchart LR
    - 例如：M3 阶段成员四开发长期合同时，需要调用 M2 的「时间窗口资源锁」和 M3 的「统一工单创建」。
    - 若 M2/M3 真实代码尚未合入 `develop`，成员四必须在 `backend/modules/m4_contract/mocks/`（或对应测试夹具目录）依据 `contracts/m2-dispatch/` 与 `contracts/m3-fulfillment/` 实现本地 Mock，确保本分支随时可独立运行测试；待上游合入 `develop` 后再通过依赖注入切换为真实实现。
 5. **课程九章报告分片协作**：
+   - 按 [报告留痕 Skill](../.agent/skills/home-care-report/SKILL.md) 在编码时同步记录实验过程和项目报告素材。各模块只写自己报告目录的 `worklog/`，发布分支在 `docs/report/shared/worklog/` 记录联调和交付。对齐分支维护公共规范，不能代写各模块的实测结果。
    - 报告文字、Mermaid 源码与实测截图按模块放入 `docs/report/m{1..4}-*/`。
    - 图片命名强制带模块前缀（如 `m3_fig_state_machine.png`），彻底杜绝图片文件名覆盖与大文档冲突；M4 阶段统一汇总排版并自动生成目录。
 
