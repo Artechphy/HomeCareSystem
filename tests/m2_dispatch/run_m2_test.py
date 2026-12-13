@@ -8,6 +8,7 @@
 """
 import glob
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -21,21 +22,58 @@ M2SRC = ROOT / "backend" / "modules" / "m2_dispatch" / "src" / "main" / "java"
 VERIFY = HERE / "M2Verification.java"
 
 
+def _jdk_version(javac):
+    """从 `javac -version` 解析主版本号，如 'javac 25.0.1' -> 25。"""
+    try:
+        r = subprocess.run([javac, "-version"], capture_output=True, text=True, timeout=10)
+        m = re.search(r"(\d+)", (r.stdout or "") + (r.stderr or ""))
+        return int(m.group(1)) if m else 0
+    except Exception:
+        return 0
+
+
 def find_jdk():
-    """优先本机已知 JDK 25/21，再回退 PATH。"""
-    candidates = [
-        r"C:\Program Files\Java\jdk-25\bin",
-        r"C:\Program Files\Java\jdk-21\bin",
-        r"C:\Program Files\Eclipse Adoptium\jdk-21\bin",
-    ]
+    """探测 JDK >= 21：JAVA_HOME -> PATH -> 常见安装根目录（按版本从高到低）。
+
+    不写死任何本机绝对路径或具体版本，换机器/换用户均可运行。
+    """
+    seen = set()
+    candidates = []
+
+    home = os.environ.get("JAVA_HOME", "")
+    if home:
+        candidates.append(os.path.join(home, "bin"))
+
+    jc_path = shutil.which("javac")
+    if jc_path:
+        candidates.append(os.path.dirname(jc_path))
+
+    # 跨平台扫描常见安装根目录，不绑定特定用户或盘符
+    roots = [r"C:\Program Files\Java", r"C:\Program Files\Eclipse Adoptium",
+             "/usr/lib/jvm", os.path.expanduser("~/.sdkman/candidates/java")]
+    for root in roots:
+        candidates += glob.glob(os.path.join(root, "jdk*", "bin"))
+        candidates += glob.glob(os.path.join(root, "jdk*.*", "bin"))
+
+    best = None
+    best_ver = 0
     for d in candidates:
+        norm = os.path.normcase(os.path.abspath(d))
+        if norm in seen or not os.path.isdir(d):
+            continue
+        seen.add(norm)
         jc, jv = os.path.join(d, "javac.exe"), os.path.join(d, "java.exe")
-        if os.path.isfile(jc) and os.path.isfile(jv):
-            return jc, jv
-    jc, jv = shutil.which("javac"), shutil.which("java")
-    if jc and jv:
-        return jc, jv
-    raise RuntimeError("未找到 JDK 21+ 的 javac/java，请安装或加入 PATH")
+        if not (os.path.isfile(jc) and os.path.isfile(jv)):
+            jc, jv = os.path.join(d, "javac"), os.path.join(d, "java")
+        if not (os.path.isfile(jc) and os.path.isfile(jv)):
+            continue
+        ver = _jdk_version(jc)
+        if ver >= 21 and ver > best_ver:
+            best, best_ver = (jc, jv), ver
+
+    if best:
+        return best
+    raise RuntimeError("未找到 JDK 21+ 的 javac/java，请设置 JAVA_HOME 或安装 JDK 21+ 后加入 PATH")
 
 
 def main():
