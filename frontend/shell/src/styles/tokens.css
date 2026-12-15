@@ -1,0 +1,129 @@
+:root {
+  /* Chinese Gov-Service Trust Palette (浙里办 / 国家医保 / 粤省事) */
+  --bg-canvas: #f3f6fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f8;
+  --bg-elevated: #fafcff;
+
+  --ink-primary: #111827; /* > 17:1 on white */
+  --ink-secondary: #475569; /* > 7.5:1 on white */
+  --ink-muted: #5b697a; /* > 5.4:1 on white */
+
+  --border-subtle: #dfe7f2;
+  --border-strong: #b9c8dc;
+
+  /* Authoritative Gov Blue */
+  --brand-primary: #1677ff;
+  --brand-primary-deep: #1254d6;
+  --brand-primary-hover: #0e4bc4;
+  --brand-navy: #0e3a8a;
+  --brand-soft: #edf4ff;
+  --brand-border: #9dc3ff;
+
+  /* Dual-track & Care Tile Semantic Colors */
+  --track-temp: #c2410c;
+  --track-temp-soft: #fff4e8;
+  --track-temp-border: #fdba74;
+
+  --track-contract: #1d4ed8;
+  --track-contract-soft: #edf4ff;
+  --track-contract-border: #93c5fd;
+
+  --status-ok: #047857;
+  --status-ok-soft: #ecfdf5;
+  --status-ok-border: #6ee7b7;
+
+  --status-warn: #b45309;
+  --status-warn-soft: #fef3c7;
+  --status-warn-border: #fcd34d;
+
+  --status-danger: #b91c1c;
+  --status-danger-soft: #fef2f2;
+  --status-danger-border: #fca5a5;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 6px rgba(18, 52, 110, 0.06);
+  --shadow-md: 0 12px 28px rgba(18, 52, 110, 0.12);
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  font-size: 16px;
+}
+
+/* 三档适老化缩放：standard / care-large / high-contrast */
+:root[data-a11y-mode="care-large"] {
+  font-size: 18px;
+}
+
+:root[data-a11y-mode="high-contrast"] {
+  font-size: 18.5px;
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --ink-primary: #000000;
+  --ink-secondary: #111827;
+  --ink-muted: #1f2937;
+  --border-subtle: #111827;
+  --border-strong: #000000;
+  --brand-primary: #0b4fd6;
+  --brand-primary-deep: #08399e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 999;
+  background: var(--brand-primary);
+  color: #fff;
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
