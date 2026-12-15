@@ -1,0 +1,50 @@
+{
+  "operationId": "reserve",
+  "status": 200,
+  "request": {
+    "serviceDate": "2026-12-07",
+    "startTime": "09:00",
+    "endTime": "11:00",
+    "items": [
+      {
+        "serviceId": "SVC-01",
+        "minutes": 80,
+        "hourlyRate": 45
+      },
+      {
+        "serviceId": "SVC-02",
+        "minutes": 40,
+        "hourlyRate": 40
+      }
+    ],
+    "requestId": "Q1"
+  },
+  "response": {
+    "data": {
+      "serviceDate": "2026-12-07",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "reservationId": "R1",
+      "items": [
+        {
+          "serviceId": "SVC-01",
+          "minutes": 80,
+          "hourlyRate": 45
+        },
+        {
+          "serviceId": "SVC-02",
+          "minutes": 40,
+          "hourlyRate": 40
+        }
+      ],
+      "status": "MATCHED",
+      "orderId": "O1",
+      "elderId": "U-ELDER-01",
+      "workerId": "U-WORKER-01"
+    },
+    "code": 0,
+    "message": "OK",
+    "traceId": "demo-reserve",
+    "timestamp": "2026-12-05T09:00:00+08:00"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "operationId": "preview",
+  "status": 200,
+  "request": {
+    "counterpartyId": "U-WORKER-01",
+    "requestId": "Q3",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-31",
+    "terms": {
+      "frequency": "WEEKLY",
+      "weekdays": [
+        1
+      ],
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "items": [
+        {
+          "serviceId": "SVC-01",
+          "minutes": 80
+        },
+        {
+          "serviceId": "SVC-02",
+          "minutes": 40
+        }
+      ],
+      "monthlySalary": 2800
+    }
+  },
+  "response": {
+    "data": {
+      "windows": [
+        {
+          "serviceDate": "2027-01-04",
+          "startTime": "09:00",
+          "endTime": "11:00"
+        },
+        {
+          "serviceDate": "2027-01-11",
+          "startTime": "09:00",
+          "endTime": "11:00"
+        },
+        {
+          "serviceDate": "2027-01-18",
+          "startTime": "09:00",
+          "endTime": "11:00"
+        },
+        {
+          "serviceDate": "2027-01-25",
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "skippedMonths": [],
+      "conflicts": []
+    },
+    "code": 0,
+    "message": "OK",
+    "traceId": "demo-preview",
+    "timestamp": "2026-12-10T09:00:00+08:00"
+  }
+}

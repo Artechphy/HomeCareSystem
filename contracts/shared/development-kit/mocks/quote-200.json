@@ -1,0 +1,42 @@
+{
+  "operationId": "quote",
+  "status": 200,
+  "request": {
+    "serviceDate": "2026-12-07",
+    "startTime": "09:00",
+    "endTime": "11:00",
+    "items": [
+      {
+        "serviceId": "SVC-01",
+        "minutes": 80
+      },
+      {
+        "serviceId": "SVC-02",
+        "minutes": 40
+      }
+    ]
+  },
+  "response": {
+    "data": {
+      "eligibleCount": 1,
+      "reasons": [],
+      "amount": 86.67,
+      "items": [
+        {
+          "serviceId": "SVC-01",
+          "minutes": 80,
+          "hourlyRate": 45
+        },
+        {
+          "serviceId": "SVC-02",
+          "minutes": 40,
+          "hourlyRate": 40
+        }
+      ]
+    },
+    "code": 0,
+    "message": "OK",
+    "traceId": "demo-quote",
+    "timestamp": "2026-12-05T09:00:00+08:00"
+  }
+}

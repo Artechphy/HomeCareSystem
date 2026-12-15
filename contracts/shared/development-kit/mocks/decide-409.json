@@ -1,0 +1,21 @@
+{
+  "operationId": "decide",
+  "status": 409,
+  "request": {
+    "approved": true
+  },
+  "response": {
+    "data": {
+      "conflicts": [
+        {
+          "serviceDate": "2027-01-11",
+          "reason": "劳务时段冲突"
+        }
+      ]
+    },
+    "code": 14003,
+    "message": "排期冲突，未生效",
+    "traceId": "demo-decide",
+    "timestamp": "2026-12-10T09:00:00+08:00"
+  }
+}

@@ -1,0 +1,7485 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "居家养老 · 接入契约评审稿",
+    "version": "1.0.0-rc.1"
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/api/common/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "检查应用和数据库",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "公开",
+        "security": []
+      }
+    },
+    "/api/common/modules": {
+      "get": {
+        "operationId": "modules",
+        "summary": "获取已挂载模块",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModuleListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "公开",
+        "security": []
+      }
+    },
+    "/api/common/auth/demo-accounts": {
+      "get": {
+        "operationId": "demo",
+        "summary": "演示账号摘要",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "公开",
+        "security": []
+      }
+    },
+    "/api/common/auth/login": {
+      "post": {
+        "operationId": "login",
+        "summary": "登录",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "公开",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/common/auth/me": {
+      "get": {
+        "operationId": "me",
+        "summary": "本人及权限",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/common/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "退出",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m1/services": {
+      "get": {
+        "operationId": "services",
+        "summary": "查询服务",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Category"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicePageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      },
+      "post": {
+        "operationId": "addService",
+        "summary": "新增服务",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m1/services/{serviceId}": {
+      "get": {
+        "operationId": "service",
+        "summary": "服务详情",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      },
+      "put": {
+        "operationId": "editService",
+        "summary": "编辑服务",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m1/services/{serviceId}/status": {
+      "patch": {
+        "operationId": "publish",
+        "summary": "上下架",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceStatus"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m1/services/{serviceId}/workers": {
+      "get": {
+        "operationId": "workers",
+        "summary": "按技能查询",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m1/users": {
+      "get": {
+        "operationId": "users",
+        "summary": "账号筛选",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Role"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Account"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管"
+      }
+    },
+    "/api/m1/users/{userId}": {
+      "get": {
+        "operationId": "user",
+        "summary": "档案",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "本人/管"
+      }
+    },
+    "/api/m1/users/me/profile": {
+      "put": {
+        "operationId": "editProfile",
+        "summary": "替换本人档案",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m1/users/{userId}/status": {
+      "patch": {
+        "operationId": "account",
+        "summary": "启停账号",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m1/workers/{workerId}/skills": {
+      "get": {
+        "operationId": "skills",
+        "summary": "查询技能",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "workerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳本人/管"
+      },
+      "put": {
+        "operationId": "saveSkills",
+        "summary": "替换技能",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "workerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳本人/管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m1/admin/overview": {
+      "get": {
+        "operationId": "overview",
+        "summary": "统计概览",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管"
+      }
+    },
+    "/api/m1/orders/{orderId}/contact": {
+      "get": {
+        "operationId": "contact",
+        "summary": "当天指派的上门资料",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "description": "角色或归属错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "data": null,
+                  "code": 10003,
+                  "message": "无权查看上门资料",
+                  "traceId": "demo-contact",
+                  "timestamp": "2027-01-04T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳"
+      }
+    },
+    "/api/m1/settlements": {
+      "get": {
+        "operationId": "bills",
+        "summary": "双轨对账",
+        "tags": [
+          "M1"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/BillState"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillPageResponse"
+                },
+                "example": {
+                  "data": {
+                    "items": [
+                      {
+                        "elderId": "U-ELDER-01",
+                        "workerId": "U-WORKER-01",
+                        "settlementId": "B2",
+                        "settlementType": "CONTRACT_PERIOD",
+                        "refId": "C1",
+                        "periodLabel": "2027-01 合同月薪",
+                        "amount": 2800,
+                        "status": "PENDING",
+                        "createdAt": "2027-01-01T00:00:00+08:00"
+                      }
+                    ],
+                    "total": 1,
+                    "page": 1,
+                    "pageSize": 20
+                  },
+                  "code": 0,
+                  "message": "OK",
+                  "traceId": "demo-bills",
+                  "timestamp": "2027-01-04T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m2/availability": {
+      "get": {
+        "operationId": "availability",
+        "summary": "可用时段",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "serviceDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Day"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailabilityPageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳/管"
+      },
+      "post": {
+        "operationId": "offer",
+        "summary": "发布时段",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailabilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Window"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m2/availability/{availabilityId}": {
+      "delete": {
+        "operationId": "withdraw",
+        "summary": "撤回未占用时段",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "availabilityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailabilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳"
+      }
+    },
+    "/api/m2/slots": {
+      "get": {
+        "operationId": "slots",
+        "summary": "个人或监管日历",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "serviceDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Day"
+            }
+          },
+          {
+            "name": "ownerId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotPageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m2/reservations/preview": {
+      "post": {
+        "operationId": "quote",
+        "summary": "试算费用与可匹配性",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponse"
+                },
+                "example": {
+                  "data": {
+                    "eligibleCount": 1,
+                    "reasons": [],
+                    "amount": 86.67,
+                    "items": [
+                      {
+                        "serviceId": "SVC-01",
+                        "minutes": 80,
+                        "hourlyRate": 45
+                      },
+                      {
+                        "serviceId": "SVC-02",
+                        "minutes": 40,
+                        "hourlyRate": 40
+                      }
+                    ]
+                  },
+                  "code": 0,
+                  "message": "OK",
+                  "traceId": "demo-quote",
+                  "timestamp": "2026-12-05T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Draft"
+              },
+              "example": {
+                "serviceDate": "2026-12-07",
+                "startTime": "09:00",
+                "endTime": "11:00",
+                "items": [
+                  {
+                    "serviceId": "SVC-01",
+                    "minutes": 80
+                  },
+                  {
+                    "serviceId": "SVC-02",
+                    "minutes": 40
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m2/reservations": {
+      "post": {
+        "operationId": "reserve",
+        "summary": "提交并自动派单",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationResponse"
+                },
+                "example": {
+                  "data": {
+                    "serviceDate": "2026-12-07",
+                    "startTime": "09:00",
+                    "endTime": "11:00",
+                    "reservationId": "R1",
+                    "items": [
+                      {
+                        "serviceId": "SVC-01",
+                        "minutes": 80,
+                        "hourlyRate": 45
+                      },
+                      {
+                        "serviceId": "SVC-02",
+                        "minutes": 40,
+                        "hourlyRate": 40
+                      }
+                    ],
+                    "status": "MATCHED",
+                    "orderId": "O1",
+                    "elderId": "U-ELDER-01",
+                    "workerId": "U-WORKER-01"
+                  },
+                  "code": 0,
+                  "message": "OK",
+                  "traceId": "demo-reserve",
+                  "timestamp": "2026-12-05T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "description": "冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "data": null,
+                  "code": 12003,
+                  "message": "您当前时段已有安排",
+                  "traceId": "demo-reserve",
+                  "timestamp": "2026-12-10T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submit"
+              },
+              "example": {
+                "serviceDate": "2027-01-04",
+                "startTime": "09:00",
+                "endTime": "11:00",
+                "items": [
+                  {
+                    "serviceId": "SVC-01",
+                    "minutes": 80,
+                    "hourlyRate": 45
+                  },
+                  {
+                    "serviceId": "SVC-02",
+                    "minutes": 40,
+                    "hourlyRate": 40
+                  }
+                ],
+                "requestId": "Q4"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "reservations",
+        "summary": "预约列表",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ReservationState"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationPageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/管"
+      }
+    },
+    "/api/m2/reservations/{reservationId}": {
+      "get": {
+        "operationId": "reservation",
+        "summary": "预约详情",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/管"
+      }
+    },
+    "/api/m2/reservations/{reservationId}/assignments": {
+      "get": {
+        "operationId": "assignments",
+        "summary": "指派历史",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管"
+      }
+    },
+    "/api/m2/reservations/{reservationId}/retry": {
+      "post": {
+        "operationId": "retry",
+        "summary": "无人时重试",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老"
+      }
+    },
+    "/api/m2/reservations/{reservationId}/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "summary": "取消未开工预约",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m2/assignments/{assignmentId}/return": {
+      "post": {
+        "operationId": "giveBack",
+        "summary": "退单并重派",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m2/settlements": {
+      "get": {
+        "operationId": "onceReviews",
+        "summary": "待复核按次明细",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/BillState"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnceReviewPageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管"
+      }
+    },
+    "/api/m2/settlements/{settlementId}/review": {
+      "post": {
+        "operationId": "reviewOnce",
+        "summary": "按次复核",
+        "tags": [
+          "M2"
+        ],
+        "parameters": [
+          {
+            "name": "settlementId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m3/orders": {
+      "get": {
+        "operationId": "orders",
+        "summary": "工单列表",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/OrderState"
+            }
+          },
+          {
+            "name": "serviceDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Day"
+            }
+          },
+          {
+            "name": "sourceType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Source"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitPageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m3/orders/{orderId}": {
+      "get": {
+        "operationId": "order",
+        "summary": "工单详情",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitResponse"
+                },
+                "example": {
+                  "data": {
+                    "serviceDate": "2027-01-04",
+                    "startTime": "09:00",
+                    "endTime": "11:00",
+                    "elderId": "U-ELDER-01",
+                    "workerId": "U-WORKER-01",
+                    "orderId": "O2",
+                    "sourceType": "CONTRACT",
+                    "sourceId": "C1",
+                    "visitId": "V1",
+                    "planId": "P1",
+                    "status": "PENDING_VISIT",
+                    "items": [
+                      {
+                        "serviceId": "SVC-01",
+                        "minutes": 80,
+                        "serviceName": "居家日常保洁"
+                      },
+                      {
+                        "serviceId": "SVC-02",
+                        "minutes": 40,
+                        "serviceName": "衣物清洗与晾晒收纳"
+                      }
+                    ]
+                  },
+                  "code": 0,
+                  "message": "OK",
+                  "traceId": "demo-order",
+                  "timestamp": "2027-01-04T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m3/orders/{orderId}/record": {
+      "get": {
+        "operationId": "record",
+        "summary": "履约凭证",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m3/orders/{orderId}/events": {
+      "get": {
+        "operationId": "events",
+        "summary": "操作历史",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m3/orders/{orderId}/code": {
+      "post": {
+        "operationId": "issueCode",
+        "summary": "签发或刷新服务码",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PassResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老"
+      }
+    },
+    "/api/m3/orders/{orderId}/check-in": {
+      "post": {
+        "operationId": "checkIn",
+        "summary": "核码签到",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitResponse"
+                },
+                "example": {
+                  "data": {
+                    "serviceDate": "2027-01-04",
+                    "startTime": "09:00",
+                    "endTime": "11:00",
+                    "elderId": "U-ELDER-01",
+                    "workerId": "U-WORKER-01",
+                    "orderId": "O2",
+                    "sourceType": "CONTRACT",
+                    "sourceId": "C1",
+                    "visitId": "V1",
+                    "planId": "P1",
+                    "status": "IN_SERVICE",
+                    "items": [
+                      {
+                        "serviceId": "SVC-01",
+                        "minutes": 80,
+                        "serviceName": "居家日常保洁"
+                      },
+                      {
+                        "serviceId": "SVC-02",
+                        "minutes": 40,
+                        "serviceName": "衣物清洗与晾晒收纳"
+                      }
+                    ]
+                  },
+                  "code": 0,
+                  "message": "OK",
+                  "traceId": "demo-checkIn",
+                  "timestamp": "2027-01-04T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数或业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "data": null,
+                  "code": 13004,
+                  "message": "服务码无效",
+                  "traceId": "demo-checkIn",
+                  "timestamp": "2027-01-04T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckIn"
+              },
+              "example": {
+                "code": "999999"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m3/orders/{orderId}/check-out": {
+      "post": {
+        "operationId": "checkOut",
+        "summary": "提交服务结果",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Checkout"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m3/orders/{orderId}/confirm": {
+      "post": {
+        "operationId": "complete",
+        "summary": "确认完成",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老"
+      }
+    },
+    "/api/m3/orders/{orderId}/rating": {
+      "post": {
+        "operationId": "rate",
+        "summary": "独立评价",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rating"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m3/orders/{orderId}/exceptions": {
+      "post": {
+        "operationId": "report",
+        "summary": "登记异常",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/劳/管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Issue"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m3/exceptions": {
+      "get": {
+        "operationId": "cases",
+        "summary": "异常查询",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CasePageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m3/exceptions/{caseId}/resolve": {
+      "post": {
+        "operationId": "resolve",
+        "summary": "异常裁决",
+        "tags": [
+          "M3"
+        ],
+        "parameters": [
+          {
+            "name": "caseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m4/contracts/preview": {
+      "post": {
+        "operationId": "preview",
+        "summary": "签约前试排",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                },
+                "example": {
+                  "data": {
+                    "windows": [
+                      {
+                        "serviceDate": "2027-01-04",
+                        "startTime": "09:00",
+                        "endTime": "11:00"
+                      },
+                      {
+                        "serviceDate": "2027-01-11",
+                        "startTime": "09:00",
+                        "endTime": "11:00"
+                      },
+                      {
+                        "serviceDate": "2027-01-18",
+                        "startTime": "09:00",
+                        "endTime": "11:00"
+                      },
+                      {
+                        "serviceDate": "2027-01-25",
+                        "startTime": "09:00",
+                        "endTime": "11:00"
+                      }
+                    ],
+                    "skippedMonths": [],
+                    "conflicts": []
+                  },
+                  "code": 0,
+                  "message": "OK",
+                  "traceId": "demo-preview",
+                  "timestamp": "2026-12-10T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Proposal"
+              },
+              "example": {
+                "counterpartyId": "U-WORKER-01",
+                "requestId": "Q3",
+                "startDate": "2027-01-01",
+                "endDate": "2027-01-31",
+                "terms": {
+                  "frequency": "WEEKLY",
+                  "weekdays": [
+                    1
+                  ],
+                  "startTime": "09:00",
+                  "endTime": "11:00",
+                  "items": [
+                    {
+                      "serviceId": "SVC-01",
+                      "minutes": 80
+                    },
+                    {
+                      "serviceId": "SVC-02",
+                      "minutes": 40
+                    }
+                  ],
+                  "monthlySalary": 2800
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m4/contracts": {
+      "post": {
+        "operationId": "propose",
+        "summary": "发起或续约",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Proposal"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "contracts",
+        "summary": "合同列表",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ContractState"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractPageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m4/contracts/{contractId}": {
+      "get": {
+        "operationId": "contract",
+        "summary": "合同详情",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m4/contracts/{contractId}/occurrences": {
+      "get": {
+        "operationId": "occurrences",
+        "summary": "排期明细",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "serviceDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Day"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OccurrencePageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m4/contracts/{contractId}/changes": {
+      "get": {
+        "operationId": "changes",
+        "summary": "变更及确认历史",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      },
+      "post": {
+        "operationId": "change",
+        "summary": "提议变更",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Amend"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m4/changes/{changeId}/preview": {
+      "get": {
+        "operationId": "schedule",
+        "summary": "预览变更影响",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "changeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/劳"
+      }
+    },
+    "/api/m4/changes/{changeId}/decision": {
+      "post": {
+        "operationId": "decide",
+        "summary": "表决并执行",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "changeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractResponse"
+                },
+                "example": {
+                  "data": {
+                    "contractId": "C1",
+                    "elderId": "U-ELDER-01",
+                    "workerId": "U-WORKER-01",
+                    "status": "ACTIVE",
+                    "startDate": "2027-01-01",
+                    "endDate": "2027-01-31",
+                    "planId": "P1",
+                    "versionNo": 1,
+                    "terms": {
+                      "frequency": "WEEKLY",
+                      "weekdays": [
+                        1
+                      ],
+                      "startTime": "09:00",
+                      "endTime": "11:00",
+                      "items": [
+                        {
+                          "serviceId": "SVC-01",
+                          "minutes": 80
+                        },
+                        {
+                          "serviceId": "SVC-02",
+                          "minutes": 40
+                        }
+                      ],
+                      "monthlySalary": 2800
+                    }
+                  },
+                  "code": 0,
+                  "message": "OK",
+                  "traceId": "demo-decide",
+                  "timestamp": "2026-12-10T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "description": "冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "data": {
+                    "conflicts": [
+                      {
+                        "serviceDate": "2027-01-11",
+                        "reason": "劳务时段冲突"
+                      }
+                    ]
+                  },
+                  "code": 14003,
+                  "message": "排期冲突，未生效",
+                  "traceId": "demo-decide",
+                  "timestamp": "2026-12-10T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "老/劳",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Approval"
+              },
+              "example": {
+                "approved": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m4/settlements": {
+      "get": {
+        "operationId": "payroll",
+        "summary": "月薪与差异",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/BillState"
+            }
+          },
+          {
+            "name": "contractId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 20,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayrollPageResponse"
+                },
+                "example": {
+                  "data": {
+                    "items": [
+                      {
+                        "bill": {
+                          "elderId": "U-ELDER-01",
+                          "workerId": "U-WORKER-01",
+                          "settlementId": "B2",
+                          "settlementType": "CONTRACT_PERIOD",
+                          "refId": "C1",
+                          "periodLabel": "2027-01 合同月薪",
+                          "amount": 2800,
+                          "status": "PENDING",
+                          "createdAt": "2027-01-01T00:00:00+08:00"
+                        },
+                        "periodStart": "2027-01-01",
+                        "periodEnd": "2027-02-01",
+                        "baseAmount": 2800,
+                        "differences": [],
+                        "adjustments": []
+                      }
+                    ],
+                    "total": 1,
+                    "page": 1,
+                    "pageSize": 20
+                  },
+                  "code": 0,
+                  "message": "OK",
+                  "traceId": "demo-payroll",
+                  "timestamp": "2027-01-04T09:00:00+08:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "全部"
+      }
+    },
+    "/api/m4/contracts/{contractId}/close-month": {
+      "post": {
+        "operationId": "closeMonth",
+        "summary": "月末核算或补跑",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayrollResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseMonth"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/m4/settlements/{settlementId}/review": {
+      "post": {
+        "operationId": "reviewMonth",
+        "summary": "复核并记录调整",
+        "tags": [
+          "M4"
+        ],
+        "parameters": [
+          {
+            "name": "settlementId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayrollResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "x-roles": "管",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Day": {
+        "type": "string",
+        "format": "date"
+      },
+      "Stamp": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "Id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      },
+      "Clock": {
+        "type": "string",
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+      },
+      "Money": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 99999999.99,
+        "multipleOf": 0.01
+      },
+      "Text": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "Minutes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1439
+      },
+      "Stars": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "Code": {
+        "type": "string",
+        "pattern": "^[0-9]{6}$"
+      },
+      "Weekday": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 7
+      },
+      "MonthDay": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 31
+      },
+      "Role": {
+        "type": "string",
+        "enum": [
+          "ELDER",
+          "WORKER",
+          "ADMIN"
+        ]
+      },
+      "Account": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "PAUSED"
+        ]
+      },
+      "Source": {
+        "type": "string",
+        "enum": [
+          "RESERVATION",
+          "CONTRACT"
+        ]
+      },
+      "OrderState": {
+        "type": "string",
+        "enum": [
+          "PENDING_VISIT",
+          "IN_SERVICE",
+          "PENDING_CONFIRM",
+          "EXCEPTION",
+          "COMPLETED",
+          "CANCELLED",
+          "TERMINATED"
+        ]
+      },
+      "BillState": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "RECORDED",
+          "ADJUSTED"
+        ]
+      },
+      "ContractState": {
+        "type": "string",
+        "enum": [
+          "PENDING_CONFIRM",
+          "ACTIVE",
+          "PAUSED",
+          "TERMINATED",
+          "EXPIRED",
+          "REJECTED"
+        ]
+      },
+      "ReservationState": {
+        "type": "string",
+        "enum": [
+          "PENDING_MATCH",
+          "MATCHED",
+          "NO_CANDIDATE",
+          "CANCELLED",
+          "FINISHED"
+        ]
+      },
+      "CaseKind": {
+        "type": "string",
+        "enum": [
+          "LATE",
+          "ABSENT",
+          "MISSED",
+          "OVERTIME",
+          "INCOMPLETE",
+          "DISPUTE"
+        ]
+      },
+      "Category": {
+        "type": "string",
+        "enum": [
+          "保洁整理",
+          "衣物洗护",
+          "居家做饭",
+          "日常协助"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "application": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "application",
+          "database"
+        ]
+      },
+      "Module": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "apiPrefix": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "owner",
+          "branch",
+          "apiPrefix",
+          "mode",
+          "summary"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Account"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "role",
+          "name",
+          "status"
+        ]
+      },
+      "Demo": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "role",
+          "name",
+          "status",
+          "phone"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "emergencyNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skills": {
+            "$ref": "#/components/schemas/IdsOrNull"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completedOrders": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "availableSummary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "role",
+          "name",
+          "status",
+          "phone"
+        ]
+      },
+      "IdsOrNull": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "ProfileInput": {
+        "type": "object",
+        "properties": {
+          "age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32767
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "emergencyNote": {
+            "type": "string"
+          },
+          "availableSummary": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "phone": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "userId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "password": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "password"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "account"
+            ]
+          },
+          {
+            "required": [
+              "phone"
+            ]
+          },
+          {
+            "required": [
+              "userId"
+            ]
+          }
+        ]
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "user",
+          "permissions"
+        ]
+      },
+      "LoginResult": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "user": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "token",
+          "expiresAt",
+          "user",
+          "permissions"
+        ]
+      },
+      "Logout": {
+        "type": "object",
+        "properties": {
+          "loggedOut": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "loggedOut"
+        ]
+      },
+      "ServiceInput": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Text",
+            "maxLength": 64
+          },
+          "defaultDurationMin": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "hourlyRate": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "name",
+          "defaultDurationMin",
+          "hourlyRate",
+          "description"
+        ]
+      },
+      "Service": {
+        "type": "object",
+        "properties": {
+          "serviceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Text",
+            "maxLength": 64
+          },
+          "defaultDurationMin": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "hourlyRate": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceId",
+          "isActive",
+          "category",
+          "name",
+          "defaultDurationMin",
+          "hourlyRate",
+          "description"
+        ]
+      },
+      "ServiceStatus": {
+        "type": "object",
+        "properties": {
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "isActive"
+        ]
+      },
+      "StatusInput": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/Account"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "status"
+        ]
+      },
+      "SkillInput": {
+        "type": "object",
+        "properties": {
+          "serviceIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceIds"
+        ]
+      },
+      "Skills": {
+        "type": "object",
+        "properties": {
+          "workerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "serviceIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          "serviceItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "workerId",
+          "serviceIds",
+          "serviceItems"
+        ]
+      },
+      "Counts": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "active": {
+            "type": "integer"
+          },
+          "paused": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "total",
+          "active",
+          "paused"
+        ]
+      },
+      "Roles": {
+        "type": "object",
+        "properties": {
+          "ELDER": {
+            "$ref": "#/components/schemas/Counts"
+          },
+          "WORKER": {
+            "$ref": "#/components/schemas/Counts"
+          },
+          "ADMIN": {
+            "$ref": "#/components/schemas/Counts"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ELDER",
+          "WORKER",
+          "ADMIN"
+        ]
+      },
+      "CatalogStats": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "active": {
+            "type": "integer"
+          },
+          "inactive": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "total",
+          "active",
+          "inactive"
+        ]
+      },
+      "Coverage": {
+        "type": "object",
+        "properties": {
+          "serviceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "workerCount": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceId",
+          "workerCount"
+        ]
+      },
+      "SkillStats": {
+        "type": "object",
+        "properties": {
+          "totalMappings": {
+            "type": "integer"
+          },
+          "workersWithSkills": {
+            "type": "integer"
+          },
+          "perService": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Coverage"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "totalMappings",
+          "workersWithSkills",
+          "perService"
+        ]
+      },
+      "Overview": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "$ref": "#/components/schemas/Roles"
+          },
+          "services": {
+            "$ref": "#/components/schemas/CatalogStats"
+          },
+          "skills": {
+            "$ref": "#/components/schemas/SkillStats"
+          },
+          "modules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Module"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "users",
+          "services",
+          "skills",
+          "modules"
+        ]
+      },
+      "Contact": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "phone": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "address",
+          "phone"
+        ]
+      },
+      "Bill": {
+        "type": "object",
+        "properties": {
+          "settlementId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "settlementType": {
+            "type": "string",
+            "enum": [
+              "ONCE_ORDER",
+              "CONTRACT_PERIOD"
+            ]
+          },
+          "refId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "elderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "workerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "periodLabel": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BillState"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Stamp"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "settlementId",
+          "settlementType",
+          "refId",
+          "elderId",
+          "workerId",
+          "periodLabel",
+          "amount",
+          "status",
+          "createdAt"
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "amount",
+          "reason"
+        ]
+      },
+      "Reason": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "reason"
+        ]
+      },
+      "Item": {
+        "type": "object",
+        "properties": {
+          "serviceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "minutes": {
+            "$ref": "#/components/schemas/Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceId",
+          "minutes"
+        ]
+      },
+      "QuotedItem": {
+        "type": "object",
+        "properties": {
+          "serviceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "minutes": {
+            "$ref": "#/components/schemas/Minutes"
+          },
+          "hourlyRate": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceId",
+          "minutes",
+          "hourlyRate"
+        ]
+      },
+      "OrderItem": {
+        "type": "object",
+        "properties": {
+          "serviceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "minutes": {
+            "$ref": "#/components/schemas/Minutes"
+          },
+          "serviceName": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceId",
+          "minutes",
+          "serviceName"
+        ]
+      },
+      "Window": {
+        "type": "object",
+        "properties": {
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Clock"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceDate",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "Availability": {
+        "type": "object",
+        "properties": {
+          "availabilityId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "workerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Clock"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "availabilityId",
+          "workerId",
+          "serviceDate",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "Slot": {
+        "type": "object",
+        "properties": {
+          "slotId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "ownerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "LOCKED",
+              "RELEASED"
+            ]
+          },
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Clock"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "slotId",
+          "ownerId",
+          "sourceType",
+          "status",
+          "serviceDate",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "Draft": {
+        "type": "object",
+        "properties": {
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "minItems": 1
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceDate",
+          "startTime",
+          "endTime",
+          "items"
+        ]
+      },
+      "Submit": {
+        "type": "object",
+        "properties": {
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuotedItem"
+            },
+            "minItems": 1
+          },
+          "note": {
+            "type": "string"
+          },
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceDate",
+          "startTime",
+          "endTime",
+          "items",
+          "requestId"
+        ]
+      },
+      "Quote": {
+        "type": "object",
+        "properties": {
+          "eligibleCount": {
+            "type": "integer"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuotedItem"
+            },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "eligibleCount",
+          "reasons",
+          "amount",
+          "items"
+        ]
+      },
+      "Reservation": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "elderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReservationState"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuotedItem"
+            },
+            "minItems": 1
+          },
+          "workerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "note": {
+            "type": "string"
+          },
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Clock"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "reservationId",
+          "elderId",
+          "status",
+          "items",
+          "serviceDate",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "Assignment": {
+        "type": "object",
+        "properties": {
+          "assignmentId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "workerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "reservationId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "score": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "RETURNED",
+              "CANCELLED",
+              "FINISHED"
+            ]
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "endReason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "assignmentId",
+          "workerId",
+          "reservationId",
+          "score",
+          "reason",
+          "status"
+        ]
+      },
+      "Visit": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "sourceId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "visitId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "planId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderState"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            },
+            "minItems": 1
+          },
+          "elderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "workerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Clock"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "orderId",
+          "sourceType",
+          "sourceId",
+          "visitId",
+          "status",
+          "items",
+          "elderId",
+          "workerId",
+          "serviceDate",
+          "startTime",
+          "endTime"
+        ]
+      },
+      "Record": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "checkinAt": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "checkoutAt": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "actualMinutes": {
+            "type": "integer"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "confirmedAt": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "rating": {
+            "$ref": "#/components/schemas/Stars"
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "recordId",
+          "orderId"
+        ]
+      },
+      "Audit": {
+        "type": "object",
+        "properties": {
+          "fromStatus": {
+            "$ref": "#/components/schemas/OrderState"
+          },
+          "toStatus": {
+            "$ref": "#/components/schemas/OrderState"
+          },
+          "actorId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Stamp"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "toStatus",
+          "actorId",
+          "reason",
+          "createdAt"
+        ]
+      },
+      "Pass": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/Code"
+          },
+          "expiresAt": {
+            "$ref": "#/components/schemas/Stamp"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "expiresAt"
+        ]
+      },
+      "CheckIn": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/Code"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ]
+      },
+      "Checkout": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "summary"
+        ]
+      },
+      "Rating": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "$ref": "#/components/schemas/Stars"
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "rating"
+        ]
+      },
+      "Issue": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/CaseKind"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "reason"
+        ]
+      },
+      "Case": {
+        "type": "object",
+        "properties": {
+          "caseId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CaseKind"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "reportedBy": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "TO_CONFIRM",
+              "TERMINATE"
+            ]
+          },
+          "reviewerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "reviewNote": {
+            "type": "string"
+          },
+          "reviewedAt": {
+            "$ref": "#/components/schemas/Stamp"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "caseId",
+          "orderId",
+          "kind",
+          "reason",
+          "reportedBy",
+          "createdAt"
+        ]
+      },
+      "Decision": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "TO_CONFIRM",
+              "TERMINATE"
+            ]
+          },
+          "note": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "decision",
+          "note"
+        ]
+      },
+      "OnceReview": {
+        "type": "object",
+        "properties": {
+          "bill": {
+            "$ref": "#/components/schemas/Bill"
+          },
+          "quotedAmount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Case"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "bill",
+          "quotedAmount",
+          "orderId",
+          "exceptions"
+        ]
+      },
+      "Terms": {
+        "type": "object",
+        "properties": {
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "WEEKLY",
+              "MONTHLY"
+            ]
+          },
+          "weekdays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Weekday"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "monthDay": {
+            "$ref": "#/components/schemas/MonthDay"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/Clock"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "minItems": 1
+          },
+          "monthlySalary": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "frequency",
+          "startTime",
+          "endTime",
+          "items",
+          "monthlySalary"
+        ],
+        "oneOf": [
+          {
+            "properties": {
+              "frequency": {
+                "const": "WEEKLY"
+              }
+            },
+            "required": [
+              "weekdays"
+            ],
+            "not": {
+              "required": [
+                "monthDay"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "frequency": {
+                "const": "MONTHLY"
+              }
+            },
+            "required": [
+              "monthDay"
+            ],
+            "not": {
+              "required": [
+                "weekdays"
+              ]
+            }
+          }
+        ]
+      },
+      "Proposal": {
+        "type": "object",
+        "properties": {
+          "counterpartyId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "requestId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "startDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "endDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "terms": {
+            "$ref": "#/components/schemas/Terms"
+          },
+          "renewedFrom": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "counterpartyId",
+          "requestId",
+          "startDate",
+          "endDate",
+          "terms"
+        ]
+      },
+      "Contract": {
+        "type": "object",
+        "properties": {
+          "contractId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ContractState"
+          },
+          "startDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "endDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "planId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "versionNo": {
+            "type": "integer"
+          },
+          "terms": {
+            "$ref": "#/components/schemas/Terms"
+          },
+          "pendingChangeId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "elderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "workerId": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "contractId",
+          "status",
+          "startDate",
+          "endDate",
+          "planId",
+          "versionNo",
+          "terms",
+          "elderId",
+          "workerId"
+        ]
+      },
+      "Amend": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "AMEND",
+              "PAUSE",
+              "RESUME",
+              "LEAVE",
+              "TERMINATE"
+            ]
+          },
+          "effectiveDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "terms": {
+            "$ref": "#/components/schemas/Terms"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "effectiveDate",
+          "reason"
+        ],
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "AMEND"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "terms"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "terms"
+            ]
+          }
+        }
+      },
+      "Change": {
+        "type": "object",
+        "properties": {
+          "changeId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "contractId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "SIGN",
+              "AMEND",
+              "PAUSE",
+              "RESUME",
+              "LEAVE",
+              "TERMINATE"
+            ]
+          },
+          "planId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "proposerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "ACCEPTED",
+              "REJECTED"
+            ]
+          },
+          "effectiveDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "terms": {
+            "$ref": "#/components/schemas/Terms"
+          },
+          "votes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vote"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "changeId",
+          "contractId",
+          "kind",
+          "planId",
+          "proposerId",
+          "status",
+          "effectiveDate",
+          "reason",
+          "terms",
+          "votes"
+        ]
+      },
+      "Vote": {
+        "type": "object",
+        "properties": {
+          "actorId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Stamp"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "actorId",
+          "approved",
+          "createdAt"
+        ]
+      },
+      "Approval": {
+        "type": "object",
+        "properties": {
+          "approved": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "approved"
+        ]
+      },
+      "Collision": {
+        "type": "object",
+        "properties": {
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "serviceDate",
+          "reason"
+        ]
+      },
+      "Schedule": {
+        "type": "object",
+        "properties": {
+          "windows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Window"
+            }
+          },
+          "skippedMonths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Collision"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "windows",
+          "skippedMonths",
+          "conflicts"
+        ]
+      },
+      "Occurrence": {
+        "type": "object",
+        "properties": {
+          "visitId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "planId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SCHEDULED",
+              "CANCELLED",
+              "FINISHED"
+            ]
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "visitId",
+          "planId",
+          "serviceDate",
+          "status"
+        ]
+      },
+      "Delta": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "serviceDate": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "orderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "reason"
+        ]
+      },
+      "Adjustment": {
+        "type": "object",
+        "properties": {
+          "reviewerId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "oldAmount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "newAmount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/Stamp"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "reviewerId",
+          "oldAmount",
+          "newAmount",
+          "reason",
+          "createdAt"
+        ]
+      },
+      "Payroll": {
+        "type": "object",
+        "properties": {
+          "bill": {
+            "$ref": "#/components/schemas/Bill"
+          },
+          "periodStart": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "periodEnd": {
+            "$ref": "#/components/schemas/Day"
+          },
+          "baseAmount": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "differences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Delta"
+            }
+          },
+          "adjustments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Adjustment"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "bill",
+          "periodStart",
+          "periodEnd",
+          "baseAmount",
+          "differences",
+          "adjustments"
+        ]
+      },
+      "CloseMonth": {
+        "type": "object",
+        "properties": {
+          "periodStart": {
+            "$ref": "#/components/schemas/Day"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "periodStart"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "minimum": 10000
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Health"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ModuleListResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Module"
+            }
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "DemoListResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Demo"
+            }
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "LoginResultResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/LoginResult"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "SessionResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Session"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "LogoutResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Logout"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ServicePage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ServicePageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ServicePage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ServiceResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Service"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "UserListResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/User"
+            }
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "UserPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/User"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "UserPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ProfileResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "UserResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/User"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "SkillsResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Skills"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "OverviewResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Overview"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ContactResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Contact"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "BillPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Bill"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "BillPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BillPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "AvailabilityPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Availability"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "AvailabilityPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AvailabilityPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "AvailabilityResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "SlotPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "SlotPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SlotPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "QuoteResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Quote"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ReservationResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Reservation"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ReservationPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reservation"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ReservationPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ReservationPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "AssignmentListResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Assignment"
+            }
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "AssignmentResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Assignment"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "OnceReviewPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OnceReview"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "OnceReviewPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/OnceReviewPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "BillResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Bill"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "VisitPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Visit"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "VisitPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/VisitPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "VisitResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Visit"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "RecordResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Record"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "AuditListResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Audit"
+            }
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "PassResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Pass"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "CaseResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Case"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "CasePage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Case"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "CasePageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CasePage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ScheduleResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Schedule"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ContractResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Contract"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ContractPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Contract"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ContractPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ContractPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "OccurrencePage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Occurrence"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "OccurrencePageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/OccurrencePage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ChangeListResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            }
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "ChangeResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Change"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "PayrollPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Payroll"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "PayrollPageResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PayrollPage"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      },
+      "PayrollResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": 0,
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Payroll"
+          },
+          "timestamp": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "traceId": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "data",
+          "timestamp",
+          "traceId"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "参数或业务校验失败",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "身份失效",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "角色或归属错误",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "不存在",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "冲突",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "服务异常",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "依赖不可用",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}
