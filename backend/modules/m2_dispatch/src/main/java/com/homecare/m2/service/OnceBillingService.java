@@ -5,6 +5,8 @@ import com.homecare.core.contract.SettlementRecordDto;
 import com.homecare.core.contract.SettlementRecordDto.*;
 import com.homecare.core.contract.visit.VisitTypes.*;
 import com.homecare.m2.domain.*;
+import com.homecare.m2.store.BillingStore;
+import com.homecare.m2.store.InMemoryBillingStore;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.OffsetDateTime;
@@ -17,12 +19,14 @@ import java.util.*;
  * <p>每分钟扫描未终结指派，按 Key 读取 M3 履约结果：COMPLETED 且无异常 → 按
  * Σ(约定分钟 × 预约时薪)/60 HALF_UP 至分入账；曾有异常或 TERMINATED → 建 PENDING
  * 待平台复核。按工单与指派分别唯一，重复扫描只返回原记录；取消不结算。</p>
+ *
+ * <p>持久化通过 {@link BillingStore}：默认内存版供 T01~T11 领域回归，
+ * Spring 装配注入 PostgreSQL 版，判定逻辑不变。</p>
  */
 public class OnceBillingService {
 
     private final FulfillmentFacade fulfillment;
-    private final Map<String, OnceSettlement> byAssignment = new LinkedHashMap<>();
-    private final Map<String, OnceSettlement> byOrder = new HashMap<>();
+    private final BillingStore store;
 
     /** 结算单，对应 m2_once_settlement。 */
     public static final class OnceSettlement {
@@ -39,19 +43,49 @@ public class OnceBillingService {
         private String reviewNote;
         private OffsetDateTime reviewedAt;
 
-        OnceSettlement(String settlementId, String orderId, String assignmentId, String elderId,
-                       String workerId, String periodLabel, BigDecimal quotedAmount, BigDecimal amount, String status) {
+        public OnceSettlement(String settlementId, String orderId, String assignmentId, String elderId,
+                              String workerId, String periodLabel, BigDecimal quotedAmount,
+                              BigDecimal amount, String status) {
             this.settlementId = settlementId; this.orderId = orderId; this.assignmentId = assignmentId;
             this.elderId = elderId; this.workerId = workerId; this.periodLabel = periodLabel;
             this.quotedAmount = quotedAmount; this.amount = amount; this.status = status;
         }
+
+        /** 从数据库行还原完整对象（含复核字段）。 */
+        public static OnceSettlement restore(String settlementId, String orderId, String assignmentId,
+                                             String elderId, String workerId, String periodLabel,
+                                             BigDecimal quotedAmount, BigDecimal amount, String status,
+                                             String reviewerId, String reviewNote, OffsetDateTime reviewedAt) {
+            OnceSettlement s = new OnceSettlement(settlementId, orderId, assignmentId, elderId, workerId,
+                    periodLabel, quotedAmount, amount, status);
+            s.reviewerId = reviewerId;
+            s.reviewNote = reviewNote;
+            s.reviewedAt = reviewedAt;
+            return s;
+        }
+
+        /** 平台复核结果写入对象（随后由 BillingStore.save 持久化）。 */
+        public void applyReview(BigDecimal newAmount, String newStatus, String reviewer, String note,
+                                OffsetDateTime at) {
+            this.amount = newAmount;
+            this.status = newStatus;
+            this.reviewerId = reviewer;
+            this.reviewNote = note;
+            this.reviewedAt = at;
+        }
+
         public String settlementId() { return settlementId; }
         public String orderId() { return orderId; }
         public String assignmentId() { return assignmentId; }
+        public String elderId() { return elderId; }
+        public String workerId() { return workerId; }
+        public String periodLabel() { return periodLabel; }
+        public BigDecimal quotedAmount() { return quotedAmount; }
         public BigDecimal amount() { return amount; }
         public String status() { return status; }
         public String reviewerId() { return reviewerId; }
         public String reviewNote() { return reviewNote; }
+        public OffsetDateTime reviewedAt() { return reviewedAt; }
         public SettlementRecordDto toDto() {
             return new SettlementRecordDto(settlementId, SettlementType.ONCE_ORDER, orderId,
                     elderId, workerId, periodLabel, amount, SettlementStatus.valueOf(status),
@@ -59,21 +93,24 @@ public class OnceBillingService {
         }
     }
 
-    public OnceBillingService(FulfillmentFacade fulfillment) { this.fulfillment = fulfillment; }
+    /** 领域回归用：内存仓储。 */
+    public OnceBillingService(FulfillmentFacade fulfillment) {
+        this(fulfillment, new InMemoryBillingStore());
+    }
+
+    public OnceBillingService(FulfillmentFacade fulfillment, BillingStore store) {
+        this.fulfillment = fulfillment;
+        this.store = store;
+    }
 
     /**
      * 扫描一条指派并生成/返回结算。幂等：同 assignment 已处理直接返回原记录。
-     *
-     * @param visit      指派对应的上门（含服务明细）
-     * @param orderId    M3 工单号
-     * @param assignmentId 指派号
-     * @param rates      每项服务的预约锁定时薪
-     * @param cancelled  预约是否已取消（取消不结算）
      */
     public OnceSettlement settle(Visit visit, String orderId, String assignmentId,
                                  Map<String, BigDecimal> rates, boolean cancelled) {
         if (cancelled) throw new M2Exception(12007);
-        if (byAssignment.containsKey(assignmentId)) return byAssignment.get(assignmentId);
+        Optional<OnceSettlement> existing = store.byAssignment(assignmentId);
+        if (existing.isPresent()) return existing.get();
 
         BigDecimal quote = quote(visit, rates);
         Optional<Evidence> ev = fulfillment.evidence(visit.key());
@@ -82,31 +119,27 @@ public class OnceBillingService {
         boolean abnormal = !e.exceptionKinds().isEmpty() || e.order().status() == State.TERMINATED;
         boolean completed = e.order().status() == State.COMPLETED;
         String status = (completed && !abnormal) ? "RECORDED" : "PENDING";
-        BigDecimal amount = (completed && !abnormal) ? quote : quote;
+        BigDecimal amount = quote;
 
         OnceSettlement s = new OnceSettlement(Ids.settlement(), orderId, assignmentId,
                 visit.elderId(), visit.workerId(), visit.window().serviceDate() + " 按次",
                 quote, amount, status);
-        byAssignment.put(assignmentId, s);
-        byOrder.put(orderId, s);
+        store.save(s);
         return s;
     }
 
     /** 平台复核：同额置 RECORDED，改额置 ADJUSTED（需审阅人与依据），禁止重复调整已结记录。 */
     public OnceSettlement review(String settlementId, BigDecimal amount, String reviewerId, String reason) {
-        OnceSettlement s = byAssignment.values().stream()
-                .filter(x -> x.settlementId().equals(settlementId)).findFirst()
-                .orElseThrow(() -> new M2Exception(12002));
-        if ("RECORDED".equals(s.status) || "ADJUSTED".equals(s.status)) throw new M2Exception(12007);
+        OnceSettlement s = store.bySettlementId(settlementId).orElseThrow(() -> new M2Exception(12002));
+        if ("RECORDED".equals(s.status()) || "ADJUSTED".equals(s.status())) throw new M2Exception(12007);
         if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) throw new M2Exception(12007);
-        if (amount.compareTo(s.quotedAmount) == 0) {
-            s.amount = amount; s.status = "RECORDED";
+        if (amount.compareTo(s.quotedAmount()) == 0) {
+            s.applyReview(amount, "RECORDED", null, null, null);
         } else {
             if (reviewerId == null || reason == null || reason.isBlank()) throw new M2Exception(12007);
-            s.amount = amount; s.status = "ADJUSTED";
-            s.reviewerId = reviewerId; s.reviewNote = reason;
-            s.reviewedAt = OffsetDateTime.now(ZoneOffset.ofHours(8));
+            s.applyReview(amount, "ADJUSTED", reviewerId, reason, OffsetDateTime.now(ZoneOffset.ofHours(8)));
         }
+        store.save(s);
         return s;
     }
 
@@ -121,6 +154,6 @@ public class OnceBillingService {
         return sum.divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP);
     }
 
-    public List<OnceSettlement> listAll() { return new ArrayList<>(byAssignment.values()); }
-    public OnceSettlement byOrder(String orderId) { return byOrder.get(orderId); }
+    public List<OnceSettlement> listAll() { return store.settlements(); }
+    public OnceSettlement byOrder(String orderId) { return store.byOrder(orderId).orElse(null); }
 }

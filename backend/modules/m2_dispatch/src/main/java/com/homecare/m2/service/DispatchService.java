@@ -5,6 +5,8 @@ import com.homecare.core.contract.M1PlatformFacade;
 import com.homecare.core.contract.visit.WorkOrderFacade;
 import com.homecare.core.contract.visit.VisitTypes.*;
 import com.homecare.m2.domain.*;
+import com.homecare.m2.store.DispatchStore;
+import com.homecare.m2.store.InMemoryDispatchStore;
 import java.math.BigDecimal;
 import java.util.*;
 
@@ -14,6 +16,9 @@ import java.util.*;
  * <p>流程：写预约与服务快照 → 候选排序 → 按排名逐个尝试：保存点锁双方时间资源 +
  * 建 M3 工单 + 回填 order_id，任一占用冲突换下一候选；老人自身冲突整笔失败；
  * 候选耗尽置 NO_CANDIDATE（不自动平移窗口）。</p>
+ *
+ * <p>聚合读写通过 {@link DispatchStore}：默认内存版供 T01~T11 回归，
+ * Spring 装配注入 PostgreSQL 版；编排与判定逻辑不变。</p>
  */
 public class DispatchService {
 
@@ -26,14 +31,21 @@ public class DispatchService {
     private final java.util.function.Consumer<Visit> assignmentSink;
     /** 锁释放出口：真实实现更新 m2_time_window_slot；替身实现调用 MemoryKit.release。 */
     private final java.util.function.Consumer<Key> releaseSink;
+    private final DispatchStore store;
 
-    private final Map<String, ReservationRecord> reservations = new LinkedHashMap<>();
-    private final Map<String, String> requestIndex = new HashMap<>(); // elder|requestId -> reservationId
-
+    /** 领域回归用：内存仓储。 */
     public DispatchService(M1PlatformFacade platform, CandidateRanker ranker, QuoteService quoteService,
                            TimeResourceService timeResource, WorkOrderFacade workOrder,
                            java.util.function.Consumer<Visit> assignmentSink,
                            java.util.function.Consumer<Key> releaseSink) {
+        this(platform, ranker, quoteService, timeResource, workOrder, assignmentSink, releaseSink,
+                new InMemoryDispatchStore());
+    }
+
+    public DispatchService(M1PlatformFacade platform, CandidateRanker ranker, QuoteService quoteService,
+                           TimeResourceService timeResource, WorkOrderFacade workOrder,
+                           java.util.function.Consumer<Visit> assignmentSink,
+                           java.util.function.Consumer<Key> releaseSink, DispatchStore store) {
         this.platform = platform;
         this.ranker = ranker;
         this.quoteService = quoteService;
@@ -41,6 +53,7 @@ public class DispatchService {
         this.workOrder = workOrder;
         this.assignmentSink = assignmentSink;
         this.releaseSink = releaseSink;
+        this.store = store;
     }
 
     private void releaseBoth(Key key) {
@@ -59,9 +72,9 @@ public class DispatchService {
         platform.requireUserWithRole(elderId, RoleCode.ELDER);
         QuoteService.Quote quote = quoteService.quote(window, minutes);
 
-        String idx = elderId + "|" + requestId;
-        if (requestIndex.containsKey(idx)) {
-            ReservationRecord old = reservations.get(requestIndex.get(idx));
+        Optional<ReservationRecord> previous = store.findByRequest(elderId, requestId);
+        if (previous.isPresent()) {
+            ReservationRecord old = previous.get();
             if (samePayload(old, quote, note)) {
                 return toResult(old);
             }
@@ -72,8 +85,7 @@ public class DispatchService {
         for (QuoteService.ServiceLine l : quote.lines()) rates.put(l.serviceId(), l.hourlyRate());
         ReservationRecord r = new ReservationRecord(Ids.reservation(), elderId, requestId,
                 window, minutes, rates, note);
-        reservations.put(r.reservationId(), r);
-        requestIndex.put(idx, r.reservationId());
+        store.save(r);
 
         dispatch(r);
         return toResult(r);
@@ -85,7 +97,11 @@ public class DispatchService {
         List<String> serviceIds = new ArrayList<>(r.minutes().keySet());
         List<CandidateRanker.Ranked> candidates = ranker.rank(
                 r.elderId(), serviceIds, r.window(), r.returnedWorkers());
-        if (candidates.isEmpty()) { r.status("NO_CANDIDATE"); return; }
+        if (candidates.isEmpty()) {
+            r.status("NO_CANDIDATE");
+            store.save(r);
+            return;
+        }
 
         for (CandidateRanker.Ranked c : candidates) {
             String assignmentId = Ids.assignment();
@@ -100,16 +116,16 @@ public class DispatchService {
             assignmentSink.accept(v); // 指派落库，供 M3 通过 ReservationFacade.assignment 回查
             Order order = workOrder.create(v); // 建单异常由上层整笔回滚
             r.setActive(assignmentId, c.workerId());
-            activeOrders.put(assignmentId, order.orderId());
+            store.setActiveOrder(assignmentId, order.orderId());
+            store.save(r);
             return;
         }
         r.status("NO_CANDIDATE");
+        store.save(r);
     }
 
-    private final Map<String, String> activeOrders = new HashMap<>(); // assignmentId -> orderId
-
     private SubmitResult toResult(ReservationRecord r) {
-        String oid = r.activeAssignmentId() == null ? null : activeOrders.get(r.activeAssignmentId());
+        String oid = r.activeAssignmentId() == null ? null : store.activeOrderId(r.activeAssignmentId());
         return new SubmitResult(r, r.activeAssignmentId(), oid, r.workerId());
     }
 
@@ -127,28 +143,28 @@ public class DispatchService {
 
     /** 无人预约时，老人在原时间重试。 */
     public SubmitResult retry(String elderId, String reservationId) {
-        ReservationRecord r = reservations.get(reservationId);
-        if (r == null) throw new M2Exception(12002);
+        ReservationRecord r = store.find(reservationId).orElseThrow(() -> new M2Exception(12002));
         if (!r.elderId().equals(elderId)) throw new M2Exception(12003);
         if (!"NO_CANDIDATE".equals(r.status())) throw new M2Exception(12007);
         r.status("PENDING_MATCH");
+        store.save(r);
         dispatch(r);
         return toResult(r);
     }
 
     /** 老人取消未开工预约：释放当前占用与工单。 */
     public ReservationRecord cancel(String elderId, String reservationId, String reason) {
-        ReservationRecord r = reservations.get(reservationId);
-        if (r == null) throw new M2Exception(12002);
+        ReservationRecord r = store.find(reservationId).orElseThrow(() -> new M2Exception(12002));
         if (!r.elderId().equals(elderId)) throw new M2Exception(12003);
         if ("MATCHED".equals(r.status()) && r.activeAssignmentId() != null) {
             String aid = r.activeAssignmentId();
             workOrder.cancel(new Key(Source.RESERVATION, aid), reason);
             releaseBoth(new Key(Source.RESERVATION, aid));
-            activeOrders.remove(aid);
+            store.removeActiveOrder(aid);
             r.clearActive();
         }
         r.status("CANCELLED");
+        store.save(r);
         return r;
     }
 
@@ -157,31 +173,32 @@ public class DispatchService {
      * 已签到（工单非 PENDING_VISIT）拒绝，返回 12007。
      */
     public SubmitResult giveBack(String workerId, String assignmentId, String reason) {
-        String orderId = activeOrders.get(assignmentId);
+        String orderId = store.activeOrderId(assignmentId);
         if (orderId == null) throw new M2Exception(12002);
         Order order = workOrder.byOrderId(orderId).orElseThrow(() -> new M2Exception(12002));
         if (order.status() != State.PENDING_VISIT) throw new M2Exception(12007);
         String reservationId = order.visit().sourceId();
-        ReservationRecord r = reservations.get(reservationId);
-        if (r == null || !workerId.equals(r.workerId())) throw new M2Exception(12003);
+        ReservationRecord r = store.find(reservationId).orElseThrow(() -> new M2Exception(12002));
+        if (!workerId.equals(r.workerId())) throw new M2Exception(12003);
 
         workOrder.cancel(new Key(Source.RESERVATION, assignmentId), reason);
         releaseBoth(new Key(Source.RESERVATION, assignmentId));
-        activeOrders.remove(assignmentId);
+        store.removeActiveOrder(assignmentId);
         r.clearActive();
         r.markReturned(workerId);
+        store.save(r);
 
         dispatch(r); // 新 assignmentId 重派，同一预约不再给该劳务
         return toResult(r);
     }
 
     public ReservationRecord find(String reservationId) {
-        ReservationRecord r = reservations.get(reservationId);
-        if (r == null) throw new M2Exception(12002);
-        return r;
+        return store.find(reservationId).orElseThrow(() -> new M2Exception(12002));
     }
 
     public List<ReservationRecord> listByElder(String elderId) {
-        return reservations.values().stream().filter(r -> r.elderId().equals(elderId)).toList();
+        return store.listByElder(elderId);
     }
+
+    public DispatchStore store() { return store; }
 }

@@ -21,7 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 # 测试文件已从仓库移到 report 目录，需显式定位仓库根。
 # 优先级：环境变量 HOME_CARE_REPO > 常见默认位置 > 旧的内嵌相对位置（若仍在仓库内）。
-DEFAULT_REPO = Path(r"D:\javawork_qimo\HomeCareSystem")
+DEFAULT_REPO = Path(r"D:\javawork_qimo\new_HomeCareSystem")
 
 
 def find_repo():
@@ -107,7 +107,15 @@ def main():
         srcs += glob.glob(str(KIT / "java" / "*.java"))
         srcs += glob.glob(str(KIT / "mocks" / "reference" / "*" / "*.java"))
         srcs += glob.glob(str(KIT / "mocks" / "java" / "*.java"))
-        srcs += glob.glob(str(M2SRC / "**" / "*.java"), recursive=True)
+        # 领域回归：仅编译不依赖 Spring 的领域内核（domain + 5 个 service + 纯 Java 仓储）。
+        # entity/mapper/config/web/stub/scheduler 与 JDBC 仓储属装配层，由 mvn compile 覆盖。
+        srcs += glob.glob(str(M2SRC / "com" / "homecare" / "m2" / "domain" / "*.java"))
+        for name in ("TimeResourceService", "CandidateRanker", "DispatchService",
+                     "QuoteService", "OnceBillingService"):
+            srcs.append(str(M2SRC / "com" / "homecare" / "m2" / "service" / (name + ".java")))
+        for name in ("TimeResourceStore", "DispatchStore", "BillingStore",
+                     "InMemoryTimeResourceStore", "InMemoryDispatchStore", "InMemoryBillingStore"):
+            srcs.append(str(M2SRC / "com" / "homecare" / "m2" / "store" / (name + ".java")))
         srcs += [str(VERIFY)]
 
         args = [javac, "--release", "21", "-encoding", "UTF-8", "-d", out] + srcs

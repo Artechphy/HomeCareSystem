@@ -1,0 +1,21 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${PG_HOST:127.0.0.1}:${PG_PORT:5432}/${PG_DATABASE:home_care}
+    username: ${PG_USER:home_care}
+    password: ${PG_PASSWORD:home_care}
+  jackson:
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    local-cache-scope: statement
+
+homecare:
+  auth:
+    jwt-secret: ${HOMECARE_JWT_SECRET:}
+    jwt-ttl: ${HOMECARE_JWT_TTL:PT8H}

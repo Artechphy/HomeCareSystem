@@ -4,9 +4,10 @@ import com.homecare.core.contract.visit.TimeResourceFacade;
 import com.homecare.core.contract.visit.VisitTypes.*;
 import com.homecare.m2.domain.*;
 import com.homecare.m2.domain.SlotRecord.SlotKey;
+import com.homecare.m2.store.InMemoryTimeResourceStore;
+import com.homecare.m2.store.TimeResourceStore;
 import java.time.LocalDate;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * M2-01 共享时间资源服务。实现 TimeResourceFacade，供 M2 派单、M4 合同复用。
@@ -15,22 +16,25 @@ import java.util.concurrent.ConcurrentHashMap;
  * 区间左闭右开 [start,end)；相同 key 且内容完全一致重复锁返回成功；已释放的 key 不复活；
  * 批次 lockAll 要么全成功要么全部不写入（对应数据库的保存点 + 排他约束）。</p>
  *
- * <p>本实现用内存仓储模拟 m2_time_window_slot 的排他语义，便于在 core 骨架未就绪时独立验证。
- * 接入数据库时替换为 MyBatis Mapper + PG16 EXCLUDE 约束即可，业务判定不变。</p>
+ * <p>判定逻辑与存储解耦：默认 {@link InMemoryTimeResourceStore} 供 T01~T11 独立回归，
+ * Spring 装配注入 PostgreSQL 版仓储（PG16 gist EXCLUDE 约束兜底），业务判定不变。</p>
  */
 public class TimeResourceService implements TimeResourceFacade {
 
-    private final Map<SlotKey, SlotRecord> locked = new ConcurrentHashMap<>();
-    private final Set<String> releasedKeys = ConcurrentHashMap.newKeySet();
-    private final Map<String, Availability> availability = new ConcurrentHashMap<>();
+    private final TimeResourceStore store;
+
+    /** 领域回归用：内存仓储。 */
+    public TimeResourceService() { this(new InMemoryTimeResourceStore()); }
+
+    public TimeResourceService(TimeResourceStore store) { this.store = store; }
 
     /** 发布可接单时段：与本人同日区间重叠则 12003。 */
     public Availability publish(String availabilityId, String workerId, LocalDate date,
                                 java.time.LocalTime start, java.time.LocalTime end) {
         Availability a = new Availability(availabilityId, workerId, date, start, end);
-        boolean conflict = availability.values().stream().anyMatch(x -> x.overlaps(a));
+        boolean conflict = store.availabilities().stream().anyMatch(x -> x.overlaps(a));
         if (conflict) throw new M2Exception(12003);
-        availability.put(availabilityId, a);
+        store.saveAvailability(a);
         return a;
     }
 
@@ -39,15 +43,16 @@ public class TimeResourceService implements TimeResourceFacade {
      * 调用方传入判定函数：给定 availability 返回是否存在覆盖它的有效占用。
      */
     public Availability withdraw(String availabilityId, java.util.function.Predicate<Availability> occupied) {
-        Availability a = availability.get(availabilityId);
-        if (a == null) throw new M2Exception(12002);
+        Availability a = store.availabilities().stream()
+                .filter(x -> x.availabilityId().equals(availabilityId)).findFirst()
+                .orElseThrow(() -> new M2Exception(12002));
         if (occupied.test(a)) throw new M2Exception(12003);
-        availability.remove(availabilityId);
+        store.removeAvailability(availabilityId);
         return a;
     }
 
     public List<Availability> listAvailability(String workerId, LocalDate date) {
-        return availability.values().stream()
+        return store.availabilities().stream()
                 .filter(a -> (workerId == null || a.workerId().equals(workerId))
                         && (date == null || a.serviceDate().equals(date)))
                 .sorted(Comparator.comparing(Availability::serviceDate).thenComparing(Availability::startTime))
@@ -62,7 +67,7 @@ public class TimeResourceService implements TimeResourceFacade {
 
     /** 个人/监管日历：返回某 owner 在给定日的 LOCKED 占用。 */
     public List<SlotRecord> slots(String ownerId, LocalDate date) {
-        return locked.values().stream()
+        return store.lockedSlots().stream()
                 .filter(s -> (ownerId == null || s.ownerId().equals(ownerId))
                         && (date == null || s.serviceDate().equals(date)))
                 .sorted(Comparator.comparing(SlotRecord::serviceDate)
@@ -84,11 +89,12 @@ public class TimeResourceService implements TimeResourceFacade {
     /** 检查一批 Visit 是否可锁，返回冲突；不写入。重复同 key 相同内容视为幂等通过。 */
     @Override
     public List<Conflict> check(List<Visit> visits) {
-        Map<SlotKey, SlotRecord> temp = new HashMap<>(locked);
+        Map<SlotKey, SlotRecord> temp = new HashMap<>();
+        for (SlotRecord s : store.lockedSlots()) temp.put(s.key(), s);
         List<Conflict> errors = new ArrayList<>();
         for (Visit v : visits) {
             String idem = v.key().idempotencyKey();
-            if (releasedKeys.contains(idem)) {
+            if (store.releasedKeys().contains(idem)) {
                 errors.add(new Conflict(v.key(), v.window().serviceDate(), "发生项已释放不可复活"));
                 continue;
             }
@@ -123,22 +129,21 @@ public class TimeResourceService implements TimeResourceFacade {
     @Override
     public void lockAll(List<Visit> visits) {
         if (!check(visits).isEmpty()) throw new M2Exception(12003);
-        for (Visit v : visits) {
-            for (SlotRecord s : toSlots(v)) locked.put(s.key(), s);
-        }
+        List<SlotRecord> batch = new ArrayList<>();
+        for (Visit v : visits) batch.addAll(toSlots(v));
+        store.saveSlots(batch);
     }
 
     /** 释放一个发生项的双人占用；释放后该 key 不再可复活。 */
     @Override
     public void release(Key key) {
-        for (String role : List.of("ELDER", "WORKER")) {
-            locked.remove(new SlotKey(key.sourceType(), key.visitId(), role));
-        }
-        releasedKeys.add(key.idempotencyKey());
+        store.release(key.sourceType(), key.visitId(), key.idempotencyKey());
     }
 
     @Override
     public boolean holds(Visit visit) {
-        return toSlots(visit).stream().allMatch(s -> s.equals(locked.get(s.key())));
+        Map<SlotKey, SlotRecord> current = new HashMap<>();
+        for (SlotRecord s : store.lockedSlots()) current.put(s.key(), s);
+        return toSlots(visit).stream().allMatch(s -> s.equals(current.get(s.key())));
     }
 }
