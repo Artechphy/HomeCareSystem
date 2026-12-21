@@ -1,0 +1,16 @@
+package com.homecare.core.contract.visit;
+
+/**
+ * M3 独立开发期说明：
+ *
+ * 本目录 8 个契约文件与 contracts/shared/development-kit/java/ 的评审稿逐字一致
+ * （与 feat/m2-dispatch 分支已放进 backend/core 的同名文件内容相同）。
+ * 因为 feat/m3-fulfillment 所在的 develop 基线尚未包含 com.homecare.core.contract.visit，
+ * 且 M3 无权修改 backend/core，本分支暂把契约源码放在本模块源码根下编译。
+ *
+ * 合并对齐时：若 backend/core 已包含 com.homecare.core.contract.visit，删除本目录即可，
+ * 不得在两个源码根同时保留同名类。
+ */
+final class PackageBoundary {
+    private PackageBoundary() {}
+}
