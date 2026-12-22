@@ -6,6 +6,7 @@
 - [T02 M2 真实预约页面](T02-m2-ui.md)
 - [T03 退单重派独立验收](T03-return-acceptance.md)
 - [T04 平台资料与账目](T04-platform-gaps.md)
+- [前后端物理架构统一](../evidence/physical-unification/README.md)（实施及验证完成，成员验收待签认）
 
 ## 可直接使用的任务提示词
 
