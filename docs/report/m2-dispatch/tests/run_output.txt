@@ -1,0 +1,30 @@
+RUN_EXIT=0
+PASS T01-amount - 报价=86.67
+PASS T01-worker - 入选劳务=U-WORKER-01
+PASS T01-matched - 状态=MATCHED
+PASS T02-nocandidate - 状态=NO_CANDIDATE
+PASS T02-noorder - 工单=null
+PASS T02-nolock - 锁为空
+PASS T03-overlap-reject - 10:59 与 V1 重叠拒绝
+PASS T03-adjacent-ok - 11:00 紧接 V1 可锁
+PASS T04-second-reject - 第二事务冲突被拒
+PASS T04-first-held - 第一事务持有
+PASS T05-elder-conflict - 同老人冲突拒绝
+PASS T06-minutes - 拒绝码 12001
+PASS T07-first-matched - 首次=U-WORKER-01
+PASS T07-reassigned - 重派=U-WORKER-02
+PASS T07-newkey - 新指派键
+PASS T08-idempotent - 同键同结果
+PASS T08-changed - 拒绝码 12006
+PASS T09-unique - 唯一结算
+PASS T09-pending - 异常入 PENDING
+PASS T09-quoted - 原报价=45.00
+PASS T09-adjusted - 改额=40 依据=服务缩水
+PASS T09-no-readjust - 拒绝码 12007
+PASS T10-filtered - 硬过滤后候选=0
+PASS T11-withdraw-blocked - 拒绝码 12003
+PASS T11-still-published - 被占用时段不可撤回
+
+==== M2 RESULT: PASS=25 FAIL=0 ====
+
+--- STDERR ---
