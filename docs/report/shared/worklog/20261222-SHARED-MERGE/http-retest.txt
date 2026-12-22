@@ -1,0 +1,47 @@
+PASS single ReservationFacade [m2ReservationFacade]
+PASS single TimeResourceFacade [timeResourceService]
+PASS single WorkOrderFacade [orderCommandService]
+PASS real M3 WorkOrderFacade
+PASS single FulfillmentFacade [fulfillmentQueryService]
+PASS real M3 FulfillmentFacade
+PASS absent M4 source rejected
+POST /api/common/auth/login HTTP 200 code=0 traceId=419051cdadf149c586083b69cd4833fd
+POST /api/common/auth/login HTTP 200 code=0 traceId=ff6c5a8fff6f4b9d8780e5e1ce2b74b6
+POST /api/common/auth/login HTTP 200 code=0 traceId=fe9e8bf4f84246afbf798af218dfefb1
+POST /api/common/auth/login HTTP 200 code=0 traceId=13d6b0adfbde40e0b40846dde36c6480
+POST /api/common/auth/login HTTP 200 code=0 traceId=1aa07f50aa944785a13b66a22a2d1c34
+GET /api/common/modules HTTP 200 code=0 traceId=099c975c93de4e9db47bcd43fa57c872
+PASS three real modules reported
+POST /api/m2/availability HTTP 201 code=0 traceId=700ec35772d141188399ee2ab7d80dd1
+POST /api/m2/reservations HTTP 201 code=0 traceId=3dd1112093704ac28dd0f6cd9cab401e
+PASS E1 matched
+PASS E1 assignmentId equals visitId
+PASS E1 dual locks
+POST /api/m2/reservations HTTP 201 code=0 traceId=8c9fbcc6d67b42a69dd94102430115a8
+PASS E1 repeat returns same order
+POST /api/m3/orders/O4eba8a4473d14d7f9e84/code HTTP 403 code=13002 traceId=eda2f71d1761455c89769aca2c2e648c
+POST /api/m3/orders/O4eba8a4473d14d7f9e84/check-out HTTP 409 code=13007 traceId=480ed294aabf4d55a0ec0a46e29d428c
+POST /api/m3/orders/O4eba8a4473d14d7f9e84/code HTTP 200 code=0 traceId=4b8ae0d12572463998d80eaa569385b1
+POST /api/m3/orders/O4eba8a4473d14d7f9e84/check-in HTTP 403 code=13002 traceId=0df60aae299941558fd431884f8b80c7
+POST /api/m3/orders/O4eba8a4473d14d7f9e84/check-in HTTP 200 code=0 traceId=9efaf118d12c46ba999ca0b619b82407
+POST /api/m3/orders/O4eba8a4473d14d7f9e84/check-out HTTP 200 code=0 traceId=310917ea105e4ffea1eb48dc10113d20
+POST /api/m3/orders/O4eba8a4473d14d7f9e84/confirm HTTP 200 code=0 traceId=87a363de61be4856940a1ac2d5b15792
+POST /api/m3/orders/O4eba8a4473d14d7f9e84/rating HTTP 200 code=0 traceId=a34cbfa80fd34a989d9911cd382d55fe
+PASS E1 actual minutes 120
+PASS E1 one settlement 86.67 after repeat scan
+PASS E1 one order after repeat request
+POST /api/m2/availability HTTP 201 code=0 traceId=6e7f64f0135d4ed08f927a63bbef5d7d
+POST /api/m2/availability HTTP 201 code=0 traceId=87c423b9af3f4524b1b144b59324b07e
+POST /api/m2/reservations HTTP 201 code=0 traceId=f20b6b6a85834623bbef2f9d795c5701
+POST /api/m3/orders/O7dfd81274ec14840914e/code HTTP 200 code=0 traceId=b72d88dd1b80467192dc8e1da15bd14b
+POST /api/m2/assignments/A-00000005/return HTTP 200 code=0 traceId=5a636671e4094732b415d4c1f7b2af4f
+PASS E4 new assignment
+PASS E4 two locks released
+POST /api/m3/orders/O7dfd81274ec14840914e/check-in HTTP 409 code=13007 traceId=b2222a217b0b43fdbf2d8c8e32581519
+PASS E4 old order cancelled
+PASS E4 exactly one valid order
+PATCH /api/m1/users/U-ELDER-02/status HTTP 200 code=0 traceId=31dc1604e47b4a0cbccdb65ed8553708
+POST /api/m2/reservations HTTP 403 code=10005 traceId=93e98e9a9c3e4514a8af67a5c6df0507
+PASS E7 suspended account creates no reservation
+PASS E7 unauthorized requests did not alter E1 record
+PASS E1 E4 E7 HTTP and database acceptance
