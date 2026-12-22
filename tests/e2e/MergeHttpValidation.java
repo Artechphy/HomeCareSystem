@@ -45,6 +45,11 @@ public final class MergeHttpValidation {
     }
 
     static JsonNode call(String method, String path, String token, Object payload, boolean ok) throws Exception {
+        return call(method, path, token, payload, ok, 0, 0);
+    }
+
+    static JsonNode call(String method, String path, String token, Object payload, boolean ok,
+                         int expectedStatus, int expectedCode) throws Exception {
         var request = HttpRequest.newBuilder(URI.create(base + path)).header("Content-Type", "application/json");
         if (token != null) request.header("Authorization", "Bearer " + token);
         request.method(method, payload == null ? HttpRequest.BodyPublishers.noBody()
@@ -58,6 +63,8 @@ public final class MergeHttpValidation {
         if (ok ? !(response.statusCode() >= 200 && response.statusCode() < 300 && code == 0)
                 : !(response.statusCode() >= 400 && response.statusCode() < 500 && code > 0))
             throw new AssertionError("Unexpected HTTP result for " + path + ": " + json.path("message").asText());
+        if (expectedStatus != 0 && (response.statusCode() != expectedStatus || code != expectedCode))
+            throw new AssertionError("Unexpected rejection status/code for " + path);
         return json.path("data");
     }
 
@@ -131,10 +138,10 @@ public final class MergeHttpValidation {
                 check(count("select count(*) from m2_time_window_slot where visit_id=? and status='LOCKED'", assignment)==2, "E1 dual locks");
                 check(order.equals(post("/api/m2/reservations", elder, e1).path("orderId").asText()), "E1 repeat returns same order");
                 String path="/api/m3/orders/"+order;
-                call("POST", path+"/code", other, null, false);
-                call("POST", path+"/check-out", w1, Map.of("summary","test"), false);
+                call("POST", path+"/code", other, null, false, 403, 13002);
+                call("POST", path+"/check-out", w1, Map.of("summary","test"), false, 409, 13007);
                 String code=post(path+"/code", elder, null).path("code").asText();
-                call("POST", path+"/check-in", w2, Map.of("code",code), false);
+                call("POST", path+"/check-in", w2, Map.of("code",code), false, 403, 13002);
                 post(path+"/check-in", w1, Map.of("code",code));
                 CLOCK.set(DATE, 11);
                 post(path+"/check-out", w1, Map.of("summary","acceptance"));
@@ -150,13 +157,15 @@ public final class MergeHttpValidation {
                 if (mode.equals("E7") || mode.equals("all")) {
                     call("PATCH","/api/m1/users/U-ELDER-02/status",admin,Map.of("status","PAUSED"),true);
                     int before=count("select count(*) from m2_reservation");
-                    call("POST","/api/m2/reservations",other,request(DATE.plusDays(2),"MERGE-E7",false),false);
+                    call("POST","/api/m2/reservations",other,request(DATE.plusDays(2),"MERGE-E7",false),false,403,10005);
                     check(count("select count(*) from m2_reservation")==before,"E7 suspended account creates no reservation");
                     check(count("select count(*) from m3_fulfillment_record where order_id=? and actual_minutes=120",order)==1,"E7 unauthorized requests did not alter E1 record");
                     int bills=count("select count(*) from m2_once_settlement");
-                    call("POST", "/api/m2/settlements/UNKNOWN/review", elder,
-                            Map.of("amount", 1, "reason", "acceptance"), false);
-                    check(count("select count(*) from m2_once_settlement")==bills, "E7 ordinary user cannot review");
+                    String bill = db.queryForObject("select settlement_id from m2_once_settlement where order_id=?", String.class, order);
+                    call("POST", "/api/m2/settlements/" + bill + "/review", elder,
+                            Map.of("amount", 1, "reason", "acceptance"), false, 403, 10003);
+                    check(count("select count(*) from m2_once_settlement")==bills
+                            && count("select count(*) from m2_once_settlement where order_id=? and amount=86.67", order)==1, "E7 ordinary user cannot review");
                     System.out.println("SCENARIO E7 PARTIAL");
                 }
             }
@@ -178,7 +187,7 @@ public final class MergeHttpValidation {
                 String newAssignment = replacement.path("assignmentId").asText();
                 check(count("select count(*) from m2_time_window_slot where visit_id=? and status='LOCKED'",newAssignment)==2,"E4 replacement has two locks");
                 check(!e4.path("workerId").asText().equals(replacement.path("workerId").asText()),"E4 replacement worker differs");
-                call("POST",oldPath+"/check-in",oldWorker,Map.of("code",oldCode),false);
+                call("POST",oldPath+"/check-in",oldWorker,Map.of("code",oldCode),false,409,13007);
                 check(count("select count(*) from m3_work_order where order_id=? and status='CANCELLED'",oldOrder)==1,"E4 old order cancelled");
                 check(count("select count(*) from m3_work_order where source_id=? and status<>'CANCELLED'",e4.path("reservationId").asText())==1,"E4 exactly one valid order");
                 System.out.println("SCENARIO E4 PASS");
