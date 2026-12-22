@@ -1,3 +1,5 @@
+> 历史 ADR 中的工程路径沿用决策当时的记录。现行公共读取接口位于 `com.homecare.contract`，见 [架构](../architecture.md)。
+
 # ADR-002：结算记录的物理表归属与统一只读聚合规范
 
 - **状态**：已冻结（Accepted）

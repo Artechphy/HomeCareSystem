@@ -8,8 +8,8 @@
 
 ## 1. 前端模块插件零冲突接入契约（React 19 + Vite）
 
-平台壳工程位于 `frontend/shell/`，通过 Vite `import.meta.glob('../../../modules/*/plugin.{ts,tsx}', { eager: true })` 自动发现已注册模块。  
-成员二、三、四只需在各自独占目录新增 `frontend/modules/m{2,3,4}_*/plugin.tsx` 并默认导出 `ModulePlugin`，即可自动替换壳内置的 `MOCK_ADAPTER` 视图，**严禁修改 `frontend/shell/` 任何文件**。
+平台壳工程位于 `frontend/`，通过 Vite `import.meta.glob('../views/*/plugin.{ts,tsx}', { eager: true })` 自动发现已注册模块。
+对应业务视图放入 `frontend/src/views/<领域>/plugin.tsx` 并默认导出 `ModulePlugin`，即可自动替换壳内置的 `MOCK_ADAPTER` 视图。
 
 ```ts
 export type RoleCode = 'ELDER' | 'WORKER' | 'ADMIN';
@@ -44,21 +44,21 @@ export interface ModulePlugin {
 
 ## 2. 后端模块化单体零冲突接入契约（Java 21 + Spring Boot 3 + MyBatis-Plus + PG16）
 
-依据 [ADR-001](../../docs/adr/ADR-001-tech-stack.md)，`backend/core/pom.xml` 已通过 `build-helper-maven-plugin` 预纳管四模块源码与资源目录，启动类扫描 `com.homecare` 全包与 `com.homecare.**.mapper`。成员二、三、四**严禁修改 `backend/core/`**，按以下约定放入各自独占目录即自动生效：
+统一 Maven 入口 `backend/pom.xml` 使用标准源码目录；启动类扫描 `com.homecare` 与 `com.homecare.mapper`。按技术层与业务领域组织代码，修改范围见 [分支手册](../../docs/git-branch-handbook.md)。
 
 | 模块 | 独占源码目录 | Java 根包名 | API 路由前缀 | 数据库表前缀 | 错误码段 |
 |---|---|---|---|---|---|
-| **M1 平台框架** | `backend/modules/m1_platform/src/main/java` | `com.homecare.m1` | `/api/common/*`, `/api/m1/*` | `sys_*`, `m1_*` | `11000–11999` |
-| **M2 派单窗口** | `backend/modules/m2_dispatch/src/main/java` | `com.homecare.m2` | `/api/m2/*` | `m2_*` | `12000–12999` |
-| **M3 双方履约** | `backend/modules/m3_fulfillment/src/main/java` | `com.homecare.m3` | `/api/m3/*` | `m3_*` | `13000–13999` |
-| **M4 长期合同** | `backend/modules/m4_contract/src/main/java` | `com.homecare.m4` | `/api/m4/*` | `m4_*` | `14000–14999` |
+| **M1 平台框架** | `backend/src/main/java/com/homecare` | `com.homecare.<技术层>.platform` | `/api/common/*`, `/api/m1/*` | `sys_*`, `m1_*` | `11000–11999` |
+| **M2 派单窗口** | `backend/src/main/java/com/homecare` | `com.homecare.<技术层>.dispatch` | `/api/m2/*` | `m2_*` | `12000–12999` |
+| **M3 双方履约** | `backend/src/main/java/com/homecare` | `com.homecare.<技术层>.fulfillment` | `/api/m3/*` | `m3_*` | `13000–13999` |
+| **M4 长期合同** | `backend/src/main/java/com/homecare` | `com.homecare.<技术层>.agreement` | `/api/m4/*` | `m4_*` | `14000–14999` |
 
 ### 2.1 模块自注册 SPI（`HomeCareModuleDescriptor`）
 
-每个业务模块须注册一个 `@Component` 实现 `com.homecare.core.spi.HomeCareModuleDescriptor`，以便 `GET /api/common/modules` 自动展示真实挂载状态：
+每个业务模块须注册一个 `@Component` 实现 `com.homecare.spi.HomeCareModuleDescriptor`，以便 `GET /api/common/modules` 自动展示真实挂载状态：
 
 ```java
-package com.homecare.core.spi;
+package com.homecare.spi;
 
 public interface HomeCareModuleDescriptor {
     String id();        // "m1_platform" | "m2_dispatch" | "m3_fulfillment" | "m4_contract"
@@ -71,9 +71,9 @@ public interface HomeCareModuleDescriptor {
 }
 ```
 
-### 2.2 鉴权注解与上下文（`com.homecare.core.auth`）
+### 2.2 鉴权注解与上下文（`com.homecare.auth`）
 
-下游 Controller 可直接声明以下注解，由 `backend/core` 的 `AuthInterceptor` 在进入业务代码前强制校验：
+下游 Controller 可直接声明以下注解，由 `backend` 的 `AuthInterceptor` 在进入业务代码前强制校验：
 
 - `@RequireAuth`：要求合法 `Authorization: Bearer <JWT>`，缺失/失效返回 HTTP `401`（`code=10002`）；
 - `@RequireRole({RoleCode.ELDER})`：校验角色，不符返回 HTTP `403`（`code=10003`）；
@@ -83,10 +83,10 @@ public interface HomeCareModuleDescriptor {
 
 ### 2.3 进程内只读服务门面（`M1PlatformFacade`）
 
-M2/M3/M4 严禁跨模块直接查询或修改 `m1_*` 物理表，统一注入 `com.homecare.core.contract.M1PlatformFacade`：
+M2/M3/M4 严禁跨模块直接查询或修改 `m1_*` 物理表，统一注入 `com.homecare.contract.M1PlatformFacade`：
 
 ```java
-package com.homecare.core.contract;
+package com.homecare.contract;
 
 public interface M1PlatformFacade {
     Optional<UserSummaryDto> findUserById(String userId);

@@ -2,9 +2,9 @@ package integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.homecare.core.HomeCareApplication;
-import com.homecare.core.contract.visit.*;
-import com.homecare.m2.service.OnceBillingScheduler;
+import com.homecare.HomeCareApplication;
+import com.homecare.contract.visit.*;
+import com.homecare.service.dispatch.OnceBillingScheduler;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext;
 import org.springframework.context.annotation.Bean;
@@ -107,9 +107,9 @@ public final class MergeHttpValidation {
                 check(beans.size() == 1, "single " + type.getSimpleName() + " " + beans.keySet());
                 var implementation = beans.values().iterator().next().getClass().getName();
                 if (type == WorkOrderFacade.class || type == FulfillmentFacade.class)
-                    check(implementation.contains("com.homecare.m3"), "real M3 " + type.getSimpleName());
+                    check(implementation.contains("com.homecare.service.fulfillment"), "real M3 " + type.getSimpleName());
                 else
-                    check(implementation.contains("com.homecare.m2"), "real M2 " + type.getSimpleName());
+                    check((implementation.contains("com.homecare.service.dispatch") || implementation.contains("com.homecare.config.dispatch")), "real M2 " + type.getSimpleName());
             }
             check(context.getBean(ContractFacade.class).occurrence("UNKNOWN").isEmpty(), "absent M4 source rejected");
             String elder = login("U-ELDER-01"), other = login("U-ELDER-02");

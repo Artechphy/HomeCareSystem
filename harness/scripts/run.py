@@ -26,7 +26,7 @@ CONTAINER = f"home-care-harness-{OWNER}"
 USER = "hc_harness"
 MODULES = ("m1_platform", "m2_dispatch", "m3_fulfillment", "m4_contract")
 SCENARIOS = tuple(f"E{i}" for i in range(1, 8))
-SHELL = ROOT / "frontend/shell"
+SHELL = ROOT / "frontend"
 
 
 class Blocked(Exception):
@@ -232,7 +232,7 @@ def build_backend(state, evidence, *, verify=False):
     ensure_db(state)
     database = fresh_db(state) if verify else "hcmerge"
     env = test_env(state, database)
-    logged(["mvn", "-f", "backend/core/pom.xml", "clean", "verify" if verify else "package"] +
+    logged(["mvn", "-f", "backend/pom.xml", "clean", "verify" if verify else "package"] +
            ([] if verify else ["-DskipTests"]), evidence / "maven.log", env=env)
     return env
 
@@ -290,7 +290,7 @@ def up(state, evidence):
     seed(state)
     if not managed_service(state, "backend"):
         build_backend(state, evidence, verify=False)
-        jar = next((ROOT / "backend/core/target").glob("home-care-*.jar"))
+        jar = next((ROOT / "backend/target").glob("home-care-*.jar"))
         runtime_jar = RUNTIME / "backend.jar"
         shutil.copyfile(jar, runtime_jar)
         port = free_port()
@@ -386,7 +386,7 @@ def doctor(state):
 
 def contract_check(evidence, env):
     kit = ROOT / "contracts/shared/development-kit"
-    runtime = ROOT / "backend/core/src/main/java/com/homecare/core/contract/visit"
+    runtime = ROOT / "backend/src/main/java/com/homecare/contract/visit"
     for path in sorted((kit / "java").glob("*.java")):
         normalize = lambda p: "\n".join(line.rstrip() for line in p.read_text().splitlines()).strip()
         if not (runtime / path.name).exists() or normalize(path) != normalize(runtime / path.name):
@@ -414,8 +414,8 @@ def check(state, evidence):
     env = build_backend(state, evidence, verify=True)
     install_frontend(evidence, build=True)
     contract_check(evidence, env)
-    # Copy historical pure-Java runner to evidence so original logs stay untouched.
-    tests = ROOT / "report/chapters/m2-dispatch/tests"
+    # Copy pure-Java runner to evidence so original logs stay untouched.
+    tests = ROOT / "tests/m2_dispatch"
     if tests.exists():
         copy = evidence / "m2-domain"
         copy.mkdir()
@@ -438,14 +438,14 @@ def verify(state, evidence, requested, results):
     if not supported:
         return
     env = build_backend(state, evidence, verify=False)
-    jar = next((ROOT / "backend/core/target").glob("home-care-*.jar"))
+    jar = next((ROOT / "backend/target").glob("home-care-*.jar"))
     build = evidence / "http-runner"
     build.mkdir()
     with zipfile.ZipFile(jar) as archive:
         for entry in archive.namelist():
             if entry.startswith("BOOT-INF/lib/") and entry.endswith(".jar"):
                 archive.extract(entry, build)
-    classpath = f"{ROOT / 'backend/core/target/classes'}:{build / 'BOOT-INF/lib/*'}"
+    classpath = f"{ROOT / 'backend/target/classes'}:{build / 'BOOT-INF/lib/*'}"
     logged(["javac", "-cp", classpath, "-d", str(build), "tests/e2e/MergeHttpValidation.java"],
            evidence / "http-compile.log", env=env)
     for scenario in supported:

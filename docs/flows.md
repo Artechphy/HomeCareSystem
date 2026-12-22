@@ -1,6 +1,6 @@
 # 跨模块调用、幂等与失败恢复
 
-[产品](product.md) · [实际 Java 接口](../backend/core/src/main/java/com/homecare/core/contract/visit/VisitTypes.java) · [决策](decisions.md)
+[产品](product.md) · [实际 Java 接口](../backend/src/main/java/com/homecare/contract/visit/VisitTypes.java) · [决策](decisions.md)
 
 ## 一次上门如何定位
 

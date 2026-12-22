@@ -1,10 +1,10 @@
 package com.homecare.demo;
 
-import com.homecare.core.auth.*;
-import com.homecare.core.contract.*;
-import com.homecare.core.contract.SettlementRecordDto.*;
-import com.homecare.core.contract.visit.*;
-import com.homecare.core.contract.visit.VisitTypes.*;
+import com.homecare.auth.*;
+import com.homecare.contract.*;
+import com.homecare.contract.SettlementRecordDto.*;
+import com.homecare.contract.visit.*;
+import com.homecare.contract.visit.VisitTypes.*;
 import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;

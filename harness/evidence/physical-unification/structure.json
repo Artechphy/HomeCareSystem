@@ -1,0 +1,15 @@
+{
+  "baseline": "c54dd69548d1c6122acd2412d82a9fcd42a42c7e",
+  "tracked_paths": 177,
+  "removed_empty_placeholders": 10,
+  "moved_java_files": 138,
+  "unchanged_non_java_files": 7,
+  "explicit_config_changes": [
+    "backend/pom.xml",
+    "frontend/src/registry/moduleRegistry.ts",
+    "frontend/tsconfig.json",
+    "frontend/vite.config.ts"
+  ],
+  "unexpected_java_changes": 0,
+  "missing_paths": []
+}

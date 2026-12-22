@@ -1,6 +1,6 @@
 # Home-Care Agent 协作入口
 
-目标是维护可运行、可理解、可验证的居家养老服务系统。M1 平台、M2 派单与资源、M3 工单履约、M4 合同与薪资采用模块化单体。
+目标是维护可运行、可理解、可验证的居家养老服务系统。M1 平台、M2 派单与资源、M3 工单履约、M4 合同与薪资采用模块化单体。前后端分别为 `backend/`、`frontend/` 单工程；Java 在技术层下按 platform、dispatch、fulfillment、agreement 划分，前端的业务页面在 `frontend/src/views/`。公共接口位于 `com.homecare.contract`。
 
 ## 按任务阅读
 
