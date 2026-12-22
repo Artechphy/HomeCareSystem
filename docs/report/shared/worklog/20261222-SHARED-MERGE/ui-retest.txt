@@ -1,0 +1,15 @@
+GET /api/common/modules 200
+GET /api/common/modules 200
+GET /api/common/health 200
+GET /api/common/health 200
+POST /api/common/auth/login 200
+POST /api/common/auth/login 200
+GET /api/m1/services 200
+GET /api/m1/services 200
+POST /api/common/auth/login 200
+GET /api/m1/services 200
+GET /api/m3/orders 200
+M3 list returned 8 items
+GET /api/m3/orders/O1/record 200
+GET /api/m3/orders/O4eba8a4473d14d7f9e84/record 200
+GET /api/m3/orders 200
