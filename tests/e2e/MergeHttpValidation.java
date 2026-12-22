@@ -55,7 +55,8 @@ public final class MergeHttpValidation {
         // Avoid putting tokens, service codes or user profiles in the log.
         System.out.printf("%s %s HTTP %d code=%d traceId=%s%n", method, path, response.statusCode(), code,
                 json.path("traceId").asText());
-        if (ok != (response.statusCode() < 300 && code == 0))
+        if (ok ? !(response.statusCode() >= 200 && response.statusCode() < 300 && code == 0)
+                : !(response.statusCode() >= 400 && response.statusCode() < 500 && code > 0))
             throw new AssertionError("Unexpected HTTP result for " + path + ": " + json.path("message").asText());
         return json.path("data");
     }
@@ -100,61 +101,88 @@ public final class MergeHttpValidation {
                 var implementation = beans.values().iterator().next().getClass().getName();
                 if (type == WorkOrderFacade.class || type == FulfillmentFacade.class)
                     check(implementation.contains("com.homecare.m3"), "real M3 " + type.getSimpleName());
+                else
+                    check(implementation.contains("com.homecare.m2"), "real M2 " + type.getSimpleName());
             }
             check(context.getBean(ContractFacade.class).occurrence("UNKNOWN").isEmpty(), "absent M4 source rejected");
             String elder = login("U-ELDER-01"), other = login("U-ELDER-02");
             String w1 = login("U-WORKER-01"), w2 = login("U-WORKER-02"), admin = login("U-ADMIN-01");
             var modules = call("GET", "/api/common/modules", elder, null, true);
-            check(modules.size()==3, "three real modules reported");
+            for (String id : java.util.List.of("m1_platform", "m2_dispatch", "m3_fulfillment")) {
+                boolean mounted = false;
+                for (JsonNode module : modules) {
+                    if (id.equals(module.path("id").asText()) && "LIVE".equals(module.path("mode").asText())) mounted = true;
+                }
+                check(mounted, "LIVE module " + id);
+            }
 
-            availability(w1, "MERGE-AV1", DATE);
-            var e1 = request(DATE, "MERGE-E1", true);
-            var response = post("/api/m2/reservations", elder, e1);
-            String order = response.path("orderId").asText();
-            String reservation = response.path("reservationId").asText();
-            check("MATCHED".equals(response.path("status").asText()), "E1 matched");
-            String assignment = db.queryForObject("select assignment_id from m2_assignment where order_id=?", String.class, order);
-            check(count("select count(*) from m3_work_order where order_id=? and visit_id=?", order, assignment)==1, "E1 assignmentId equals visitId");
-            check(count("select count(*) from m2_time_window_slot where visit_id=? and status='LOCKED'", assignment)==2, "E1 dual locks");
-            check(order.equals(post("/api/m2/reservations", elder, e1).path("orderId").asText()), "E1 repeat returns same order");
-            String path="/api/m3/orders/"+order;
-            call("POST", path+"/code", other, null, false);
-            call("POST", path+"/check-out", w1, Map.of("summary","test"), false);
-            String code=post(path+"/code", elder, null).path("code").asText();
-            call("POST", path+"/check-in", w2, Map.of("code",code), false);
-            post(path+"/check-in", w1, Map.of("code",code));
-            CLOCK.set(DATE, 11);
-            post(path+"/check-out", w1, Map.of("summary","acceptance"));
-            post(path+"/confirm", elder, null);
-            var record=post(path+"/rating", elder, Map.of("rating",5,"comment","acceptance"));
-            check(record.path("actualMinutes").asInt()==120, "E1 actual minutes 120");
-            context.getBean(OnceBillingScheduler.class).scan();
-            context.getBean(OnceBillingScheduler.class).scan();
-            check(count("select count(*) from m2_once_settlement where order_id=? and amount=86.67", order)==1, "E1 one settlement 86.67 after repeat scan");
-            check(count("select count(*) from m3_work_order where source_id=?",reservation)==1, "E1 one order after repeat request");
+            String mode = args.length == 0 ? "all" : args[0];
+            if (!java.util.Set.of("E1", "E4", "E7", "all").contains(mode))
+                throw new IllegalArgumentException("Supported scenarios: E1, E4, E7, all");
+            if (!mode.equals("E4")) {
+                availability(w1, "MERGE-AV1", DATE);
+                var e1 = request(DATE, "MERGE-E1", true);
+                var response = post("/api/m2/reservations", elder, e1);
+                String order = response.path("orderId").asText();
+                String reservation = response.path("reservationId").asText();
+                check("MATCHED".equals(response.path("status").asText()), "E1 matched");
+                String assignment = db.queryForObject("select assignment_id from m2_assignment where order_id=?", String.class, order);
+                check(count("select count(*) from m3_work_order where order_id=? and visit_id=?", order, assignment)==1, "E1 assignmentId equals visitId");
+                check(count("select count(*) from m2_time_window_slot where visit_id=? and status='LOCKED'", assignment)==2, "E1 dual locks");
+                check(order.equals(post("/api/m2/reservations", elder, e1).path("orderId").asText()), "E1 repeat returns same order");
+                String path="/api/m3/orders/"+order;
+                call("POST", path+"/code", other, null, false);
+                call("POST", path+"/check-out", w1, Map.of("summary","test"), false);
+                String code=post(path+"/code", elder, null).path("code").asText();
+                call("POST", path+"/check-in", w2, Map.of("code",code), false);
+                post(path+"/check-in", w1, Map.of("code",code));
+                CLOCK.set(DATE, 11);
+                post(path+"/check-out", w1, Map.of("summary","acceptance"));
+                post(path+"/confirm", elder, null);
+                var record=post(path+"/rating", elder, Map.of("rating",5,"comment","acceptance"));
+                check(record.path("actualMinutes").asInt()==120, "E1 actual minutes 120");
+                context.getBean(OnceBillingScheduler.class).scan();
+                context.getBean(OnceBillingScheduler.class).scan();
+                check(count("select count(*) from m2_once_settlement where order_id=? and amount=86.67", order)==1, "E1 one settlement 86.67 after repeat scan");
+                check(count("select count(*) from m3_work_order where source_id=?",reservation)==1, "E1 one order after repeat request");
 
-            LocalDate second=DATE.plusDays(1);
-            CLOCK.set(second,9);
-            availability(w1,"MERGE-AV2",second);
-            availability(w2,"MERGE-AV3",second);
-            var e4=post("/api/m2/reservations", elder, request(second,"MERGE-E4",false));
-            String oldOrder=e4.path("orderId").asText();
-            String oldAssignment=db.queryForObject("select assignment_id from m2_assignment where order_id=?",String.class,oldOrder);
-            String oldWorker=e4.path("workerId").asText().equals("U-WORKER-01")?w1:w2;
-            String oldPath="/api/m3/orders/"+oldOrder;
-            String oldCode=post(oldPath+"/code",elder,null).path("code").asText();
-            var replacement=post("/api/m2/assignments/"+oldAssignment+"/return",oldWorker,Map.of("reason","acceptance"));
-            check(!oldAssignment.equals(replacement.path("assignmentId").asText()) && !replacement.path("assignmentId").asText().isBlank(),"E4 new assignment");
-            check(count("select count(*) from m2_time_window_slot where visit_id=? and status='RELEASED'",oldAssignment)==2,"E4 two locks released");
-            call("POST",oldPath+"/check-in",oldWorker,Map.of("code",oldCode),false);
-            check(count("select count(*) from m3_work_order where order_id=? and status='CANCELLED'",oldOrder)==1,"E4 old order cancelled");
-            check(count("select count(*) from m3_work_order where source_id=? and status<>'CANCELLED'",e4.path("reservationId").asText())==1,"E4 exactly one valid order");
-            call("PATCH","/api/m1/users/U-ELDER-02/status",admin,Map.of("status","PAUSED"),true);
-            int before=count("select count(*) from m2_reservation");
-            call("POST","/api/m2/reservations",other,request(second.plusDays(1),"MERGE-E7",false),false);
-            check(count("select count(*) from m2_reservation")==before,"E7 suspended account creates no reservation");
-            check(count("select count(*) from m3_fulfillment_record where order_id=? and actual_minutes=120",order)==1,"E7 unauthorized requests did not alter E1 record");
-            System.out.println("PASS E1 E4 E7 HTTP and database acceptance");
+                System.out.println("SCENARIO E1 PASS");
+                if (mode.equals("E7") || mode.equals("all")) {
+                    call("PATCH","/api/m1/users/U-ELDER-02/status",admin,Map.of("status","PAUSED"),true);
+                    int before=count("select count(*) from m2_reservation");
+                    call("POST","/api/m2/reservations",other,request(DATE.plusDays(2),"MERGE-E7",false),false);
+                    check(count("select count(*) from m2_reservation")==before,"E7 suspended account creates no reservation");
+                    check(count("select count(*) from m3_fulfillment_record where order_id=? and actual_minutes=120",order)==1,"E7 unauthorized requests did not alter E1 record");
+                    int bills=count("select count(*) from m2_once_settlement");
+                    call("POST", "/api/m2/settlements/UNKNOWN/review", elder,
+                            Map.of("amount", 1, "reason", "acceptance"), false);
+                    check(count("select count(*) from m2_once_settlement")==bills, "E7 ordinary user cannot review");
+                    System.out.println("SCENARIO E7 PARTIAL");
+                }
+            }
+            if (mode.equals("E4") || mode.equals("all")) {
+                LocalDate second=DATE.plusDays(1);
+                CLOCK.set(second,9);
+                availability(w1,"MERGE-AV2",second);
+                availability(w2,"MERGE-AV3",second);
+                var e4=post("/api/m2/reservations", elder, request(second,"MERGE-E4",false));
+                String oldOrder=e4.path("orderId").asText();
+                String oldAssignment=db.queryForObject("select assignment_id from m2_assignment where order_id=?",String.class,oldOrder);
+                String oldWorker=e4.path("workerId").asText().equals("U-WORKER-01")?w1:w2;
+                String oldPath="/api/m3/orders/"+oldOrder;
+                String oldCode=post(oldPath+"/code",elder,null).path("code").asText();
+                var replacement=post("/api/m2/assignments/"+oldAssignment+"/return",oldWorker,Map.of("reason","acceptance"));
+                check(!oldAssignment.equals(replacement.path("assignmentId").asText()) && !replacement.path("assignmentId").asText().isBlank(),"E4 new assignment");
+                check(count("select count(*) from m2_time_window_slot where visit_id=? and status='RELEASED'",oldAssignment)==2,"E4 two locks released");
+                check(count("select count(*) from m2_assignment where assignment_id=? and status='RETURNED'",oldAssignment)==1,"E4 old assignment returned");
+                String newAssignment = replacement.path("assignmentId").asText();
+                check(count("select count(*) from m2_time_window_slot where visit_id=? and status='LOCKED'",newAssignment)==2,"E4 replacement has two locks");
+                check(!e4.path("workerId").asText().equals(replacement.path("workerId").asText()),"E4 replacement worker differs");
+                call("POST",oldPath+"/check-in",oldWorker,Map.of("code",oldCode),false);
+                check(count("select count(*) from m3_work_order where order_id=? and status='CANCELLED'",oldOrder)==1,"E4 old order cancelled");
+                check(count("select count(*) from m3_work_order where source_id=? and status<>'CANCELLED'",e4.path("reservationId").asText())==1,"E4 exactly one valid order");
+                System.out.println("SCENARIO E4 PASS");
+            }
         }
     }
 }
