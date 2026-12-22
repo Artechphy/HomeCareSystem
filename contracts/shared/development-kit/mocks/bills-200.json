@@ -1,0 +1,29 @@
+{
+  "operationId": "bills",
+  "status": 200,
+  "request": null,
+  "response": {
+    "data": {
+      "items": [
+        {
+          "elderId": "U-ELDER-01",
+          "workerId": "U-WORKER-01",
+          "settlementId": "B2",
+          "settlementType": "CONTRACT_PERIOD",
+          "refId": "C1",
+          "periodLabel": "2027-01 合同月薪",
+          "amount": 2800,
+          "status": "PENDING",
+          "createdAt": "2027-01-01T00:00:00+08:00"
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "pageSize": 20
+    },
+    "code": 0,
+    "message": "OK",
+    "traceId": "demo-bills",
+    "timestamp": "2027-01-04T09:00:00+08:00"
+  }
+}

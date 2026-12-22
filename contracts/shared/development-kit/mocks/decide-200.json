@@ -1,0 +1,42 @@
+{
+  "operationId": "decide",
+  "status": 200,
+  "request": {
+    "approved": true
+  },
+  "response": {
+    "data": {
+      "contractId": "C1",
+      "elderId": "U-ELDER-01",
+      "workerId": "U-WORKER-01",
+      "status": "ACTIVE",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-31",
+      "planId": "P1",
+      "versionNo": 1,
+      "terms": {
+        "frequency": "WEEKLY",
+        "weekdays": [
+          1
+        ],
+        "startTime": "09:00",
+        "endTime": "11:00",
+        "items": [
+          {
+            "serviceId": "SVC-01",
+            "minutes": 80
+          },
+          {
+            "serviceId": "SVC-02",
+            "minutes": 40
+          }
+        ],
+        "monthlySalary": 2800
+      }
+    },
+    "code": 0,
+    "message": "OK",
+    "traceId": "demo-decide",
+    "timestamp": "2026-12-10T09:00:00+08:00"
+  }
+}

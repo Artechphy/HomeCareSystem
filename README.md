@@ -4,6 +4,8 @@
 
 ## 1. 核心入口文档
 
+**[四模块开发导航](docs/baseline/development-design/README.md)** · [接口、SQL、Mock 和复跑方法](contracts/shared/development-kit/README.md)（小组评审稿）
+
 - **业务与分工基线**：[docs/baseline/overall-architecture.md](docs/baseline/overall-architecture.md)
 - **Git 分支协作手册（人 & AI Agent 共读）**：[docs/git-branch-handbook.md](docs/git-branch-handbook.md)
 - **关键路径图与里程碑排期**：[docs/critical-path.md](docs/critical-path.md)
@@ -12,21 +14,24 @@
 
 ## 2. 四人纵向分支分工
 
-| 成员 | 业务模块 | 专属开发分支 | 表/接口/报告前缀 |
+唯一持续集成主干为 `main`，旧分支保留历史。以最新主干派生所属模块短期分支，通过 PR 合入。
+
+| 成员 | 业务模块 | 短期开发分支前缀 | 表/接口/报告前缀 |
 |---|---|---|---|
-| 成员一 | 平台框架设计 | `feat/m1-platform` | `m1_` / `/api/m1/*` / `m1_fig_*` |
-| 成员二 | 派单算法与时间窗口匹配 | `feat/m2-dispatch` | `m2_` / `/api/m2/*` / `m2_fig_*` |
-| 成员三 | 服务双方的履约设计 | `feat/m3-fulfillment` | `m3_` / `/api/m3/*` / `m3_fig_*` |
-| 成员四 | 长期合同设计 | `feat/m4-contract` | `m4_` / `/api/m4/*` / `m4_fig_*` |
+| 成员一 | 平台框架设计 | `feat/m1-*` | `m1_` / `/api/m1/*` / `m1_fig_*` |
+| 成员二 | 派单算法与时间窗口匹配 | `feat/m2-*` | `m2_` / `/api/m2/*` / `m2_fig_*` |
+| 成员三 | 服务双方的履约设计 | `feat/m3-*` | `m3_` / `/api/m3/*` / `m3_fig_*` |
+| 成员四 | 长期合同设计 | `feat/m4-*` | `m4_` / `/api/m4/*` / `m4_fig_*` |
 
 ## 3. 快速上手
 
 ```bash
-# 1. 切换到自己的模块分支（以成员二为例）
-git checkout feat/m2-dispatch
+# 1. 从当前主干为自己的任务创建模块分支（以成员二为例）
+git fetch origin
+git switch -c feat/m2-topic origin/main
 
 # 2. 开发前先从集成分支同步最新契约与底座
-git fetch origin && git rebase origin/develop   # 若已配置远端；纯本地则 git rebase develop
+git fetch origin && git rebase origin/main   # 若已配置远端；纯本地则 git rebase main
 
 # 3. 提交前执行目录所有权边界自检（防止越界修改他人文件）
 bash scripts/check-ownership.sh

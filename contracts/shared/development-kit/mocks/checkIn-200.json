@@ -1,0 +1,38 @@
+{
+  "operationId": "checkIn",
+  "status": 200,
+  "request": {
+    "code": "024680"
+  },
+  "response": {
+    "data": {
+      "serviceDate": "2027-01-04",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "elderId": "U-ELDER-01",
+      "workerId": "U-WORKER-01",
+      "orderId": "O2",
+      "sourceType": "CONTRACT",
+      "sourceId": "C1",
+      "visitId": "V1",
+      "planId": "P1",
+      "status": "IN_SERVICE",
+      "items": [
+        {
+          "serviceId": "SVC-01",
+          "minutes": 80,
+          "serviceName": "居家日常保洁"
+        },
+        {
+          "serviceId": "SVC-02",
+          "minutes": 40,
+          "serviceName": "衣物清洗与晾晒收纳"
+        }
+      ]
+    },
+    "code": 0,
+    "message": "OK",
+    "traceId": "demo-checkIn",
+    "timestamp": "2027-01-04T09:00:00+08:00"
+  }
+}

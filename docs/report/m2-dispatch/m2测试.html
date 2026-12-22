@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M2 派单与时间窗口 · 测试报告</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2430; --sub:#5b6472; --line:#e3e7ee;
+    --accent:#2f6fd0; --ok:#1a8a5a; --okbg:#e7f6ee; --warn:#b8860b; --warnbg:#fdf6e3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.65;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:36px 28px 64px}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+    border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--sub);font-size:14px}
+  .badge{background:var(--okbg);color:var(--ok);font-weight:700;font-size:14px;
+    padding:8px 16px;border-radius:20px;white-space:nowrap;border:1px solid #bfe6d1}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 24px;margin-bottom:20px;box-shadow:0 2px 10px rgba(30,50,90,.04)}
+  h2{font-size:18px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--accent)}
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:14px}
+  .kv dt{color:var(--sub)} .kv dd{margin:0}
+  .metrics{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .metric{flex:1;min-width:130px;background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;padding:14px 16px;text-align:center}
+  .metric .n{font-size:28px;font-weight:800;color:var(--accent)}
+  .metric.ok .n{color:var(--ok)} .metric .l{font-size:12px;color:var(--sub);margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eef2f8;font-weight:600}
+  tr:nth-child(even) td{background:#fbfcfe}
+  .pass{color:var(--ok);font-weight:700}
+  code{background:#eef1f6;padding:1px 6px;border-radius:5px;font-size:13px;
+    font-family:Consolas,"Courier New",monospace}
+  pre{background:#1f2430;color:#d6d6d6;padding:16px 18px;border-radius:9px;
+    overflow:auto;font-size:12.5px;font-family:Consolas,monospace;line-height:1.55}
+  .shot{width:100%;max-width:760px;display:block;margin:6px auto 0;
+    border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 22px rgba(20,30,60,.12)}
+  .note{background:var(--warnbg);border-left:4px solid var(--warn);padding:12px 16px;
+    border-radius:6px;font-size:13.5px;color:#6b5410}
+  ul{margin:8px 0 0;padding-left:20px} li{margin:5px 0}
+  footer{text-align:center;color:var(--sub);font-size:12.5px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>M2 派单与时间窗口 · 测试报告</h1>
+      <div class="sub">HomeCareSystem 系统分析大作业 &nbsp;|&nbsp; 分支 feat/m2-dispatch &nbsp;|&nbsp; 测试 2026-12-12 · 整理 2026-12-13</div>
+    </div>
+    <div class="badge">✓ 全部通过</div>
+  </header>
+
+  <div class="metrics">
+    <div class="metric ok"><div class="n">25 / 25</div><div class="l">断言通过</div></div>
+    <div class="metric ok"><div class="n">0</div><div class="l">失败</div></div>
+    <div class="metric"><div class="n">11</div><div class="l">验收用例 T01–T11</div></div>
+    <div class="metric"><div class="n">0</div><div class="l">编译错误</div></div>
+  </div>
+
+  <div class="card">
+    <h2>一、测试环境</h2>
+    <dl class="kv">
+      <dt>代码位置</dt><dd><code>D:\javawork_qimo\HomeCareSystem</code>（本地仓库 · 分支 feat/m2-dispatch）</dd>
+      <dt>被测源码</dt><dd><code>backend/modules/m2_dispatch/src/main/java/com/homecare/m2/**</code></dd>
+      <dt>测试用例</dt><dd><code>report/m2-dispatch/tests/M2Verification.java</code>（测试已从代码仓库移出，统一放在本报告目录）</dd>
+      <dt>JDK</dt><dd>JDK 25（<code>--release 21</code> 兼容编译，符合 ADR-001 冻结的 Java 21）</dd>
+      <dt>脚本</dt><dd>Python 3.13.12 · <code>report/m2-dispatch/tests/run_m2_test.py</code>（编译+运行+日志）、<code>make_screenshot.py</code>（截图）</dd>
+      <dt>依赖模式</dt><dd>development-kit 的 MemoryKit 充当 M1/M3 替身，独立验证 M2 领域逻辑</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>二、运行截图</h2>
+    <p class="sub" style="margin-top:0">下述截图为本次真实编译并运行测试后的终端输出：</p>
+    <img class="shot" src="m2_test_screenshot.png" alt="M2 测试运行终端输出截图">
+  </div>
+
+  <div class="card">
+    <h2>三、用例与结果对照</h2>
+    <table>
+      <thead><tr><th style="width:96px">用例</th><th>验证点</th><th style="width:64px">结果</th></tr></thead>
+      <tbody>
+        <tr><td>T01</td><td>报价 80×45 + 40×40 = 86.67 元；仅双技能劳务入选；状态 MATCHED</td><td class="pass">PASS</td></tr>
+        <tr><td>T02</td><td>早于可用时段 07:00 → NO_CANDIDATE，无工单、无锁</td><td class="pass">PASS</td></tr>
+        <tr><td>T03</td><td>10:59 与 09:00–11:00 重叠被拒；11:00 紧接可锁（左闭右开 [start,end)）</td><td class="pass">PASS</td></tr>
+        <tr><td>T04</td><td>并发冲突：第二事务被拒，先到事务持有锁</td><td class="pass">PASS</td></tr>
+        <tr><td>T05</td><td>合同占用下，同老人换劳务仍冲突拒绝</td><td class="pass">PASS</td></tr>
+        <tr><td>T06</td><td>服务时长与时长窗口不符 → 拒绝码 12001</td><td class="pass">PASS</td></tr>
+        <tr><td>T07</td><td>退单重派：首次 U-WORKER-01 → 重派 U-WORKER-02，生成新指派键</td><td class="pass">PASS</td></tr>
+        <tr><td>T08</td><td>幂等：同 requestId 同载荷返回原结果；改报价 → 12006</td><td class="pass">PASS</td></tr>
+        <tr><td>T09</td><td>按次结算唯一；异常入 PENDING；报价 45.00；复核改额 40 留依据；二次改额 → 12007</td><td class="pass">PASS</td></tr>
+        <tr><td>T10</td><td>无可用时段硬过滤后候选为 0</td><td class="pass">PASS</td></tr>
+        <tr><td>T11</td><td>被占用时段撤回 → 12003，时段仍保持发布</td><td class="pass">PASS</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>四、复跑方式</h2>
+    <pre>cd report/m2-dispatch/tests
+python run_m2_test.py        # 编译+运行，日志写入本目录
+python make_screenshot.py    # 截图写入上一级 report/m2-dispatch/
+# 脚本从仓库根读取 M2 源码与契约：优先环境变量 HOME_CARE_REPO，
+# 否则用默认位置 D:\javawork_qimo\HomeCareSystem；自动探测 JDK(>=21)，临时目录编译不污染工作区</pre>
+    <p class="sub" style="margin-bottom:0">底层等价命令：先 <code>javac --release 21 -encoding UTF-8</code> 编译契约+替身+M2源码+验证程序，再 <code>java -ea -cp &lt;out&gt; M2Verification</code>。</p>
+  </div>
+
+  <div class="card">
+    <h2>五、说明与未覆盖范围</h2>
+    <div class="note">本次为<strong>领域逻辑独立验证</strong>（core 骨架由 M1 负责、尚未就绪），使用替身而非真实数据库与真实浏览器。</div>
+    <ul>
+      <li>未覆盖：真实 PostgreSQL 16 的 <code>EXCLUDE USING gist</code> 排他约束（本机无 psql/docker）。</li>
+      <li>未覆盖：HTTP Controller、鉴权切面、Spring Boot 装配、三端页面（待 M1 骨架就绪后接入）。</li>
+      <li>未覆盖：与 M1/M3 真实实现的去 Mock 联调、三主链路 E2E（属 M4 联调阶段）。</li>
+    </ul>
+  </div>
+
+  <footer>HomeCareSystem · M2 派单与时间窗口模块测试报告 · 测试于 2026-12-12 · 整理于 2026-12-13</footer>
+
+</div>
+</body>
+</html>

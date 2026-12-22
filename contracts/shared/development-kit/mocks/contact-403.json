@@ -1,0 +1,12 @@
+{
+  "operationId": "contact",
+  "status": 403,
+  "request": null,
+  "response": {
+    "data": null,
+    "code": 10003,
+    "message": "无权查看上门资料",
+    "traceId": "demo-contact",
+    "timestamp": "2027-01-04T09:00:00+08:00"
+  }
+}
