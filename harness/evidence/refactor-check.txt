@@ -1,0 +1,70 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.118 s -- in com.homecare.m1.M1OfflineWiringTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.906 s -- in com.homecare.m1.M1PlatformIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.homecare.core.auth.JwtTokenServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.536 s -- in com.homecare.m3.M3FulfillmentIntegrationTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+transforming...
+✓ 1644 modules transformed.
+✓ built in 766ms
+PASS Java fixtures: retry, payload, source, lock batch, evidence, reassignment, privacy and bills
+PASS TypeScript strict and request routing
+PASS OpenAPI 59 operations, 12 samples; mode=structural (schema validation not run)
+PASS links in 47 pages, module dictionaries and status enums
+PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 老人档案角色外键 (fk_m1_elder_user).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 劳务档案角色外键 (fk_m1_worker_user).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 已有档案的账号角色一致性 (fk_m1_worker_user).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 非法账号角色 (ck_m1_user_role).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 非法账号状态 (ck_m1_user_status).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 非法服务分类 (ck_m1_service_category).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 负时长 (ck_m1_service_duration).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 负单价 (ck_m1_service_hourly_rate).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 重复手机号 (uk_m1_user_phone).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 重复劳务技能 (pk_m1_worker_skill).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 不存在的技能项目外键 (fk_m1_skill_service).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 凭证账号外键 (sys_user_credential_user_id_fkey).
+psql:/db/m1_platform/03_verify_constraints.sql:61: NOTICE:  PASS 凭证级联删除。
+PASS isolated m1_platform
+PASS isolated m2_dispatch
+PASS isolated m3_fulfillment
+PASS isolated m4_contract
+psql:/db/m4_contract/01_schema.sql:4: NOTICE:  extension "btree_gist" already exists, skipping
+PASS combined, references, payload hashes, reassign, rollback
+PASS two concurrent sessions, one lock committed
+PASS protected main exit=1
+PASS own module Chinese report exit=0
+PASS cross-module source exit=1
+PASS rename across ownership boundary exit=1
+PASS authorized harness path exit=0
+PASS alignment cannot edit business code exit=1
+PASS authorized integration business path exit=0
+PASS integration cannot change arbitrary file exit=1
+PASS unrelated history exit=1
+52 active documents checked, 0 missing paths
+PASS T01-amount - 报价=86.67
+PASS T01-worker - 入选劳务=U-WORKER-01
+PASS T01-matched - 状态=MATCHED
+PASS T02-nocandidate - 状态=NO_CANDIDATE
+PASS T02-noorder - 工单=null
+PASS T02-nolock - 锁为空
+PASS T03-overlap-reject - 10:59 与 V1 重叠拒绝
+PASS T03-adjacent-ok - 11:00 紧接 V1 可锁
+PASS T04-second-reject - 第二事务冲突被拒
+PASS T04-first-held - 第一事务持有
+PASS T05-elder-conflict - 同老人冲突拒绝
+PASS T06-minutes - 拒绝码 12001
+PASS T07-first-matched - 首次=U-WORKER-01
+PASS T07-reassigned - 重派=U-WORKER-02
+PASS T07-newkey - 新指派键
+PASS T08-idempotent - 同键同结果
+PASS T08-changed - 拒绝码 12006
+PASS T09-unique - 唯一结算
+PASS T09-pending - 异常入 PENDING
+PASS T09-quoted - 原报价=45.00
+PASS T09-adjusted - 改额=40 依据=服务缩水
+PASS T09-no-readjust - 拒绝码 12007
+PASS T10-filtered - 硬过滤后候选=0
+PASS T11-withdraw-blocked - 拒绝码 12003
+PASS T11-still-published - 被占用时段不可撤回
+==== M2 RESULT: PASS=25 FAIL=0 ====
