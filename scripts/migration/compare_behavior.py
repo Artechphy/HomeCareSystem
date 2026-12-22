@@ -1,6 +1,7 @@
 """Compare actual Harness and browser observations, preserving random-ID identity."""
 import argparse
 import json
+import hashlib
 import re
 import zipfile
 from collections import Counter
@@ -33,12 +34,23 @@ def scenario(path):
 
 def dependencies(path):
     with zipfile.ZipFile(path) as archive:
-        return sorted(p.removeprefix('BOOT-INF/lib/') for p in archive.namelist() if p.startswith('BOOT-INF/lib/') and p.endswith('.jar'))
+        return {p.removeprefix('BOOT-INF/lib/'):hashlib.sha256(archive.read(p)).hexdigest()
+                for p in sorted(archive.namelist()) if p.startswith('BOOT-INF/lib/') and p.endswith('.jar')}
+
+
+def compiled_types(path):
+    with zipfile.ZipFile(path) as archive:
+        names = [p.removeprefix('BOOT-INF/classes/').removesuffix('.class').replace('/','.')
+                 for p in archive.namelist() if p.startswith('BOOT-INF/classes/com/homecare/') and p.endswith('.class')]
+    return {classes.get(name.split('$')[0], name.split('$')[0]) + ('$' + name.split('$',1)[1] if '$' in name else '') for name in names}
+
 
 old_tests,new_tests = map(test_counts,(args.before_check,args.after_check))
 assert old_tests==new_tests and old_tests
 old_deps,new_deps=map(dependencies,(args.before_jar,args.after_jar))
 assert old_deps==new_deps
+old_types,new_types=map(compiled_types,(args.before_jar,args.after_jar))
+assert old_types==new_types
 scenarios={}
 for name in ('E1','E4','E7'):
     old,new=[scenario(p/f'{name}.log') for p in (args.before_verify,args.after_verify)]
@@ -57,4 +69,5 @@ old_requests,new_requests=[Counter(tuple(r) for r in b['requests']) for b in (ol
 assert set(old_requests)==set(new_requests)
 old_domain,new_domain=[(p/'m2-domain.log').read_text().splitlines() for p in (args.before_check,args.after_check)]
 assert old_domain==new_domain
-print(json.dumps({'maven_tests':old_tests,'runtime_dependencies':old_deps,'m2_domain_assertions':25,'scenarios':scenarios,'browser_pages':pages,'browser_errors':[],'browser_requests':[{'method':k[0],'path':k[1],'status':k[2],'before_count':old_requests[k],'after_count':new_requests[k]} for k in sorted(old_requests)]},ensure_ascii=False,indent=2))
+domain_count = sum(line.startswith('PASS T') for line in old_domain)
+print(json.dumps({'maven_tests':old_tests,'runtime_dependencies':old_deps,'compiled_application_types':len(old_types),'m2_domain_assertions':domain_count,'scenarios':scenarios,'browser_pages':pages,'browser_errors':[],'browser_requests':[{'method':k[0],'path':k[1],'status':k[2],'before_count':old_requests[k],'after_count':new_requests[k]} for k in sorted(old_requests)]},ensure_ascii=False,indent=2))

@@ -32,7 +32,15 @@ with sync_playwright() as playwright:
         finally:
             page.close(); server.shutdown(); server.server_close(); thread.join()
     browser.close()
-assert results['before']==results['after'], 'Offline UI changed'
+expected = json.loads(json.dumps(results['before']))
+for page,text in expected['states'].items():
+    for old,new in {'frontend/modules/m2_dispatch/':'frontend/src/views/dispatch/',
+                    'frontend/modules/m3_fulfillment/':'frontend/src/views/fulfillment/',
+                    'frontend/modules/m4_contract/':'frontend/src/views/agreement/',
+                    'frontend/modules/*/':'frontend/src/views/*/'}.items():
+        text = text.replace(old,new)
+    expected['states'][page] = text
+assert expected == results['after'], 'Offline UI changed beyond migration path labels'
 assert 'MOCK_ADAPTER' in results['after']['states']['registry'] and 'LIVE 真实模块' in results['after']['states']['registry']
 (args.out/'result.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
 print('Offline home and registered module modes match; no backend available')

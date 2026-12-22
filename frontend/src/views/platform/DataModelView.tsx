@@ -96,7 +96,7 @@ export function DataModelView({ ctx }: { ctx: ShellRuntimeContext }) {
             <Layers size={18} aria-hidden="true" />
             四人模块插件挂载状态（Zero-Conflict Plug-in Registry）
           </h2>
-          <span className="badge badge-neutral">自动扫描 frontend/modules/*/plugin.tsx</span>
+          <span className="badge badge-neutral">自动扫描 frontend/src/views/*/plugin.tsx</span>
         </div>
         <div className="table-wrapper" tabIndex={0} role="region" aria-labelledby="cap-plugins">
           <table className="data-table">

@@ -40,7 +40,13 @@ for old, new in mapping['paths'].items():
     elif new.endswith('.imports'):
         assert pattern.sub(lambda m: replacements[m[0]], data.decode()).encode() == current
     elif new.endswith(('.tsx','.ts')):
-        expected = data.decode().replace('@shell/', '@/').encode()
+        expected = data.decode().replace('@shell/', '@/')
+        for old_path,new_path in {'frontend/modules/m2_dispatch/':'frontend/src/views/dispatch/',
+                                  'frontend/modules/m3_fulfillment/':'frontend/src/views/fulfillment/',
+                                  'frontend/modules/m4_contract/':'frontend/src/views/agreement/',
+                                  'frontend/modules/*/':'frontend/src/views/*/'}.items():
+            expected = expected.replace(old_path,new_path)
+        expected = expected.encode()
         if expected != current:
             assert new.endswith(('moduleRegistry.ts','vite.config.ts')), f'Unexpected frontend source difference: {new}'
             manual.append(new)

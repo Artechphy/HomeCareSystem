@@ -424,7 +424,7 @@ export const FALLBACK_MOCK_PLUGINS: ModulePlugin[] = [
     owner: '成员二',
     branch: 'feat/m2-dispatch',
     mode: 'MOCK_ADAPTER',
-    summary: '当前由壳内置契约 Mock 视图承接；待成员二合入 frontend/modules/m2_dispatch/plugin.tsx 自动无缝替换。',
+    summary: '当前由壳内置契约 Mock 视图承接；待成员二合入 frontend/src/views/dispatch/plugin.tsx 自动无缝替换。',
     routes: [
       {
         id: 'm2-dispatch-view',
@@ -443,7 +443,7 @@ export const FALLBACK_MOCK_PLUGINS: ModulePlugin[] = [
     owner: '成员三',
     branch: 'feat/m3-fulfillment',
     mode: 'MOCK_ADAPTER',
-    summary: '当前由壳内置契约 Mock 视图承接；待成员三合入 frontend/modules/m3_fulfillment/plugin.tsx 自动无缝替换。',
+    summary: '当前由壳内置契约 Mock 视图承接；待成员三合入 frontend/src/views/fulfillment/plugin.tsx 自动无缝替换。',
     routes: [
       {
         id: 'm3-fulfillment-view',
@@ -470,7 +470,7 @@ export const FALLBACK_MOCK_PLUGINS: ModulePlugin[] = [
     owner: '成员四',
     branch: 'feat/m4-contract',
     mode: 'MOCK_ADAPTER',
-    summary: '当前由壳内置契约 Mock 视图承接；待成员四合入 frontend/modules/m4_contract/plugin.tsx 自动无缝替换。',
+    summary: '当前由壳内置契约 Mock 视图承接；待成员四合入 frontend/src/views/agreement/plugin.tsx 自动无缝替换。',
     routes: [
       {
         id: 'm4-contract-view',

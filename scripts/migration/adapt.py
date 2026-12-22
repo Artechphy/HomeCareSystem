@@ -13,7 +13,17 @@ edit('backend/pom.xml',lambda s:re.sub(r'            <plugin>\s*<groupId>org.cod
 edit('backend/src/main/java/com/homecare/HomeCareApplication.java',lambda s:s.replace('com.homecare.**.mapper','com.homecare.mapper'))
 edit('frontend/vite.config.ts',lambda s:s.replace("const shellNodeModules = path.resolve(__dirname, 'node_modules');\n",'').replace("'@shell':", "'@':").replace("      '@modules': path.resolve(__dirname, '../modules'),\n",'').replace("      react: path.resolve(shellNodeModules, 'react'),\n      'react-dom': path.resolve(shellNodeModules, 'react-dom'),\n      'lucide-react': path.resolve(shellNodeModules, 'lucide-react'),\n",'').replace("    fs: {\n      allow: [path.resolve(__dirname, '..')],\n    },\n",''))
 edit('frontend/tsconfig.json',lambda s:s.replace('@shell/*','@/*').replace('      "@modules/*": ["../modules/*"],\n','').replace('"src", "../modules/m1_platform"','"src"'))
-for p in Path('frontend/src').rglob('*.tsx'): edit(p,lambda s:s.replace('@shell/','@/'))
+display_paths = {'frontend/modules/m2_dispatch/': 'frontend/src/views/dispatch/',
+                 'frontend/modules/m3_fulfillment/': 'frontend/src/views/fulfillment/',
+                 'frontend/modules/m4_contract/': 'frontend/src/views/agreement/',
+                 'frontend/modules/*/': 'frontend/src/views/*/'}
+def adapt_view(text):
+    text = text.replace('@shell/', '@/')
+    for old,new in display_paths.items():
+        text = text.replace(old,new)
+    return text
+for p in Path('frontend/src').rglob('*.tsx'):
+    edit(p,adapt_view)
 for p in Path('frontend/src').rglob('*.ts'): edit(p,lambda s:s.replace('@shell/','@/'))
 edit('frontend/src/registry/moduleRegistry.ts',lambda s:re.sub(r'// 自动发现.*?const discoveredModules','// 自动发现业务视图插件，真实插件覆盖同 ID 的演示适配器。\nconst discoveredModules',s,flags=re.S).replace('../../../modules/*/plugin','../views/*/plugin'))
 edit('tests/e2e/MergeHttpValidation.java',lambda s:s.replace('com.homecare.spi.fulfillment"','com.homecare.service.fulfillment"').replace('implementation.contains("com.homecare.spi.dispatch")','(implementation.contains("com.homecare.service.dispatch") || implementation.contains("com.homecare.config.dispatch"))'))
