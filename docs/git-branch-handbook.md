@@ -229,3 +229,7 @@ git reset --hard HEAD~1
 git checkout main -- <被误改的文件路径>
 bash scripts/check-ownership.sh
 ```
+
+## 文档与 Harness 重构授权（过渡）
+
+在 contract/align-* 分支实施经授权的文档、Harness、历史归档及 E2E 验证工具重构。新增 docs/、harness/、report/、archive/、tests/e2e/ 与项目 report/acceptance Skill 路径权限。业务实现仍按模块所有权保护，其他工作树不受影响。
