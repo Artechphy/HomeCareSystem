@@ -405,6 +405,9 @@ def contract_check(evidence, env):
            evidence / "kit-ts.log", cwd=SHELL)
     logged(["node", str(classes / "smoke.js")], evidence / "kit-ts-smoke.log")
     shutil.rmtree(classes)
+    logged(["python3", str(kit / "verification/verify.py"), "--structural-only"],
+           evidence / "kit-openapi-structure.log")
+    logged(["bash", str(kit / "verification/postgres.sh")], evidence / "kit-pg-reference.log")
 
 
 def check(state, evidence):
