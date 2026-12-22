@@ -24,4 +24,4 @@
 
 预取按人员分组的有序区间和统计后，处理候选 n 人、服务 k 项、相关时段 s 条，集合过滤及遍历 O(nk+s)，排序 O(n log n)，最坏尝试 n 次。实现按批次取数，避免在排序比较器内访问数据库。竞争失败按保存点恢复并试下一人。若没有合格人选保留 NO_CANDIDATE，任何时间调整都要老人重新同意。
 
-[退单与事务](../baseline/development-design/m2-dispatch/04-backend-design.md)
+[退单与事务](../../archive/docs/baseline/development-design/m2-dispatch/04-backend-design.md)

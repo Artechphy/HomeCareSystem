@@ -7,6 +7,12 @@ description: 用于 home-care 项目从四模块长期分支迁移到单一 main
 
 目标是让团队尽快在同一个可运行版本上迭代。保留现有业务实现和成员贡献，按原设计修复集成故障。M4 由成员四在新基线上继续开发，不等合同功能完成，不代写 M4。单主干指只有 main 持续接收集成，允许短期任务分支与历史存档。
 
+## 当前目录与已迁移主干判断
+
+截至本次文档重构基线 38cf515，远端 main 已接收 PR #1，main 与 M4 远端同一提交，旧 develop/模块分支保留历史。先执行只读 `git ls-remote --symref origin HEAD 'refs/heads/*'`、`git fetch origin main feat/m4-contract`，核对当前 main 中原 M3 提交祖先、M2 导入清单及实际模块树、M4 与 main 的左右提交数。若迁移已完成，按 [当前 Harness](../../../harness/README.md) 复验并更新交接，不重复导入或推送。运行 inventory.py 仅用于历史拓扑或只读调查。
+
+以下阶段命令专用于迁移前隔离副本，使用该旧提交当时的分支手册、docs/baseline、docs/report 与 .agent/skills/home-care-report 工具。现行树的历史路径映射见 [归档索引](../../../archive/README.md)，当前业务入口见 [产品](../../../docs/product.md)、[架构](../../../docs/architecture.md)、[流程](../../../docs/flows.md)；实际联调入口是 `./harness/run verify all`。本 Skill 保留原授权边界与恢复方案，不能据旧流程再次改写已发布 main。
+
 ## 1. 确定范围和现场
 
 - 只讨论、检查或制订计划时只读。要求执行时从隔离集成开始，按用户已授予的权限推进。逐项区分本地提交、推送候选、合入 main、切换默认分支、更新 M4 远端和发消息。已授权的步骤不重复确认。没有远端授权也要完成本地可做的工作，交付可恢复的候选和验收单。删除旧分支、改写已发布历史、放宽保护规则须有专门授权。

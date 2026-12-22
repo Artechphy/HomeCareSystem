@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 kit = Path(__file__).resolve().parents[1]
 root = kit.parents[2]
-design = root / "docs/baseline/development-design"
+design = root / "archive/docs/baseline/development-design"
 spec = json.loads((kit / "openapi/home-care.json").read_text())
 validate(spec)
 operations = {}
@@ -59,5 +59,11 @@ docs = list(design.rglob("*.md")) + list(kit.rglob("*.md")) + list((root / "docs
 for page in docs:
     for href in re.findall(r"\]\(([^)]+)\)",page.read_text()):
         if "://" not in href:
-            assert (page.parent / href.split("#")[0]).exists(), (page,href)
+            target = (page.parent / href.split("#")[0]).resolve()
+            if not target.exists() and page.is_relative_to(root / "archive"):
+                historical = root / page.relative_to(root / "archive")
+                target = (historical.parent / href.split("#")[0]).resolve()
+                if target.is_relative_to(root / "docs/baseline"):
+                    target = root / "archive" / target.relative_to(root)
+            assert target.exists(), (page, href)
 print(f"PASS links in {len(docs)} pages, module dictionaries and status enums")

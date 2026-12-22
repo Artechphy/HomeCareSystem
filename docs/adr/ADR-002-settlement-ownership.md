@@ -3,7 +3,7 @@
 - **状态**：已冻结（Accepted）
 - **决策日期**：2026-12-10
 - **牵头 / 确认**：成员一（M1）协调，成员二（M2）与成员四（M4）按写入边界执行
-- **关联文档**：[跨模块数据对齐契约](../../contracts/m1-platform/data-model-alignment.md) · [公共契约](../../contracts/shared/shared-contract.md) · [第 5 章数据建模](../report/m1-platform/03-data-modeling.md)
+- **关联文档**：[跨模块数据对齐契约](../../contracts/m1-platform/data-model-alignment.md) · [公共契约](../../contracts/shared/shared-contract.md) · [第 5 章数据建模](../../report/chapters/m1-platform/03-data-modeling.md)
 
 ---
 

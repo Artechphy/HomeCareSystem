@@ -50,6 +50,11 @@ case "$BRANCH" in
     ROLE_LABEL="Member 1 (Platform Framework)"
     ALLOWED_PATTERNS=(
       "docs/report/m1-platform/"
+      "report/chapters/m1-platform/"
+      "docs/business/platform.md"
+      "harness/tasks/"
+      "harness/evidence/"
+      "harness/status.md"
       "contracts/m1-platform/"
       "database/m1_platform/"
       "backend/core/"
@@ -63,6 +68,11 @@ case "$BRANCH" in
     ROLE_LABEL="Member 2 (Dispatch & Time Window)"
     ALLOWED_PATTERNS=(
       "docs/report/m2-dispatch/"
+      "report/chapters/m2-dispatch/"
+      "docs/business/dispatch.md"
+      "harness/tasks/"
+      "harness/evidence/"
+      "harness/status.md"
       "contracts/m2-dispatch/"
       "database/m2_dispatch/"
       "backend/modules/m2_dispatch/"
@@ -74,6 +84,11 @@ case "$BRANCH" in
     ROLE_LABEL="Member 3 (Fulfillment & WorkOrder)"
     ALLOWED_PATTERNS=(
       "docs/report/m3-fulfillment/"
+      "report/chapters/m3-fulfillment/"
+      "docs/business/fulfillment.md"
+      "harness/tasks/"
+      "harness/evidence/"
+      "harness/status.md"
       "contracts/m3-fulfillment/"
       "database/m3_fulfillment/"
       "backend/modules/m3_fulfillment/"
@@ -85,11 +100,24 @@ case "$BRANCH" in
     ROLE_LABEL="Member 4 (Long-Term Contract)"
     ALLOWED_PATTERNS=(
       "docs/report/m4-contract/"
+      "report/chapters/m4-contract/"
+      "docs/business/contract.md"
+      "harness/tasks/"
+      "harness/evidence/"
+      "harness/status.md"
       "contracts/m4-contract/"
       "database/m4_contract/"
       "backend/modules/m4_contract/"
       "frontend/modules/m4_contract/"
       "tests/m4_contract/"
+    )
+    ;;
+  feat/integration-*|fix/integration-*)
+    ROLE_LABEL="Authorized cross-module integration task"
+    ALLOWED_PATTERNS=(
+      "backend/" "frontend/" "database/" "tests/" "contracts/"
+      "docs/business/" "docs/flows.md" "harness/tasks/" "harness/evidence/" "harness/status.md"
+      "report/chapters/"
     )
     ;;
   contract/align-*)
@@ -101,6 +129,10 @@ case "$BRANCH" in
       "report/"
       "archive/"
       "tests/e2e/"
+      "database/m1_platform/README.md"
+      "database/m2_dispatch/README.md"
+      "database/m3_fulfillment/README.md"
+      "database/m4_contract/README.md"
       "docs/git-branch-handbook.md"
       "docs/critical-path.md"
       "README.md"
@@ -124,6 +156,10 @@ case "$BRANCH" in
     ROLE_LABEL="Release & Integration Assembly"
     ALLOWED_PATTERNS=(
       "docs/report/shared/"
+      "report/chapters/shared/"
+      "harness/evidence/"
+      "harness/tasks/"
+      "harness/status.md"
       "database/schema/"
       "tests/e2e/"
       "scripts/"

@@ -1,6 +1,6 @@
 # 共享开发包 · v1.0-rc.1
 
-[团队导航](../../../docs/baseline/development-design/README.md) · [接入指南](../../../docs/baseline/development-design/03-integration-guide.md) · [数据结构和时序](../../../docs/baseline/development-design/02-cross-module-flows.md)
+[团队导航](../../../archive/docs/baseline/development-design/README.md) · [接入指南](../../../archive/docs/baseline/development-design/03-integration-guide.md) · [数据结构和时序](../../../archive/docs/baseline/development-design/02-cross-module-flows.md)
 
 ## 用一组数据认识系统
 
@@ -37,4 +37,4 @@ bash "$KIT/verification/run.sh"
 
 只测 SQL 可直接执行 `bash contracts/shared/development-kit/verification/postgres.sh`。已有单独空库并已设置 PG 环境变量时，执行 `psql -X -v ON_ERROR_STOP=1 -f contracts/shared/development-kit/database/import.sql`。脚本用 psql 的相对路径命令依次导入四份建表和种子，不连接其他模块的现有开发库。
 
-校验入口包含 javac 和断言、TypeScript 严格编译及路径调用、API 与示例验证、字典和链接、实库检查、分支所有权检查。结果范围见[实测记录](../../../docs/baseline/development-design/05-verification.md)。
+校验入口包含 javac 和断言、TypeScript 严格编译及路径调用、API 与示例验证、字典和链接、实库检查、分支所有权检查。结果范围见[实测记录](../../../archive/docs/baseline/development-design/05-verification.md)。
