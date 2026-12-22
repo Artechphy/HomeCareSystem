@@ -15,7 +15,7 @@
    git status -sb
    git branch --show-current
    ```
-   - 若当前分支为 `main` 或 `develop`：**立即停止编辑**，先切换到对应模块分支（如 `feat/m2-dispatch`）或从 `develop` 切出新分支。
+   - 若当前分支为 `main` 或 `develop`：**立即停止编辑**，先切换到对应模块分支（如 `feat/m2-dispatch`）或从最新 `main` 切出新分支。
    - 若用户未指明负责模块：**先向用户确认角色（M1/M2/M3/M4）**，不得猜测。
 2. **确认当前分支的读写边界**
    - 核对本文档「第 2 节：目录所有权矩阵」。
@@ -26,7 +26,7 @@
    - 必读：[contracts/README.md](../contracts/README.md) 与所依赖上游的 `contracts/m*/` 文件。
    - 核对 [docs/adr/](adr/)：若 `ADR-001` 尚未冻结技术栈，禁止擅自引入未对齐的框架或改写公共底座。
 4. **验证工作区同步状态**
-   - 开发新需求前，先确认是否需要从 `develop` 同步最新契约与平台底座（见第 4.2 节）。
+   - 开发新需求前，先确认是否需要从 `main` 同步最新契约与平台底座（见第 4.2 节）。
 5. **提交前强制执行越界校验**
    ```bash
    bash scripts/check-ownership.sh
@@ -41,46 +41,31 @@
 
 ```mermaid
 flowchart LR
-    MAIN["main (里程碑稳定主干)"]
-    DEV["develop (日常集成联调分支)"]
-    ALIGN["contract/align-* (契约与ADR对齐分支)"]
-    M1["feat/m1-platform (成员一: 平台框架)"]
-    M2["feat/m2-dispatch (成员二: 派单与时间窗口)"]
-    M3["feat/m3-fulfillment (成员三: 双方履约)"]
-    M4["feat/m4-contract (成员四: 长期合同)"]
-    REL["release/m4-delivery (M4汇总与验收交付)"]
-
-    MAIN -->|"初始基线切出"| DEV
-    DEV -->|"日常同步 / rebase"| M1
-    DEV -->|"日常同步 / rebase"| M2
-    DEV -->|"日常同步 / rebase"| M3
-    DEV -->|"日常同步 / rebase"| M4
-
-    M1 -->|"PR合入 (M1骨架/权限)"| DEV
-    M2 -->|"PR合入 (时间锁/派单)"| DEV
-    M3 -->|"PR合入 (统一工单/履约)"| DEV
-    M4 -->|"PR合入 (长期合同/周期)"| DEV
-
-    DEV -->|"发起契约或ADR变更"| ALIGN
-    ALIGN -->|"全员确认后合入"| DEV
-    DEV -->|"M1/M2/M3 Gate 达标合入"| MAIN
-    DEV -->|"M4 联调冻结"| REL
-    REL -->|"三主链路验收+SQL+报告汇总"| MAIN
+    MAIN["main（唯一持续集成主干）"]
+    M1["feat/m1-* / fix/m1-*"]
+    M2["feat/m2-* / fix/m2-*"]
+    M3["feat/m3-* / fix/m3-*"]
+    M4["feat/m4-* / fix/m4-*"]
+    ALIGN["contract/align-*"]
+    REL["release/*"]
+    MAIN --> M1 & M2 & M3 & M4 & ALIGN & REL
+    M1 & M2 & M3 & M4 & ALIGN & REL -->|PR 审核合入| MAIN
 ```
 
 ### 1.2 分支清单与保护级别
 
 | 分支名 / 命名模式 | 维护者 | 生命周期 | 写入规则 | 合入目标 |
 |---|---|---|---|---|
-| `main` | 全员共治（成员一协调） | 永久 | **禁止直接提交**；仅在 M1/M2/M3/M4 里程碑 Gate 通过后合并 | — |
-| `develop` | 全员共治 | 永久 | **禁止直接提交业务代码**；仅接收各模块分支与对齐分支的 PR/MR | `main` / `release/*` |
-| `feat/m1-platform` | 成员一 | M1–M4 | 仅改 M1 所有权目录；可派生短命子分支 `feat/m1-<topic>` | `develop` |
-| `feat/m2-dispatch` | 成员二 | M1–M4 | 仅改 M2 所有权目录；可派生短命子分支 `feat/m2-<topic>` | `develop` |
-| `feat/m3-fulfillment` | 成员三 | M1–M4 | 仅改 M3 所有权目录；可派生短命子分支 `feat/m3-<topic>` | `develop` |
-| `feat/m4-contract` | 成员四 | M1–M4 | 仅改 M4 所有权目录；可派生短命子分支 `feat/m4-<topic>` | `develop` |
-| `fix/m{1..4}-<issue>` | 对应成员 | 短期 | 仅修本模块缺陷，遵循同模块所有权矩阵 | 对应 `feat/m*` 或 `develop` |
-| `contract/align-<topic>` | 提案人发起，全员审阅 | 短期 | 修改 `contracts/`、`docs/adr/`、公共配置与本手册 | `develop`（再同步至 `main`） |
-| `release/m4-delivery` | 全员联调 | M4 阶段 | 汇总 `docs/report/shared/`、`database/schema/`、`tests/e2e/` | `main`（打标签 `v1.0-submit`） |
+| `main` | 全员共治（成员一协调） | 永久 | 唯一持续集成主干；禁止直接提交 | — |
+| `develop` | 全员共治 | 历史存档 | 保留旧历史，不再接收开发合入 | — |
+| `feat/m1-*`、`fix/m1-*` | 成员一 | 短期 | M1 所有权目录 | `main` |
+| `feat/m2-*`、`fix/m2-*` | 成员二 | 短期 | M2 所有权目录 | `main` |
+| `feat/m3-*`、`fix/m3-*` | 成员三 | 短期 | M3 所有权目录 | `main` |
+| `feat/m4-*`、`fix/m4-*` | 成员四 | 短期 | M4 所有权目录 | `main` |
+| `contract/align-*` | 提案人发起、相关成员审阅 | 短期 | 公共契约、ADR、共享规范与工程配置 | `main` |
+| `release/*` | 全员联调 | 短期 | 汇总共享报告、SQL 与 E2E 验证 | `main` |
+
+旧长期模块分支作为历史来源保留。后续开发基于最新 `origin/main` 新建所属模块的短期分支。正在开发的 M4 可在完成自己的未提交工作保护后快进到新主干，之后按短期分支流程提交。
 
 ---
 
@@ -113,7 +98,7 @@ flowchart LR
    - 课程要求提交的「完整数据库 SQL 文件」在 M4 阶段由脚本按依赖顺序（`m1` → `m2` → `m3` → `m4`）自动拼装到 `database/schema/`，不手工多人合写同一份大 SQL。
 4. **跨模块依赖的 Mock/Stub 隔离**：
    - 例如：M3 阶段成员四开发长期合同时，需要调用 M2 的「时间窗口资源锁」和 M3 的「统一工单创建」。
-   - 若 M2/M3 真实代码尚未合入 `develop`，成员四必须在 `backend/modules/m4_contract/mocks/`（或对应测试夹具目录）依据 `contracts/m2-dispatch/` 与 `contracts/m3-fulfillment/` 实现本地 Mock，确保本分支随时可独立运行测试；待上游合入 `develop` 后再通过依赖注入切换为真实实现。
+   - 若 M2/M3 真实代码尚未合入 `main`，成员四必须在 `backend/modules/m4_contract/mocks/`（或对应测试夹具目录）依据 `contracts/m2-dispatch/` 与 `contracts/m3-fulfillment/` 实现本地 Mock，确保本分支随时可独立运行测试；待上游合入 `main` 后再通过依赖注入切换为真实实现。
 5. **课程九章报告分片协作**：
    - 按 [报告留痕 Skill](../.agent/skills/home-care-report/SKILL.md) 在编码时同步记录实验过程和项目报告素材。各模块只写自己报告目录的 `worklog/`，发布分支在 `docs/report/shared/worklog/` 记录联调和交付。对齐分支维护公共规范，不能代写各模块的实测结果。
    - 报告文字、Mermaid 源码与实测截图按模块放入 `docs/report/m{1..4}-*/`。
@@ -135,9 +120,9 @@ flowchart LR
 ### 契约变更流程（Contract Change SOP）
 
 1. **提出需求**：消费方在变更前与提供方对齐字段/行为差异（或在对应契约目录下提 Issue / 讨论记录）。
-2. **契约分支修改**：由提供方（若涉及公共规范则由牵头人）从最新 `develop` 切出 `contract/align-<topic>`，更新 `contracts/` 与 `docs/adr/`。
-3. **双签合入**：相关消费方确认无歧义后合入 `develop`（里程碑节点同步合入 `main`）。
-4. **全员同步**：其他三条分支执行 `git rebase develop` 获取新契约并更新本地 Mock 或适配层。
+2. **契约分支修改**：由提供方（若涉及公共规范则由牵头人）从最新 `main` 切出 `contract/align-<topic>`，更新 `contracts/` 与 `docs/adr/`。
+3. **双签合入**：相关消费方确认无歧义后合入 `main`。
+4. **全员同步**：其他三条分支执行 `git rebase main` 获取新契约并更新本地 Mock 或适配层。
 
 ---
 
@@ -150,10 +135,8 @@ flowchart LR
 git branch -a
 
 # 切换到自己的长期模块分支（以成员三为例）
-git checkout feat/m3-fulfillment
-
-# （可选）开发较大独立子特性时，从自己模块分支派生短命子分支
-git checkout -b feat/m3-checkin-state-machine
+git fetch origin
+git switch -c feat/m3-checkin-state-machine origin/main
 ```
 
 ### 4.2 同步上游契约与底座（推荐每日或每次对齐后执行）
@@ -161,10 +144,10 @@ git checkout -b feat/m3-checkin-state-machine
 ```bash
 # 若已绑定远端 origin
 git fetch origin
-git rebase origin/develop
+git rebase origin/main
 
 # 若在纯本地联调环境
-git rebase develop
+git rebase main
 ```
 
 > **冲突处理铁律**：
@@ -192,16 +175,13 @@ git commit -m "<type>(<scope>): <简明中文或英文说明>"
   - `contract(m3): 冻结统一工单创建接口与幂等键字段`
   - `feat(m4): 实现周/月周期计划展开与本地Mock测试`
 
-### 4.4 合入 `develop` 与里程碑合入 `main`
+### 4.4 合入主干与里程碑
 
-- **个人分支 → `develop`**：
-  - 使用 PR / MR（或本地 `git checkout develop && git merge --no-ff feat/mX-...`），保留清晰模块合入记录。
-  - 合并前要求：`check-ownership.sh` 通过 + 本模块单测通过 + 不破坏 `develop` 已有构建。
-- **`develop` → `main`（三大对齐 Gate + 最终交付）**：
-  - **Align 1（M1 结束，12/15）**：四模块需求、用例、业务模型与范围边界无矛盾；打标签 `m1-modeling`。
-  - **Align 2（M2 结束，12/22）**：技术栈 ADR、平台底座骨架、`contracts/` 四份契约与验收方案冻结；打标签 `m2-design-freeze`。
-  - **Align 3（M3 结束，01/01）**：四模块均已合入 `develop` 且各自独立测试通过；打标签 `m3-modules-ready`。
-  - **Delivery（M4 结束，01/07–01/09）**：`release/m4-delivery` 完成三条端到端主链路联调、真实截图采集、全量 SQL 验证与九章报告定稿；合入 `main` 并打标签 `v1.0-submit`。
+- 个人模块分支、对齐分支或发布分支通过 PR 合入 `main`，保留贡献历史。合并前须通过所有权检查、模块测试及实际受影响的集成验证。
+- 发现跨模块问题时在对应模块短期分支修复，避免合并 PR 混入未经审核的其他模块代码。
+- 所有权脚本默认基于 `origin/main`（纯本地时使用 `main`）；检查无共同祖先的分支会失败。历史独立分支先按迁移清单保存有效增量。
+- 仅本次主干迁移的 `contract/align-main-trunk` 可使用 `bash scripts/check-ownership.sh --migration-base <已核实阶段起点完整SHA>`；迁移前后分段提交仍按原规则逐一复核。
+- Align 1/2/3 和最终交付的业务验收要求仍适用。里程碑通过后在实际受验收的主干提交打相应标签；M4 未完成前不标记完整系统验收通过。
 
 ---
 
@@ -209,7 +189,7 @@ git commit -m "<type>(<scope>): <简明中文或英文说明>"
 
 任何 AI Agent 在本仓库工作时，以下行为被视为**违规操作**：
 
-1. **禁止直接向 `main` 或 `develop` 提交业务代码**。
+1. **禁止直接向 `main` 或历史分支 `develop` 提交业务代码**。
 2. **禁止 `git push --force` / `--force-with-lease` 到 `main` 或 `develop`**（仅允许在个人短命特性分支 rebase 后谨慎同步）。
 3. **禁止越界“顺手修复”**：即使在阅读他人模块代码时发现 bug 或字段不一致，也**不得直接编辑他人目录**；应记录问题（写清文件路径、现象与建议修复）交由对应成员分支处理。
 4. **禁止越权冻结未定事项**：技术栈、时间窗口精确语义、算法权重、打卡验证方式、结算归属属于基线第 13 节「尚待研究」项，未经对应 `docs/adr/` 确认不得擅自拍板写死。
@@ -245,7 +225,7 @@ git reset --hard HEAD~1
 
 ### 场景 C：误改了他人目录文件（`check-ownership.sh` 报错）
 ```bash
-# 将被误改的他人文件恢复为 develop 基线版本
-git checkout develop -- <被误改的文件路径>
+# 将被误改的他人文件恢复为 main 基线版本
+git checkout main -- <被误改的文件路径>
 bash scripts/check-ownership.sh
 ```

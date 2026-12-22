@@ -5,8 +5,8 @@
 ## 启动自检清单（Mandatory Boot Checklist）
 
 1. **核验当前分支**：运行 `git branch --show-current`。
-   - 严禁直接在 `main` 或 `develop` 上修改业务代码。
-   - 必须位于对应的模块分支（`feat/m1-platform`、`feat/m2-dispatch`、`feat/m3-fulfillment`、`feat/m4-contract` 或其子分支 `feat/m{1..4}-*` / `fix/m{1..4}-*`）或对齐分支（`contract/align-*`）。
+   - 严禁直接在唯一主干 `main` 或历史分支 `develop` 上修改业务代码。开发分支由最新 `origin/main` 派生，按所属模块用 PR 合入 `main`。
+   - 必须位于对应的模块分支（`feat/m1-platform`、`feat/m2-dispatch`、`feat/m3-fulfillment`、`feat/m4-contract` 或其子分支 `feat/m{1..4}-*` / `fix/m{1..4}-*`）或对齐分支（`contract/align-*`）、发布联调分支（`release/*`）。
 2. **核验写入权限**：查阅 [docs/git-branch-handbook.md](docs/git-branch-handbook.md) 第 2 节的「所有权矩阵」。
    - 只允许修改当前分支对应模块名下的目录。
    - 他人模块代码、`contracts/` 中由他人维护的契约文件、以及未获批准的共享架构文件均为**只读**。

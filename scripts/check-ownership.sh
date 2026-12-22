@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Git branch ownership guard for home-care 4-member collaboration.
-# Checks both uncommitted changes and commits ahead of base branch (develop/main).
+# Checks both uncommitted changes and commits ahead of base branch (origin/main or local main).
 
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 if [[ -z "$REPO_ROOT" ]]; then
@@ -18,10 +18,23 @@ if [[ -z "$BRANCH" ]]; then
 fi
 
 BASE_BRANCH=""
-if git show-ref --verify --quiet refs/heads/develop; then
-  BASE_BRANCH="develop"
+if [[ $# -gt 0 ]]; then
+  if [[ $# -ne 2 || "$1" != "--migration-base" || "$BRANCH" != "contract/align-main-trunk" || ! "$2" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "[ERROR] Explicit migration base is restricted to contract/align-main-trunk and a full SHA." >&2
+    exit 2
+  fi
+  BASE_BRANCH="$2"
+  if ! git merge-base --is-ancestor "$BASE_BRANCH" HEAD; then
+    echo "[ERROR] Migration base is not an ancestor of HEAD." >&2
+    exit 2
+  fi
+elif git show-ref --verify --quiet refs/remotes/origin/main; then
+  BASE_BRANCH="origin/main"
 elif git show-ref --verify --quiet refs/heads/main; then
   BASE_BRANCH="main"
+else
+  echo "[ERROR] No main reference available; fetch origin/main." >&2
+  exit 2
 fi
 
 ALLOWED_PATTERNS=()
@@ -122,12 +135,14 @@ esac
 TMP_LIST="$(mktemp)"
 trap 'rm -f "$TMP_LIST"' EXIT
 
-if [[ -n "$BASE_BRANCH" ]] && git rev-parse --verify HEAD >/dev/null 2>&1; then
-  git diff --name-only "${BASE_BRANCH}...HEAD" >> "$TMP_LIST" 2>/dev/null || true
+if ! git merge-base "$BASE_BRANCH" HEAD >/dev/null; then
+  echo "[FAIL] Branch has no common ancestor with '$BASE_BRANCH'." >&2
+  exit 1
 fi
-git diff --name-only --cached >> "$TMP_LIST" 2>/dev/null || true
-git diff --name-only >> "$TMP_LIST" 2>/dev/null || true
-git ls-files --others --exclude-standard >> "$TMP_LIST" 2>/dev/null || true
+git -c core.quotePath=false diff --name-only --no-renames "${BASE_BRANCH}...HEAD" >> "$TMP_LIST"
+git -c core.quotePath=false diff --name-only --no-renames --cached >> "$TMP_LIST"
+git -c core.quotePath=false diff --name-only --no-renames >> "$TMP_LIST"
+git -c core.quotePath=false ls-files --others --exclude-standard >> "$TMP_LIST"
 
 CHANGED_FILES="$(sort -u "$TMP_LIST" | sed '/^$/d')"
 
