@@ -1,0 +1,4 @@
+interface:
+  display_name: "居家养老项目主干合并"
+  short_description: "整合 M1 至 M3，迁移 M4 开发基线并准备下游验收"
+  default_prompt: "使用 $home-care-merge 按本次授权执行主干迁移，报告验证证据与待办。"
