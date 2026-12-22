@@ -12,4 +12,4 @@
 
 替代方案是两模块分别先查后写，存在并发双占风险。采用 PG16 btree_gist 和部分排他约束，跨行合计、完整双锁、全部技能覆盖由业务服务核验。
 
-[资源设计与测试](../baseline/development-design/m2-dispatch/04-backend-design.md)
+[资源设计与测试](../../archive/docs/baseline/development-design/m2-dispatch/04-backend-design.md)

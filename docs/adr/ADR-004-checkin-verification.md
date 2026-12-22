@@ -9,4 +9,4 @@
 
 对比持续定位，该方案减少不必要的信息采集，但存在转告服务码的可能，不承诺证明实际服务质量。首版不接入定位、人脸或外部短信。
 
-[状态转换与异常分支](../baseline/development-design/m3-fulfillment/02-business-model.md)
+[状态转换与异常分支](../../archive/docs/baseline/development-design/m3-fulfillment/02-business-model.md)

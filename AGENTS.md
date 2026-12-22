@@ -1,26 +1,35 @@
-# AGENTS.md — AI Agent 协作启动入口
+# Home-Care Agent 协作入口
 
-> 任何 AI 编程助手（Antigravity / Codex / Claude Code / Cursor 等）在本仓库执行修改前，**必须先读取本文件与 [docs/git-branch-handbook.md](docs/git-branch-handbook.md)**。
+目标是维护可运行、可理解、可验证的居家养老服务系统。M1 平台、M2 派单与资源、M3 工单履约、M4 合同与薪资采用模块化单体。
 
-## 启动自检清单（Mandatory Boot Checklist）
+## 按任务阅读
 
-1. **核验当前分支**：运行 `git branch --show-current`。
-   - 严禁直接在唯一主干 `main` 或历史分支 `develop` 上修改业务代码。开发分支由最新 `origin/main` 派生，按所属模块用 PR 合入 `main`。
-   - 必须位于对应的模块分支（`feat/m1-platform`、`feat/m2-dispatch`、`feat/m3-fulfillment`、`feat/m4-contract` 或其子分支 `feat/m{1..4}-*` / `fix/m{1..4}-*`）或对齐分支（`contract/align-*`）、发布联调分支（`release/*`）。
-2. **核验写入权限**：查阅 [docs/git-branch-handbook.md](docs/git-branch-handbook.md) 第 2 节的「所有权矩阵」。
-   - 只允许修改当前分支对应模块名下的目录。
-   - 他人模块代码、`contracts/` 中由他人维护的契约文件、以及未获批准的共享架构文件均为**只读**。
-3. **核验业务与进度基线**：
-   - 需求与边界以 [docs/baseline/overall-architecture.md](docs/baseline/overall-architecture.md) 为准。
-   - 跨模块接口与依赖顺序以 [contracts/README.md](contracts/README.md) 和 [docs/critical-path.md](docs/critical-path.md) 为准。
-   - 在 [docs/adr/](docs/adr/) 冻结技术栈之前，严禁擅自锁死未对齐的语言、框架或第三方依赖。
-4. **上游未就绪时使用本地 Stub/Mock**：
-   - 若本模块依赖的上游接口（如 M2 时间资源锁、M3 统一工单）尚未实现，请依据 `contracts/` 定义在**本模块目录内**实现 Mock/Stub，禁止跨分支或跨目录改动上游代码。
-5. **提交前强制越界检查**：
-   - 每次 `git commit` 前必须执行 `bash scripts/check-ownership.sh`，确保返回码为 `0`（零越界文件修改）。
+- [README](README.md) 定位入口，[当前状态](harness/status.md) 和 [任务](harness/tasks/README.md) 定位范围、缺口与完成条件。
+- [产品](docs/product.md) 维护目标、范围与角色；[业务文档](docs/business/) 维护各模块业务规则；[flows](docs/flows.md) 维护跨模块标识、事务及业务语义。
+- [架构](docs/architecture.md) 维护技术结构；[决策](docs/decisions.md) 与原 ADR 维护理由和评审状态。
+- 真实数据库结构由 database/ SQL 维护，实际接口以 Controller 与 Java Facade 为准。[验收](harness/acceptance/README.md) 维护预期，[evidence](harness/evidence/README.md) 维护实测，[报告](report/requirements.md) 取用证据。
+- 发现设计与实现偏差，记录差异并按既定设计解决；业务目标、跨模块接口与待评审决策改变前要对齐。
 
-## 编码与报告留痕（项目规则）
+## 开发协作
 
-- 接到业务分析建模、契约设计、编码、修复、数据库变更、测试、联调或报告整理任务，先读并执行 [home-care-report](.agent/skills/home-care-report/SKILL.md)。直接按路径读取，无需用户重复提醒。纯问答、只读审查和仅维护工具规则时不生成工作记录。
-- 模块开发或发布联调时，动手前在自己的报告分片建立或续写任务记录。遇到关键中间结果、失败或可截图的页面时立即保存脱敏证据。修复后追加复测，保留原现象。遵守分支所有权和用户指定的只读范围。
-- 每次交接或提交前核查本次记录的章节、需求、实现和验证依据。最终回复注明记录路径、实际验证范围和待补项。缺证据应明确标记，禁止把预期、Mock 或既往记录当成本次真实联调。
+- 先执行 git status -sb、git branch --show-current，检查用户工作和其他 worktree。不自动清理、覆盖或 stash 他人工作。
+- 从最新 origin/main 派生短期任务分支，遵守 [分支规则和修改范围](docs/git-branch-handbook.md)。main 通过审阅合入，develop 与旧模块分支为历史。主干迁移未完成的旧副本按其实际基线操作。
+- 任务需含目标、依据、修改范围、完成条件与验证。短任务可直接由用户指令和提交记录约定。
+- 集成需要跨模块修复时，基于明确批准的范围调整，保留模块写入责任。不要直接写其他模块表或将 Mock 注册成真实成功。
+- 修改后执行 `bash scripts/check-ownership.sh`，测试通过后按独立可回退能力提交。未经授权不推送、合并或改写历史。
+
+## 开发与验证
+
+```bash
+./harness/run doctor
+./harness/run up
+./harness/run seed
+./harness/run check
+./harness/run verify E4
+./harness/run verify all
+./harness/run down
+```
+
+详见 [Harness](harness/README.md)。自动化仅使用 Harness 管理的隔离 PG16，不修改业务数据库、系统时间或停止其他服务，日志剔除凭据和私密数据。失败保留实际证据、定位后复测，不以 Mock 或部分覆盖代替完整结果。
+
+跨会话任务更新结果和遗留问题；普通修改保留提交和有意义的测试证据。成员验收由成员本人确认，验收 Agent 默认只读业务代码。按需使用 [.agents/skills](.agents/skills/) 的验收、报告或历史迁移 Skill，课程报告不要求每次修改填写完整正文。

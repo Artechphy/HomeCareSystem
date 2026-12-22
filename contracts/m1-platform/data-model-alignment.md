@@ -1,6 +1,6 @@
 # M1 数据模型对齐契约
 
-适用 M2 派单、M3 履约和 M4 长期合同。本文固定本轮 M1 的标识与只读数据口径，供各模块独立建模与 Mock 对齐。接口签名随平台契约按里程碑冻结，M2 至 M4 表结构由各负责人根据报告草案对齐。[平台契约](platform-contract.md) · [数据建模报告](../../docs/report/m1-platform/03-data-modeling.md)
+适用 M2 派单、M3 履约和 M4 长期合同。本文固定本轮 M1 的标识与只读数据口径，供各模块独立建模与 Mock 对齐。接口签名随平台契约按里程碑冻结，M2 至 M4 表结构由各负责人根据报告草案对齐。[平台契约](platform-contract.md) · [数据建模报告](../../report/chapters/m1-platform/03-data-modeling.md)
 
 ## M1 稳定标识与只读字段
 

@@ -17,5 +17,5 @@
 
 ## 字段字典与演示数据
 
-- 字段语义、组合约束与演示数据 `O1`、`O2`–`O5` 见 [M3 数据模型](../../docs/baseline/development-design/m3-fulfillment/03-data-model.md) 与 [开发包说明](../../contracts/shared/development-kit/README.md)。
+- 字段语义、组合约束与演示数据 `O1`、`O2`–`O5` 见 [M3 数据模型](../../archive/docs/baseline/development-design/m3-fulfillment/03-data-model.md) 与 [开发包说明](../../contracts/shared/development-kit/README.md)。
 - 种子中的 `payload_hash` 按规范载荷数组的 SHA-256 计算，与 `database/m3_fulfillment` 对应的 `PayloadHasher` 实现一致。

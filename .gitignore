@@ -48,3 +48,7 @@ test-results/
 
 # Local design reference packs (outside module ownership boundaries)
 assets/
+
+# Worktree-local Harness state, credentials and raw execution output
+/harness/.runtime/
+/harness/evidence/runs/

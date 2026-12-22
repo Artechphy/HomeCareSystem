@@ -1,0 +1,23 @@
+# Home-Care Harness
+
+本入口使用 Python 标准库、Docker PG16、Maven、pnpm 及已有 Java 验收程序。业务规则从 [业务文档](../docs/business/) 和 [验收](acceptance/README.md) 查阅，当前状态和任务见 [status](status.md)、[tasks](tasks/README.md)。
+
+| 命令 | 含义 |
+|---|---|
+| `./harness/run doctor` | 检查 JDK21、Maven、Node、pnpm、Docker daemon 与默认端口，提示实际依赖问题 |
+| `./harness/run up` | 创建本工作树专用 PG16，导入合成种子，启动真实后端与 Vite，等待 health、代理和模块入口 |
+| `./harness/run seed` | 首次导入按 M1→M4 顺序存在的 schema 和 seed，重复调用保留当前数据库；部分导入失败时提示 down/up |
+| `./harness/run check` | 新隔离数据库，Maven clean verify、前端 lockfile 安装及编译、公共 Java 契约比对/编译/Mock smoke、TS 客户端编译、OpenAPI 结构一致性、参考包独立 PG 约束与并发、M2 原领域测试、活动链接及所有权检查 |
+| `./harness/run verify E4` | 每个支持场景新建独立验收库、真实 Spring HTTP、可控 M3 时间及 SQL 断言 |
+| `./harness/run verify all` | 展示 E1–E7 的完整覆盖；M4 未接入场景阻塞，E7 部分覆盖如实返回 |
+| `./harness/run down` | 只停止带本工作树身份记录的进程及容器、清理 Harness 专属数据库 |
+
+每条命令显示 evidence 目录；result.json 含受测 commit、是否有工作区改动、时间和结果，具体日志在同一目录。返回码 0 为全通过、1 为测试失败、2 为环境或功能阻塞/部分覆盖。没有恢复证据时报告未验证。运行输出为临时素材（Git 忽略），可按需要脱敏保存代表性结果。
+
+## 环境边界
+
+Docker 容器以工作树路径哈希标识并记录容器 ID 和 owner label，只绑定 loopback 动态端口。测试前验证容器身份，使用独立新数据库。up 的演示数据库与 check/verify 分离。重复 up/seed 复用自有资源，down 不连接业务库、不停止其他服务。旧容器或进程身份不匹配时阻塞而非清理。动态 Vite 端口和代理配置只存放在 Harness runtime。JDK21 可从 JAVA_HOME 或本机 JDK 定位。
+
+前端 M2/M4 为演示占位，真实模块只认实际 HTTP 与数据库。M3 验收固定测试日期使用注入 Clock，不修改系统时钟。合成种子测试账户沿用现有 fixture，真实凭据不进入日志。运行 state 和原始输出在忽略目录中。
+
+check 包含原开发包的结构及 PG 并发验证；全量 OpenAPI JSON schema 验证需额外 Python 依赖。若需要复跑全量验证，参阅 [开发包说明](../contracts/shared/development-kit/README.md)；该参考包和真实实现测试结果不能混用。开发完成条件参考 [acceptance](acceptance/README.md)。

@@ -1,7 +1,7 @@
 # M3 统一工单与双方履约对外契约（v1.0）
 
 > **维护分支**：`feat/m3-fulfillment`（成员三）
-> **状态**：v1.0 实现版，已对齐 [shared-contract.md](../shared/shared-contract.md)、[ADR-001](../../docs/adr/ADR-001-tech-stack.md)、[ADR-002](../../docs/adr/ADR-002-settlement-ownership.md)、[ADR-004](../../docs/adr/ADR-004-checkin-verification.md) 与 [M3 详细设计](../../docs/baseline/development-design/m3-fulfillment/00-START-HERE.md)
+> **状态**：v1.0 实现版，已对齐 [shared-contract.md](../shared/shared-contract.md)、[ADR-001](../../docs/adr/ADR-001-tech-stack.md)、[ADR-002](../../docs/adr/ADR-002-settlement-ownership.md)、[ADR-004](../../docs/adr/ADR-004-checkin-verification.md) 与 [M3 详细设计](../../archive/docs/baseline/development-design/m3-fulfillment/00-START-HERE.md)
 > **消费者**：M2（派单与时间窗口，负责来源 `RESERVATION`）、M4（长期合同，负责来源 `CONTRACT`），以及结算读取方
 
 ---

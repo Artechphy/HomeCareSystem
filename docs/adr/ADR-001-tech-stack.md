@@ -3,7 +3,7 @@
 - **状态**：已冻结（Accepted）
 - **决策日期**：2026-12-10
 - **牵头 / 确认**：成员一（M1 平台框架）牵头，适用于 M1–M4 全员
-- **关联文档**：[总体架构基线](../baseline/overall-architecture.md) · [Git 分支手册](../git-branch-handbook.md) · [M1 平台契约](../../contracts/m1-platform/platform-contract.md)
+- **关联文档**：[总体架构基线](../../archive/docs/baseline/overall-architecture.md) · [Git 分支手册](../git-branch-handbook.md) · [M1 平台契约](../../contracts/m1-platform/platform-contract.md)
 
 ---
 

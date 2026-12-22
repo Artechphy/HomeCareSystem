@@ -167,7 +167,7 @@ public interface M1PlatformFacade {
 
 ## 5. 八类核心对象跨模块归属总览
 
-> M1 仅对 `m1_user`、`m1_elder_profile`、`m1_worker_profile`、`m1_service_item`、`m1_worker_skill` 及 `sys_user_credential` 拥有写权限；其余 6 类对象由对应负责人维护（详细约束见 [03-data-modeling.md](../../docs/report/m1-platform/03-data-modeling.md) 与 [data-model-alignment.md](data-model-alignment.md)）。
+> M1 仅对 `m1_user`、`m1_elder_profile`、`m1_worker_profile`、`m1_service_item`、`m1_worker_skill` 及 `sys_user_credential` 拥有写权限；其余 6 类对象由对应负责人维护（详细约束见 [03-data-modeling.md](../../report/chapters/m1-platform/03-data-modeling.md) 与 [data-model-alignment.md](data-model-alignment.md)）。
 
 | 序号 | 实体名 | 维护者 | 稳定主键 | 跨模块引用规则 |
 |---|---|---|---|---|
