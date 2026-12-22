@@ -121,6 +121,7 @@ public class OnceBillingService {
         String status = (completed && !abnormal) ? "RECORDED" : "PENDING";
         BigDecimal amount = quote;
 
+        store.prepareIds();
         OnceSettlement s = new OnceSettlement(Ids.settlement(), orderId, assignmentId,
                 visit.elderId(), visit.workerId(), visit.window().serviceDate() + " 按次",
                 quote, amount, status);

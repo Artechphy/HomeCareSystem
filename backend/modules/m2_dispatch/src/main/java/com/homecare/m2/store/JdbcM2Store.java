@@ -46,7 +46,11 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
         this.assignmentMapper = assignmentMapper;
         this.slotMapper = slotMapper;
         this.settlementMapper = settlementMapper;
-        // 进程重启后按数据库已有编号推进 ID 序列，避免与历史主键冲突
+    }
+
+    @Override
+    public synchronized void prepareIds() {
+        // 首次业务操作时读取当前库，避免启动时强依赖数据库。
         Long max = assignmentMapper.selectMaxIdSequence();
         Ids.seedAbove(max == null ? 0 : max);
     }
@@ -183,6 +187,13 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
         }
     }
 
+    public Optional<Visit> assignment(String assignmentId) {
+        AssignmentEntity assignment = assignmentMapper.selectById(assignmentId);
+        if (assignment == null) return Optional.empty();
+        return find(assignment.reservationId)
+                .map(reservation -> reservation.visit(assignment.assignmentId, assignment.workerId));
+    }
+
     @Override
     public void saveAssignment(Visit visit) {
         AssignmentEntity a = new AssignmentEntity();
@@ -205,13 +216,12 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
     @Override
     public String activeOrderId(String assignmentId) {
         AssignmentEntity a = assignmentMapper.selectById(assignmentId);
-        return a == null ? null : a.orderId;
+        return a == null || !("ACTIVE".equals(a.status) || "FINISHED".equals(a.status)) ? null : a.orderId;
     }
 
     @Override
-    public void removeActiveOrder(String assignmentId) {
-        assignmentMapper.endAssignment(assignmentId, "CANCELLED", "工单结束");
-        assignmentMapper.clearOrderId(assignmentId);
+    public void removeActiveOrder(String assignmentId, String status) {
+        assignmentMapper.endAssignment(assignmentId, status, "工单结束");
     }
 
     /** 由 m2_reservation + m2_reservation_service + m2_assignment 还原预约聚合。 */
@@ -249,7 +259,7 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
     /** 预约当前指派对应的 M3 工单号。 */
     public String orderIdOfReservation(String reservationId) {
         AssignmentEntity a = assignmentMapper.selectCurrent(reservationId);
-        return a == null ? null : a.orderId;
+        return a == null || !("ACTIVE".equals(a.status) || "FINISHED".equals(a.status)) ? null : a.orderId;
     }
 
     /** 已使用的最大工单序号（避免重启后 MO-N 与历史行冲突）。 */

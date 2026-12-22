@@ -75,7 +75,7 @@ public class DispatchService {
         Optional<ReservationRecord> previous = store.findByRequest(elderId, requestId);
         if (previous.isPresent()) {
             ReservationRecord old = previous.get();
-            if (samePayload(old, quote, note)) {
+            if (old.window().equals(window) && samePayload(old, quote, note)) {
                 return toResult(old);
             }
             throw new M2Exception(12006);
@@ -83,6 +83,7 @@ public class DispatchService {
 
         Map<String, BigDecimal> rates = new LinkedHashMap<>();
         for (QuoteService.ServiceLine l : quote.lines()) rates.put(l.serviceId(), l.hourlyRate());
+        store.prepareIds();
         ReservationRecord r = new ReservationRecord(Ids.reservation(), elderId, requestId,
                 window, minutes, rates, note);
         store.save(r);
@@ -103,6 +104,7 @@ public class DispatchService {
             return;
         }
 
+        store.prepareIds();
         for (CandidateRanker.Ranked c : candidates) {
             String assignmentId = Ids.assignment();
             Visit v = r.visit(assignmentId, c.workerId());
@@ -160,7 +162,7 @@ public class DispatchService {
             String aid = r.activeAssignmentId();
             workOrder.cancel(new Key(Source.RESERVATION, aid), reason);
             releaseBoth(new Key(Source.RESERVATION, aid));
-            store.removeActiveOrder(aid);
+            store.removeActiveOrder(aid, "CANCELLED");
             r.clearActive();
         }
         r.status("CANCELLED");
@@ -183,7 +185,7 @@ public class DispatchService {
 
         workOrder.cancel(new Key(Source.RESERVATION, assignmentId), reason);
         releaseBoth(new Key(Source.RESERVATION, assignmentId));
-        store.removeActiveOrder(assignmentId);
+        store.removeActiveOrder(assignmentId, "RETURNED");
         r.clearActive();
         r.markReturned(workerId);
         store.save(r);

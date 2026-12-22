@@ -52,7 +52,7 @@ public class InMemoryDispatchStore implements DispatchStore {
     }
 
     @Override
-    public void removeActiveOrder(String assignmentId) {
+    public void removeActiveOrder(String assignmentId, String status) {
         activeOrders.remove(assignmentId);
     }
 

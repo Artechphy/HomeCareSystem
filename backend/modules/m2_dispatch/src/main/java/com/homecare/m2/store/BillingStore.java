@@ -8,6 +8,8 @@ import java.util.Optional;
 /** 按次结算仓储（纯 Java 接口，不依赖 Spring / MyBatis）。 */
 public interface BillingStore {
 
+    default void prepareIds() {}
+
     Optional<OnceSettlement> byAssignment(String assignmentId);
 
     Optional<OnceSettlement> byOrder(String orderId);

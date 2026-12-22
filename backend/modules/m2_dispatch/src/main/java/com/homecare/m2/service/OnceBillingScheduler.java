@@ -1,10 +1,13 @@
 package com.homecare.m2.service;
 
-import com.homecare.core.contract.visit.VisitTypes.Order;
+import com.homecare.core.contract.visit.FulfillmentFacade;
+import com.homecare.core.contract.visit.VisitTypes.Key;
+import com.homecare.core.contract.visit.VisitTypes.Source;
 import com.homecare.core.contract.visit.VisitTypes.State;
 import com.homecare.core.contract.visit.VisitTypes.Visit;
 import com.homecare.m2.domain.ReservationRecord;
-import com.homecare.m2.stub.M2MemoryState;
+import com.homecare.m2.store.JdbcM2Store;
+import com.homecare.m2.entity.AssignmentEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -22,29 +25,30 @@ import org.springframework.stereotype.Component;
 public class OnceBillingScheduler {
     private static final Logger LOG = LoggerFactory.getLogger(OnceBillingScheduler.class);
 
-    private final M2MemoryState state;
+    private final JdbcM2Store store;
+    private final FulfillmentFacade fulfillment;
     private final DispatchService dispatch;
     private final OnceBillingService billing;
 
-    public OnceBillingScheduler(M2MemoryState state, DispatchService dispatch, OnceBillingService billing) {
-        this.state = state;
+    public OnceBillingScheduler(JdbcM2Store store, FulfillmentFacade fulfillment, DispatchService dispatch, OnceBillingService billing) {
+        this.store = store;
+        this.fulfillment = fulfillment;
         this.dispatch = dispatch;
         this.billing = billing;
     }
 
     @Scheduled(fixedDelayString = "${homecare.m2.billing-scan-ms:60000}", initialDelay = 5000)
     public void scan() {
-        for (Visit visit : new java.util.ArrayList<>(state.assignments.values())) {
-            String assignmentId = visit.key().visitId();
-            Order order = state.orders.get(visit.key());
-            if (order == null || order.orderId() == null) continue;
-            if (order.status() == State.CANCELLED) continue;
-            // 尚未产生履约结果（非 COMPLETED）则跳过，下次再扫
-            if (order.status() != State.COMPLETED) continue;
+        for (AssignmentEntity assignment : store.settlementCandidates()) {
+            String assignmentId = assignment.assignmentId;
             try {
-                ReservationRecord r = dispatch.find(visit.sourceId());
-                // 已取消订单在上方已跳过；此处均为未取消指派
-                billing.settle(visit, order.orderId(), assignmentId, r.rates(), false);
+                var evidence = fulfillment.evidence(new Key(Source.RESERVATION, assignmentId));
+                if (evidence.isEmpty()) continue;
+                State status = evidence.get().order().status();
+                if (status != State.COMPLETED && status != State.TERMINATED) continue;
+                Visit visit = evidence.get().order().visit();
+                ReservationRecord reservation = dispatch.find(assignment.reservationId);
+                billing.settle(visit, assignment.orderId, assignmentId, reservation.rates(), false);
             } catch (RuntimeException ex) {
                 // 单条失败不影响整批；下次扫描重试（幂等）
                 LOG.warn("按次结算扫描失败 assignmentId={}, code={}", assignmentId, ex.getMessage());

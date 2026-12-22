@@ -14,6 +14,8 @@ import java.util.Optional;
  */
 public interface DispatchStore {
 
+    default void prepareIds() {}
+
     /** 按老人 + 请求键查原预约，用于提交幂等。 */
     Optional<ReservationRecord> findByRequest(String elderId, String requestId);
 
@@ -34,7 +36,7 @@ public interface DispatchStore {
     String activeOrderId(String assignmentId);
 
     /** 结束后清除工作态（指派留痕保留）。 */
-    void removeActiveOrder(String assignmentId);
+    void removeActiveOrder(String assignmentId, String status);
 
     List<ReservationRecord> reservations();
 }
