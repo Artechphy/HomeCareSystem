@@ -1,0 +1,37 @@
+NOTICE:  schema "m4_verify" does not exist, skipping
+psql:database/m4_contract/01_schema.sql:4: NOTICE:  extension "btree_gist" already exists, skipping
+    result    | contracts | occurrences 
+--------------+-----------+-------------
+ m4_verify_ok |         1 |           4
+(1 row)
+
+NOTICE:  drop cascades to 29 other objects
+DETAIL:  drop cascades to table m1_user
+drop cascades to table m1_elder_profile
+drop cascades to table m1_worker_profile
+drop cascades to table m1_service_item
+drop cascades to table m1_worker_skill
+drop cascades to sequence m1_service_id_seq
+drop cascades to table sys_user_credential
+drop cascades to extension btree_gist
+drop cascades to table m2_availability
+drop cascades to table m2_reservation
+drop cascades to table m2_reservation_service
+drop cascades to table m2_assignment
+drop cascades to table m2_time_window_slot
+drop cascades to table m2_once_settlement
+drop cascades to table m3_work_order
+drop cascades to table m3_work_order_service
+drop cascades to table m3_fulfillment_record
+drop cascades to table m3_transition
+drop cascades to table m3_exception
+drop cascades to table m3_rating
+drop cascades to table m4_service_contract
+drop cascades to table m4_recurring_plan
+drop cascades to table m4_recurring_plan_weekday
+drop cascades to table m4_contract_service
+drop cascades to table m4_change
+drop cascades to table m4_confirmation
+drop cascades to table m4_occurrence
+drop cascades to table m4_period_settlement
+drop cascades to table m4_adjustment

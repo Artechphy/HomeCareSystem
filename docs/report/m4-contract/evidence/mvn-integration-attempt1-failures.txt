@@ -1,0 +1,1224 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.homecare:home-care >-----------------------
+[INFO] Building home-care 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-source (module-sources) @ home-care ---
+[INFO] Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m1_platform\src\main\java added.
+[INFO] Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m2_dispatch\src\main\java added.
+[INFO] Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m3_fulfillment\src\main\java added.
+[INFO] Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m4_contract\src\main\java added.
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-resource (module-resources) @ home-care ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ home-care ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] skip non existing resourceDirectory C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m1_platform\src\main\resources
+[INFO] skip non existing resourceDirectory C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m2_dispatch\src\main\resources
+[INFO] Copying 1 resource from ..\modules\m3_fulfillment\src\main\resources to target\classes
+[INFO] skip non existing resourceDirectory C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m4_contract\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ home-care ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-test-source (module-test-sources) @ home-care ---
+[INFO] Test Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\..\tests\m1_platform\src\test\java added.
+[INFO] Test Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m1_platform\src\test\java added.
+[INFO] Test Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m2_dispatch\src\test\java added.
+[INFO] Test Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m3_fulfillment\src\test\java added.
+[INFO] Test Source directory: C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\modules\m4_contract\src\test\java added.
+[INFO] 
+[INFO] --- build-helper:3.6.0:add-test-resource (m1-test-resources) @ home-care ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ home-care ---
+[INFO] skip non existing resourceDirectory C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\src\test\resources
+[INFO] skip non existing resourceDirectory C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\..\..\tests\m1_platform\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ home-care ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ home-care ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.homecare.m4.M4ContractIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-12-22T17:52:30.758+08:00  INFO 69972 --- [           main] c.homecare.m4.M4ContractIntegrationTest  : Starting M4ContractIntegrationTest using Java 21.0.2 with PID 69972 (started by ELYSJ in C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core)
+2026-12-22T17:52:30.759+08:00  INFO 69972 --- [           main] c.homecare.m4.M4ContractIntegrationTest  : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.6 
+2026-12-22T17:52:36.236+08:00  WARN 69972 --- [           main] c.b.m.core.metadata.TableInfoHelper      : Can not find table primary key in Class: "com.homecare.m2.entity.ReservationServiceEntity".
+2026-12-22T17:52:36.237+08:00  WARN 69972 --- [           main] c.b.m.core.injector.DefaultSqlInjector   : class com.homecare.m2.entity.ReservationServiceEntity ,Not found @TableId annotation, Cannot use Mybatis-Plus 'xxById' Method.
+2026-12-22T17:52:36.698+08:00  WARN 69972 --- [           main] com.homecare.m3.config.M3Configuration   : homecare.m3.code-secret 未配置，服务码签名密钥使用进程内随机值；重启后已签发服务码失效。生产/联调请设置 HOMECARE_M3_CODE_SECRET（至少 16 字节）。
+2026-12-22T17:52:37.493+08:00  INFO 69972 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-22T17:52:37.493+08:00  INFO 69972 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-22T17:52:37.496+08:00  INFO 69972 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-22T17:52:37.530+08:00  INFO 69972 --- [           main] c.homecare.m4.M4ContractIntegrationTest  : Started M4ContractIntegrationTest in 9.692 seconds (process running for 14.238)
+WARNING: A Java agent has been loaded dynamically (C:\Users\ELYSJ\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.13\byte-buddy-agent-1.14.13.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-22T17:52:39.050+08:00  INFO 69972 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-22T17:52:39.149+08:00  INFO 69972 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@dbca149
+2026-12-22T17:52:39.151+08:00  INFO 69972 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"51"]
+             Body = {"account":"U-ELDER-01","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"02097729c6384801b99663a7af7aa788", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjQsInVzZXJJZCI6IlUtRUxERVItMDEifQ.8N7zNjWeK09z9zteL2KKhM9KvJjo2jju9Gx4jCmken0","expiresAt":"2026-12-23T01:52:44+08:00","user":{"userId":"U-ELDER-01","role":"ELDER","name":"张建国","phone":"138-0010-2041","status":"ACTIVE","age":74,"address":"海淀区学院路翠微南里 3号楼 2单元 401","emergencyNote":"仅工作日白天接受上门；周二下午为个人休息时间"},"permissions":["m1:service:read","m2:reservation:create","m3:workorder:confirm","m4:contract:confirm","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:44.7456887+08:00","traceId":"02097729c6384801b99663a7af7aa788"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"52"]
+             Body = {"account":"U-WORKER-01","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"9e3ea13f2e4347deac73467f999008e0", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY0LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.DRuEeP4OIZnPmiuXLCqRbCkARMqU70n_z1ehtcj5S7E","expiresAt":"2026-12-23T01:52:44+08:00","user":{"userId":"U-WORKER-01","role":"WORKER","name":"李桂兰","phone":"136-1122-3001","status":"ACTIVE","skills":["SVC-01","SVC-02","SVC-03"],"rating":4.90,"completedOrders":128,"availableSummary":"周一至周六 08:30-18:00 可接单（已签张建国周一/三/五早间合同）"},"permissions":["m1:service:read","m2:availability:write","m3:workorder:checkin","m4:contract:confirm","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:44.9676492+08:00","traceId":"9e3ea13f2e4347deac73467f999008e0"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"51"]
+             Body = {"account":"U-ELDER-01","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"f1d1144fa11c4a768def4939abc0947d", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjUsInVzZXJJZCI6IlUtRUxERVItMDEifQ.t15f70iurPr6Fz5uP1bV03cbYPO2ip-xK6fpZrRf0Qs","expiresAt":"2026-12-23T01:52:45+08:00","user":{"userId":"U-ELDER-01","role":"ELDER","name":"张建国","phone":"138-0010-2041","status":"ACTIVE","age":74,"address":"海淀区学院路翠微南里 3号楼 2单元 401","emergencyNote":"仅工作日白天接受上门；周二下午为个人休息时间"},"permissions":["m1:service:read","m2:reservation:create","m3:workorder:confirm","m4:contract:confirm","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:45.1839803+08:00","traceId":"f1d1144fa11c4a768def4939abc0947d"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/contracts
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjUsInVzZXJJZCI6IlUtRUxERVItMDEifQ.t15f70iurPr6Fz5uP1bV03cbYPO2ip-xK6fpZrRf0Qs", Content-Length:"287"]
+             Body = {"counterpartyId":"U-WORKER-01","requestId":"T06-A","startDate":"2027-05-01","endDate":"2027-05-31","terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800}}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#propose(ProposalInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"aa057298161c4248a60a98933596dcc0", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"contractId":"Cf7d279c518bc4d76","status":"PENDING_CONFIRM","startDate":"2027-05-01","endDate":"2027-05-31","planId":"P9fdc09c589ee484c","versionNo":1,"terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800},"pendingChangeId":"H3f0d18b6d2fe4657","elderId":"U-ELDER-01","workerId":"U-WORKER-01"},"timestamp":"2026-12-22T17:52:45.1955967+08:00","traceId":"aa057298161c4248a60a98933596dcc0"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"52"]
+             Body = {"account":"U-WORKER-01","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"36cf7e4640ea42a69aa58411105d9f12", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY1LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.-wG36qn5d2_zdkPOkzTh22zpNvMv1aqrSbnkBTFjHAo","expiresAt":"2026-12-23T01:52:45+08:00","user":{"userId":"U-WORKER-01","role":"WORKER","name":"李桂兰","phone":"136-1122-3001","status":"ACTIVE","skills":["SVC-01","SVC-02","SVC-03"],"rating":4.90,"completedOrders":128,"availableSummary":"周一至周六 08:30-18:00 可接单（已签张建国周一/三/五早间合同）"},"permissions":["m1:service:read","m2:availability:write","m3:workorder:checkin","m4:contract:confirm","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:45.4144526+08:00","traceId":"36cf7e4640ea42a69aa58411105d9f12"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/changes/H3f0d18b6d2fe4657/decision
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY1LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.-wG36qn5d2_zdkPOkzTh22zpNvMv1aqrSbnkBTFjHAo", Content-Length:"17"]
+             Body = {"approved":true}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#decide(String, DecisionInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"438da3ad981c42259c0d6a1463234aed", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"contractId":"Cf7d279c518bc4d76","status":"ACTIVE","startDate":"2027-05-01","endDate":"2027-05-31","planId":"P9fdc09c589ee484c","versionNo":1,"terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800},"elderId":"U-ELDER-01","workerId":"U-WORKER-01"},"timestamp":"2026-12-22T17:52:45.4698424+08:00","traceId":"438da3ad981c42259c0d6a1463234aed"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/contracts/Cf7d279c518bc4d76/changes
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjQsInVzZXJJZCI6IlUtRUxERVItMDEifQ.8N7zNjWeK09z9zteL2KKhM9KvJjo2jju9Gx4jCmken0", Content-Length:"63"]
+             Body = {"kind":"LEAVE","effectiveDate":"2027-05-17","reason":"复诊"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#proposeChange(String, AmendInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"3e299f8487f64351ab36891220ca6334", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"changeId":"Hc5b4386c2e8a41b7","contractId":"Cf7d279c518bc4d76","kind":"LEAVE","planId":"P9fdc09c589ee484c","proposerId":"U-ELDER-01","status":"PENDING","effectiveDate":"2027-05-17","reason":"复诊","terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800},"votes":[{"actorId":"U-ELDER-01","approved":true,"createdAt":"2027-05-04T09:00:00+08:00"}]},"timestamp":"2026-12-22T17:52:45.5259116+08:00","traceId":"3e299f8487f64351ab36891220ca6334"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/m4/changes/Hc5b4386c2e8a41b7/preview
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY0LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.DRuEeP4OIZnPmiuXLCqRbCkARMqU70n_z1ehtcj5S7E"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#changePreview(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"abe06aa6124e430a88fe4654c447cac1", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"windows":[{"serviceDate":"2027-05-17","startTime":"09:00","endTime":"11:00"}],"skippedMonths":[],"conflicts":[]},"timestamp":"2026-12-22T17:52:45.5339794+08:00","traceId":"abe06aa6124e430a88fe4654c447cac1"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/changes/Hc5b4386c2e8a41b7/decision
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY0LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.DRuEeP4OIZnPmiuXLCqRbCkARMqU70n_z1ehtcj5S7E", Content-Length:"17"]
+             Body = {"approved":true}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#decide(String, DecisionInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"17be47ce45274f3ca19e79e371c54ef3", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"contractId":"Cf7d279c518bc4d76","status":"ACTIVE","startDate":"2027-05-01","endDate":"2027-05-31","planId":"P9fdc09c589ee484c","versionNo":1,"terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800},"elderId":"U-ELDER-01","workerId":"U-WORKER-01"},"timestamp":"2026-12-22T17:52:45.5470277+08:00","traceId":"17be47ce45274f3ca19e79e371c54ef3"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/contracts/Cf7d279c518bc4d76/changes
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjQsInVzZXJJZCI6IlUtRUxERVItMDEifQ.8N7zNjWeK09z9zteL2KKhM9KvJjo2jju9Gx4jCmken0", Content-Length:"69"]
+             Body = {"kind":"PAUSE","effectiveDate":"2027-05-10","reason":"房屋装修"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#proposeChange(String, AmendInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"2dc66abe572c463fb0b8047aec43ecb2", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"changeId":"Hb458a6be74e74cc2","contractId":"Cf7d279c518bc4d76","kind":"PAUSE","planId":"P9fdc09c589ee484c","proposerId":"U-ELDER-01","status":"PENDING","effectiveDate":"2027-05-10","reason":"房屋装修","terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800},"votes":[{"actorId":"U-ELDER-01","approved":true,"createdAt":"2027-05-04T10:00:00+08:00"}]},"timestamp":"2026-12-22T17:52:45.5571361+08:00","traceId":"2dc66abe572c463fb0b8047aec43ecb2"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/m4/changes/Hb458a6be74e74cc2/preview
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY0LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.DRuEeP4OIZnPmiuXLCqRbCkARMqU70n_z1ehtcj5S7E"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#changePreview(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"e6fbf67f2a0f4495a06a1c67cbeefa2a", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"windows":[{"serviceDate":"2027-05-10","startTime":"09:00","endTime":"11:00"},{"serviceDate":"2027-05-24","startTime":"09:00","endTime":"11:00"},{"serviceDate":"2027-05-31","startTime":"09:00","endTime":"11:00"}],"skippedMonths":[],"conflicts":[]},"timestamp":"2026-12-22T17:52:45.5632174+08:00","traceId":"e6fbf67f2a0f4495a06a1c67cbeefa2a"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/changes/Hb458a6be74e74cc2/decision
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY0LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.DRuEeP4OIZnPmiuXLCqRbCkARMqU70n_z1ehtcj5S7E", Content-Length:"17"]
+             Body = {"approved":true}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#decide(String, DecisionInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"c9e8db13f5cf43a79e3ee82f8b321e46", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"contractId":"Cf7d279c518bc4d76","status":"ACTIVE","startDate":"2027-05-01","endDate":"2027-05-31","planId":"P9fdc09c589ee484c","versionNo":1,"terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800},"elderId":"U-ELDER-01","workerId":"U-WORKER-01"},"timestamp":"2026-12-22T17:52:45.5710835+08:00","traceId":"c9e8db13f5cf43a79e3ee82f8b321e46"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/contracts/Cf7d279c518bc4d76/changes
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjQsInVzZXJJZCI6IlUtRUxERVItMDEifQ.8N7zNjWeK09z9zteL2KKhM9KvJjo2jju9Gx4jCmken0", Content-Length:"69"]
+             Body = {"kind":"PAUSE","effectiveDate":"2027-05-20","reason":"重复暂停"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#proposeChange(String, AmendInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = com.homecare.m4.domain.M4Exception
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 409
+    Error message = null
+          Headers = [X-Trace-Id:"1ad0fc8bec954d89b64f7e1b93dc9fe8", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":14002,"message":"已有已批准但尚未生效的同类变动，落地前不可叠加","data":null,"timestamp":"2026-12-22T17:52:45.5800256+08:00","traceId":"1ad0fc8bec954d89b64f7e1b93dc9fe8"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/contracts/Cf7d279c518bc4d76/changes
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjQsInVzZXJJZCI6IlUtRUxERVItMDEifQ.8N7zNjWeK09z9zteL2KKhM9KvJjo2jju9Gx4jCmken0", Content-Length:"70"]
+             Body = {"kind":"RESUME","effectiveDate":"2027-05-17","reason":"装修完成"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#proposeChange(String, AmendInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"d30078f4dea24b0a99ff8b312574cb44", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"changeId":"Hc77201262d6843e4","contractId":"Cf7d279c518bc4d76","kind":"RESUME","planId":"Pe54152b33f014d38","proposerId":"U-ELDER-01","status":"PENDING","effectiveDate":"2027-05-17","reason":"装修完成","terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800},"votes":[{"actorId":"U-ELDER-01","approved":true,"createdAt":"2027-05-12T09:00:00+08:00"}]},"timestamp":"2026-12-22T17:52:45.6828649+08:00","traceId":"d30078f4dea24b0a99ff8b312574cb44"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/m4/changes/Hc77201262d6843e4/preview
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY0LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.DRuEeP4OIZnPmiuXLCqRbCkARMqU70n_z1ehtcj5S7E"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#changePreview(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"1ab114582084466889656999770685e9", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"windows":[{"serviceDate":"2027-05-24","startTime":"09:00","endTime":"11:00"},{"serviceDate":"2027-05-31","startTime":"09:00","endTime":"11:00"}],"skippedMonths":[],"conflicts":[]},"timestamp":"2026-12-22T17:52:45.691171+08:00","traceId":"1ab114582084466889656999770685e9"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/changes/Hc77201262d6843e4/decision
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY0LCJ1c2VySWQiOiJVLVdPUktFUi0wMSJ9.DRuEeP4OIZnPmiuXLCqRbCkARMqU70n_z1ehtcj5S7E", Content-Length:"17"]
+             Body = {"approved":true}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#decide(String, DecisionInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"71678c42d9c440dbb233d65a7b869d7c", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"contractId":"Cf7d279c518bc4d76","status":"ACTIVE","startDate":"2027-05-01","endDate":"2027-05-31","planId":"P9fdc09c589ee484c","versionNo":1,"terms":{"frequency":"WEEKLY","weekdays":[1],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":80},{"serviceId":"SVC-02","minutes":40}],"monthlySalary":2800},"elderId":"U-ELDER-01","workerId":"U-WORKER-01"},"timestamp":"2026-12-22T17:52:45.724961+08:00","traceId":"71678c42d9c440dbb233d65a7b869d7c"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"51"]
+             Body = {"account":"U-ELDER-02","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"ebffe4ca159a4c2caeb09d5f28f07c06", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjgsInVzZXJJZCI6IlUtRUxERVItMDIifQ.8xr5_chJJCx4cb8BcamPhz8W9gMrZ2hNuXxBRxvZqOE","expiresAt":"2026-12-23T01:52:48+08:00","user":{"userId":"U-ELDER-02","role":"ELDER","name":"陈淑芬","phone":"139-0010-5582","status":"ACTIVE","age":79,"address":"海淀区知春里小区 7号楼 1单元 202","emergencyNote":"对清洁剂气味敏感，请使用温和无香洗涤剂"},"permissions":["m1:service:read","m2:reservation:create","m3:workorder:confirm","m4:contract:confirm","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:48.1300823+08:00","traceId":"ebffe4ca159a4c2caeb09d5f28f07c06"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/contracts
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRUxERVIiLCJleHAiOjE3OTc5NjE5NjgsInVzZXJJZCI6IlUtRUxERVItMDIifQ.8xr5_chJJCx4cb8BcamPhz8W9gMrZ2hNuXxBRxvZqOE", Content-Length:"252"]
+             Body = {"counterpartyId":"U-WORKER-02","requestId":"T08-A","startDate":"2027-08-01","endDate":"2027-08-31","terms":{"frequency":"WEEKLY","weekdays":[3],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":120}],"monthlySalary":2800}}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#propose(ProposalInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"3a9da8aa1a614227b366a83df8d979f1", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"contractId":"C44ce6757bdf04efe","status":"PENDING_CONFIRM","startDate":"2027-08-01","endDate":"2027-08-31","planId":"P4de261c440cc4e40","versionNo":1,"terms":{"frequency":"WEEKLY","weekdays":[3],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":120}],"monthlySalary":2800},"pendingChangeId":"Hefa99b89b31d4643","elderId":"U-ELDER-02","workerId":"U-WORKER-02"},"timestamp":"2026-12-22T17:52:48.139117+08:00","traceId":"3a9da8aa1a614227b366a83df8d979f1"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"52"]
+             Body = {"account":"U-WORKER-02","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"c5c66a640e1940c0aa64993c57f774b3", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY4LCJ1c2VySWQiOiJVLVdPUktFUi0wMiJ9.Q_JBXRZWk_rveCYfTRH7nqRr2NFE1DQan4MeggrgUKE","expiresAt":"2026-12-23T01:52:48+08:00","user":{"userId":"U-WORKER-02","role":"WORKER","name":"赵强","phone":"136-1122-3002","status":"ACTIVE","skills":["SVC-01","SVC-04","SVC-05"],"rating":4.70,"completedOrders":64,"availableSummary":"每天 09:00-19:00 可接单（擅长深度保洁与代购协助）"},"permissions":["m1:service:read","m2:availability:write","m3:workorder:checkin","m4:contract:confirm","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:48.3617156+08:00","traceId":"c5c66a640e1940c0aa64993c57f774b3"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/changes/Hefa99b89b31d4643/decision
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY4LCJ1c2VySWQiOiJVLVdPUktFUi0wMiJ9.Q_JBXRZWk_rveCYfTRH7nqRr2NFE1DQan4MeggrgUKE", Content-Length:"17"]
+             Body = {"approved":true}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#decide(String, DecisionInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"1103ed05002f435f906f1983a52a10e4", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"contractId":"C44ce6757bdf04efe","status":"ACTIVE","startDate":"2027-08-01","endDate":"2027-08-31","planId":"P4de261c440cc4e40","versionNo":1,"terms":{"frequency":"WEEKLY","weekdays":[3],"startTime":"09:00","endTime":"11:00","items":[{"serviceId":"SVC-01","minutes":120}],"monthlySalary":2800},"elderId":"U-ELDER-02","workerId":"U-WORKER-02"},"timestamp":"2026-12-22T17:52:48.4037195+08:00","traceId":"1103ed05002f435f906f1983a52a10e4"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"51"]
+             Body = {"account":"U-ADMIN-01","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"298e7eb1520d490093a93ea9b02d7d9c", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQURNSU4iLCJleHAiOjE3OTc5NjE5NjgsInVzZXJJZCI6IlUtQURNSU4tMDEifQ.VKzqWNauzGUOLG2KBdLmn31SUrzYS9HcDsM88XtZghg","expiresAt":"2026-12-23T01:52:48+08:00","user":{"userId":"U-ADMIN-01","role":"ADMIN","name":"王明","phone":"135-0000-0001","status":"ACTIVE"},"permissions":["m1:service:read","m1:service:write","m1:user:read","m3:exception:resolve","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:48.6355535+08:00","traceId":"298e7eb1520d490093a93ea9b02d7d9c"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"52"]
+             Body = {"account":"U-WORKER-02","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"a808ecc8e9df409494ee544090497c56", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY4LCJ1c2VySWQiOiJVLVdPUktFUi0wMiJ9.Q_JBXRZWk_rveCYfTRH7nqRr2NFE1DQan4MeggrgUKE","expiresAt":"2026-12-23T01:52:48+08:00","user":{"userId":"U-WORKER-02","role":"WORKER","name":"赵强","phone":"136-1122-3002","status":"ACTIVE","skills":["SVC-01","SVC-04","SVC-05"],"rating":4.70,"completedOrders":64,"availableSummary":"每天 09:00-19:00 可接单（擅长深度保洁与代购协助）"},"permissions":["m1:service:read","m2:availability:write","m3:workorder:checkin","m4:contract:confirm","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:48.8576693+08:00","traceId":"a808ecc8e9df409494ee544090497c56"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/contracts/C44ce6757bdf04efe/close-month
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTY4LCJ1c2VySWQiOiJVLVdPUktFUi0wMiJ9.Q_JBXRZWk_rveCYfTRH7nqRr2NFE1DQan4MeggrgUKE", Content-Length:"28"]
+             Body = {"periodStart":"2027-08-01"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#closeMonth(String, CloseMonthInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = com.homecare.core.api.BusinessException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 403
+    Error message = null
+          Headers = [X-Trace-Id:"7a6337fc118c466a983b21828feadab6", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":10003,"message":"无权执行该操作","data":null,"timestamp":"2026-12-22T17:52:48.8598737+08:00","traceId":"7a6337fc118c466a983b21828feadab6"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/contracts/C44ce6757bdf04efe/close-month
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQURNSU4iLCJleHAiOjE3OTc5NjE5NjgsInVzZXJJZCI6IlUtQURNSU4tMDEifQ.VKzqWNauzGUOLG2KBdLmn31SUrzYS9HcDsM88XtZghg", Content-Length:"28"]
+             Body = {"periodStart":"2027-08-01"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#closeMonth(String, CloseMonthInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"00ba0180799c421f8c82fbe62cd92d70", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"bill":{"settlementId":"B127ebf4059754cba","settlementType":"CONTRACT_PERIOD","refId":"C44ce6757bdf04efe","elderId":"U-ELDER-02","workerId":"U-WORKER-02","periodLabel":"2027-08 合同月薪","amount":2800,"status":"RECORDED","createdAt":"2027-09-01T08:00:00+08:00"},"periodStart":"2027-08-01","periodEnd":"2027-09-01","baseAmount":2800,"differences":[],"adjustments":[]},"timestamp":"2026-12-22T17:52:48.8721618+08:00","traceId":"00ba0180799c421f8c82fbe62cd92d70"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"51"]
+             Body = {"account":"U-ADMIN-01","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"0e818613c5cd4da684bae32f48aea3a3", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQURNSU4iLCJleHAiOjE3OTc5NjE5NzAsInVzZXJJZCI6IlUtQURNSU4tMDEifQ.GUVbaE7f8qOE8IMZKVtGnPbgmzjgNLfa1ki56eHV66c","expiresAt":"2026-12-23T01:52:50+08:00","user":{"userId":"U-ADMIN-01","role":"ADMIN","name":"王明","phone":"135-0000-0001","status":"ACTIVE"},"permissions":["m1:service:read","m1:service:write","m1:user:read","m3:exception:resolve","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:50.8872607+08:00","traceId":"0e818613c5cd4da684bae32f48aea3a3"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/m4/settlements
+       Parameters = {pageSize=[100]}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQURNSU4iLCJleHAiOjE3OTc5NjE5NzAsInVzZXJJZCI6IlUtQURNSU4tMDEifQ.GUVbaE7f8qOE8IMZKVtGnPbgmzjgNLfa1ki56eHV66c"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#settlements(String, String, int, int)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"339021ae83c3475faa3eb0e939803592", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"items":[{"bill":{"settlementId":"Be2141b7e31ab4861","settlementType":"CONTRACT_PERIOD","refId":"C2d9b0827662b406d","elderId":"U-ELDER-01","workerId":"U-WORKER-01","periodLabel":"2027-10 合同月薪","amount":2800,"status":"PENDING","createdAt":"2027-11-01T08:00:00+08:00"},"periodStart":"2027-10-01","periodEnd":"2027-11-01","baseAmount":2800,"differences":[{"kind":"UNSETTLED","serviceDate":"2027-10-26","orderId":"O09d7c6e824c74e9c9fd0","reason":"工单待老人确认"}],"adjustments":[]},{"bill":{"settlementId":"Ba04c38f2fb104e37","settlementType":"CONTRACT_PERIOD","refId":"Cb3b239b274c94075","elderId":"U-ELDER-02","workerId":"U-WORKER-02","periodLabel":"2027-10 合同月薪","amount":2800,"status":"PENDING","createdAt":"2027-11-01T08:00:00+08:00"},"periodStart":"2027-10-01","periodEnd":"2027-11-01","baseAmount":2800,"differences":[{"kind":"PARTIAL_MONTH","serviceDate":"2027-10-13","reason":"合同起日在该月内，首月不足整月"}],"adjustments":[]},{"bill":{"settlementId":"B4190f93ced0f425f","settlementType":"CONTRACT_PERIOD","refId":"C6e0a53a1e5374302","elderId":"U-ELDER-02","workerId":"U-WORKER-02","periodLabel":"2027-09 合同月薪","amount":2800,"status":"PENDING","createdAt":"2027-10-01T08:00:00+08:00"},"periodStart":"2027-09-01","periodEnd":"2027-10-01","baseAmount":2800,"differences":[{"kind":"ABSENT","serviceDate":"2027-09-29","orderId":"O1e1d3e764e00445b8bd9","reason":"到期未履约（缺勤或未上门）"}],"adjustments":[]},{"bill":{"settlementId":"B127ebf4059754cba","settlementType":"CONTRACT_PERIOD","refId":"C44ce6757bdf04efe","elderId":"U-ELDER-02","workerId":"U-WORKER-02","periodLabel":"2027-08 合同月薪","amount":2800,"status":"RECORDED","createdAt":"2027-09-01T08:00:00+08:00"},"periodStart":"2027-08-01","periodEnd":"2027-09-01","baseAmount":2800,"differences":[],"adjustments":[]},{"bill":{"settlementId":"Bc2afb05779334c85","settlementType":"CONTRACT_PERIOD","refId":"Ce5c8d768af2e4ff4","elderId":"U-ELDER-02","workerId":"U-WORKER-01","periodLabel":"2027-07 合同月薪","amount":2800,"status":"PENDING","createdAt":"2027-08-01T00:05:00+08:00"},"periodStart":"2027-07-01","periodEnd":"2027-08-01","baseAmount":2800,"differences":[{"kind":"ABSENT","serviceDate":"2027-07-12","orderId":"Odf9a4ab414654d50a9b1","reason":"到期未履约（缺勤或未上门）"},{"kind":"ABSENT","serviceDate":"2027-07-26","orderId":"O170e1e3d56904323bb67","reason":"到期未履约（缺勤或未上门）"},{"kind":"ABSENT","serviceDate":"2027-07-05","orderId":"O805f14a213794852a28d","reason":"到期未履约（缺勤或未上门）"},{"kind":"ABSENT","serviceDate":"2027-07-19","orderId":"O4856abab15954345b8e4","reason":"到期未履约（缺勤或未上门）"}],"adjustments":[]},{"bill":{"settlementId":"B46266f664de84c29","settlementType":"CONTRACT_PERIOD","refId":"C7e92855159b44d98","elderId":"U-ELDER-01","workerId":"U-WORKER-02","periodLabel":"2027-07 合同月薪","amount":2800,"status":"PENDING","createdAt":"2027-08-01T00:05:00+08:00"},"periodStart":"2027-07-01","periodEnd":"2027-08-01","baseAmount":2800,"differences":[{"kind":"ABSENT","serviceDate":"2027-07-12","orderId":"O24857c8e8a4749358ac0","reason":"到期未履约（缺勤或未上门）"},{"kind":"ABSENT","serviceDate":"2027-07-26","orderId":"Odd2be47533b14a89b2ff","reason":"到期未履约（缺勤或未上门）"},{"kind":"ABSENT","serviceDate":"2027-07-05","orderId":"O47c8e9b61e0a4e8e93c4","reason":"到期未履约（缺勤或未上门）"},{"kind":"ABSENT","serviceDate":"2027-07-19","orderId":"O30e6e77375f24f77b55f","reason":"到期未履约（缺勤或未上门）"}],"adjustments":[]},{"bill":{"settlementId":"Be992388d65c34350","settlementType":"CONTRACT_PERIOD","refId":"C5b3cbb4d6af14fb7","elderId":"U-ELDER-02","workerId":"U-WORKER-01","periodLabel":"2027-06 合同月薪","amount":2800,"status":"PENDING","createdAt":"2027-06-21T00:10:00+08:00"},"periodStart":"2027-06-01","periodEnd":"2027-07-01","baseAmount":2800,"differences":[],"adjustments":[]},{"bill":{"settlementId":"Bd06b7722c760455a","settlementType":"CONTRACT_PERIOD","refId":"Cf7d279c518bc4d76","elderId":"U-ELDER-01","workerId":"U-WORKER-01","periodLabel":"2027-05 合同月薪","amount":2800,"status":"PENDING","createdAt":"2027-05-10T00:05:00+08:00"},"periodStart":"2027-05-01","periodEnd":"2027-06-01","baseAmount":2800,"differences":[],"adjustments":[]},{"bill":{"settlementId":"B2","settlementType":"CONTRACT_PERIOD","refId":"C1","elderId":"U-ELDER-01","workerId":"U-WORKER-01","periodLabel":"2027-01 合同月薪","amount":2800,"status":"PENDING","createdAt":"2027-01-01T00:00:00+08:00"},"periodStart":"2027-01-01","periodEnd":"2027-02-01","baseAmount":2800,"differences":[],"adjustments":[]}],"total":9,"page":1,"pageSize":100},"timestamp":"2026-12-22T17:52:50.8992749+08:00","traceId":"339021ae83c3475faa3eb0e939803592"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/common/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"52"]
+             Body = {"account":"U-WORKER-02","password":"HomeCare@2026"}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m1.web.AuthController
+           Method = com.homecare.m1.web.AuthController#login(LoginInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"82713737df984462841bffe3b6d451f6", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTcxLCJ1c2VySWQiOiJVLVdPUktFUi0wMiJ9.ybCzigd3XykJmhELAt8fVIy09xmQDIqLHfdwqahYgjU","expiresAt":"2026-12-23T01:52:51+08:00","user":{"userId":"U-WORKER-02","role":"WORKER","name":"赵强","phone":"136-1122-3002","status":"ACTIVE","skills":["SVC-01","SVC-04","SVC-05"],"rating":4.70,"completedOrders":64,"availableSummary":"每天 09:00-19:00 可接单（擅长深度保洁与代购协助）"},"permissions":["m1:service:read","m2:availability:write","m3:workorder:checkin","m4:contract:confirm","shared:settlement:read"]},"timestamp":"2026-12-22T17:52:51.1170577+08:00","traceId":"82713737df984462841bffe3b6d451f6"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/settlements/Ba04c38f2fb104e37/review
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiV09SS0VSIiwiZXhwIjoxNzk3OTYxOTcxLCJ1c2VySWQiOiJVLVdPUktFUi0wMiJ9.ybCzigd3XykJmhELAt8fVIy09xmQDIqLHfdwqahYgjU", Content-Length:"45"]
+             Body = {"reason":"非管理员尝试","amount":2600}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#review(String, ReviewInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = com.homecare.core.api.BusinessException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 403
+    Error message = null
+          Headers = [X-Trace-Id:"d58dfefbebcc473389708f3bd49e4a80", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":10003,"message":"无权执行该操作","data":null,"timestamp":"2026-12-22T17:52:51.1193476+08:00","traceId":"d58dfefbebcc473389708f3bd49e4a80"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/m4/settlements/Ba04c38f2fb104e37/review
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQURNSU4iLCJleHAiOjE3OTc5NjE5NzAsInVzZXJJZCI6IlUtQURNSU4tMDEifQ.GUVbaE7f8qOE8IMZKVtGnPbgmzjgNLfa1ki56eHV66c", Content-Length:"69"]
+             Body = {"reason":"首月不足整月，按实际协商核算","amount":2600}
+    Session Attrs = {}
+
+Handler:
+             Type = com.homecare.m4.web.M4Controller
+           Method = com.homecare.m4.web.M4Controller#review(String, ReviewInput)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Trace-Id:"ed7e523535e04883b217d73f80ff1822", Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":0,"message":"OK","data":{"bill":{"settlementId":"Ba04c38f2fb104e37","settlementType":"CONTRACT_PERIOD","refId":"Cb3b239b274c94075","elderId":"U-ELDER-02","workerId":"U-WORKER-02","periodLabel":"2027-10 合同月薪","amount":2600,"status":"ADJUSTED","createdAt":"2027-11-01T08:00:00+08:00"},"periodStart":"2027-10-01","periodEnd":"2027-11-01","baseAmount":2800,"differences":[{"kind":"PARTIAL_MONTH","serviceDate":"2027-10-13","reason":"合同起日在该月内，首月不足整月"}],"adjustments":[{"reviewerId":"U-ADMIN-01","oldAmount":2800,"newAmount":2600,"reason":"首月不足整月，按实际协商核算","createdAt":"2027-11-02T09:00:00+08:00"}]},"timestamp":"2026-12-22T17:52:51.1321792+08:00","traceId":"ed7e523535e04883b217d73f80ff1822"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-22T17:52:54.659+08:00  INFO 69972 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-22T17:52:54.662+08:00  INFO 69972 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[ERROR] Tests run: 11, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 27.44 s <<< FAILURE! -- in com.homecare.m4.M4ContractIntegrationTest
+[ERROR] com.homecare.m4.M4ContractIntegrationTest.t06_pauseAndResumeOnlyRearrangeFutureAndKeepHistory -- Time elapsed: 1.219 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "PAUSED"
+ but was: "ACTIVE"
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at com.homecare.m4.M4ContractIntegrationTest.t06_pauseAndResumeOnlyRearrangeFutureAndKeepHistory(M4ContractIntegrationTest.java:425)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.homecare.m4.M4ContractIntegrationTest.t08_normalMonthRecordsFixedSalaryOnceAndRepeatsAreNoOps -- Time elapsed: 0.975 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "2027-08 合同月薪"
+ but was: "2027-08 ?????????è??"
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at com.homecare.m4.M4ContractIntegrationTest.t08_normalMonthRecordsFixedSalaryOnceAndRepeatsAreNoOps(M4ContractIntegrationTest.java:568)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.homecare.m4.M4ContractIntegrationTest.t10_adminReviewAdjustsOnceAndKeepsAuditTrail -- Time elapsed: 0.472 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "首月不足整月，按实际协商核算"
+ but was: "é????????è?????????????????é??????????????"
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at com.homecare.m4.M4ContractIntegrationTest.t10_adminReviewAdjustsOnceAndKeepsAuditTrail(M4ContractIntegrationTest.java:701)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   M4ContractIntegrationTest.t06_pauseAndResumeOnlyRearrangeFutureAndKeepHistory:425 
+expected: "PAUSED"
+ but was: "ACTIVE"
+[ERROR]   M4ContractIntegrationTest.t08_normalMonthRecordsFixedSalaryOnceAndRepeatsAreNoOps:568 
+expected: "2027-08 合同月薪"
+ but was: "2027-08 ?????????è??"
+[ERROR]   M4ContractIntegrationTest.t10_adminReviewAdjustsOnceAndKeepsAuditTrail:701 
+expected: "首月不足整月，按实际协商核算"
+ but was: "é????????è?????????????????é??????????????"
+[INFO] 
+[ERROR] Tests run: 11, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  42.428 s
+[INFO] Finished at: 2026-12-22T17:52:54+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project home-care: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\Users\ELYSJ\WorkBuddy\2026-12-22-17-07-35\HomeCareSystem-main\backend\core\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

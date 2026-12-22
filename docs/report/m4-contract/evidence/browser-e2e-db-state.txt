@@ -1,0 +1,50 @@
+Pager usage is off.
+    contract_id    |  elder_id  |  worker_id  | status | start_date |  end_date  
+-------------------+------------+-------------+--------+------------+------------
+ C1                | U-ELDER-01 | U-WORKER-01 | ACTIVE | 2027-01-01 | 2027-01-31
+ Cbc798c136a874cfe | U-ELDER-01 | U-WORKER-01 | ACTIVE | 2027-01-01 | 2027-03-31
+(2 rows)
+
+      plan_id      |    contract_id    | version_no |  status   | effective_from | effective_to | monthly_salary 
+-------------------+-------------------+------------+-----------+----------------+--------------+----------------
+ P1                | C1                |          1 | EFFECTIVE | 2027-01-01     | 2027-02-01   |        2800.00
+ P153a9626ec3d4724 | Cbc798c136a874cfe |          1 | EFFECTIVE | 2027-01-01     | 2027-04-01   |        2800.00
+(2 rows)
+
+    contract_id    | service_date |  status   |       order_id        
+-------------------+--------------+-----------+-----------------------
+ C1                | 2027-01-04   | SCHEDULED | O2
+ C1                | 2027-01-11   | SCHEDULED | O3
+ C1                | 2027-01-18   | SCHEDULED | O4
+ C1                | 2027-01-25   | SCHEDULED | O5
+ Cbc798c136a874cfe | 2027-01-30   | SCHEDULED | O6f772fa6099d4d3b97c4
+ Cbc798c136a874cfe | 2027-03-30   | SCHEDULED | O69e428c15ff94b0daa09
+(6 rows)
+
+     change_id     |    contract_id    | kind |  status  | effective_date | proposer_id 
+-------------------+-------------------+------+----------+----------------+-------------
+ H1                | C1                | SIGN | ACCEPTED | 2027-01-01     | U-ELDER-01
+ H07de665831704bd5 | Cbc798c136a874cfe | SIGN | ACCEPTED | 2027-01-01     | U-ELDER-01
+(2 rows)
+
+     change_id     |  actor_id   | approved 
+-------------------+-------------+----------
+ H07de665831704bd5 | SYSTEM      | t
+ H07de665831704bd5 | U-ELDER-01  | t
+ H07de665831704bd5 | U-WORKER-01 | t
+ H1                | U-ELDER-01  | t
+ H1                | U-WORKER-01 | t
+(5 rows)
+
+     source_id     | orders 
+-------------------+--------
+ C1                |      4
+ Cbc798c136a874cfe |      2
+(2 rows)
+
+    contract_id    | locked_slots | all_slots 
+-------------------+--------------+-----------
+ C1                |            8 |         8
+ Cbc798c136a874cfe |            4 |         4
+(2 rows)
+
