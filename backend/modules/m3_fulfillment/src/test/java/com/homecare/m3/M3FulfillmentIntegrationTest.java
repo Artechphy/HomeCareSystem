@@ -958,6 +958,7 @@ class M3FulfillmentIntegrationTest {
         }
 
         @Bean
+        @Primary
         ReservationFacade reservationFacade() {
             return assignmentId -> Optional.ofNullable(ASSIGNMENTS.get(assignmentId));
         }
@@ -978,6 +979,7 @@ class M3FulfillmentIntegrationTest {
         }
 
         @Bean
+        @Primary
         TimeResourceFacade timeResourceFacade() {
             return new TimeResourceFacade() {
                 @Override
