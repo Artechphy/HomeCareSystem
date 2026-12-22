@@ -6,8 +6,9 @@ main 是唯一长期开发主干；develop 与旧四模块分支保存历史。�
 
 | 分支模式 | 可写范围 |
 |---|---|
-| feat/mN-*、fix/mN-*、docs/mN-* | 对应 backend/modules、frontend/modules、database、tests、contracts 模块子目录；对应 docs/business 单篇、report/chapters 模块证据和 Harness task/evidence；M1 另包括 backend/core、frontend/shell |
+| feat/mN-*、fix/mN-*、docs/mN-* | 对应 backend 各技术层内的 platform/dispatch/fulfillment/agreement 包、相应测试包、frontend/src/views 对应领域；database、tests、contracts 对应模块目录；对应 docs/business 单篇、report/chapters 模块证据和 Harness task/evidence；M1 另包括公共底座与前端通用源码、配置 |
 | feat/integration-*、fix/integration-* | 明确批准的系统集成任务，跨模块修改需在任务记录列出涉及模块与影响；允许业务、测试、harness/tasks 与受影响业务文档 |
+| fix/integration-physical-unification | 本次获批的物理架构迁移，允许前后端、测试、Harness、活动文档、契约、工程脚本和项目 Skill 的结构适配 |
 | contract/align-* | 共享契约、项目文档、Harness、报告/归档、E2E、项目级 Skill 及工程检查脚本；禁止直接修改业务实现 |
 | release/* | E2E、共享报告与证据、数据库汇总、任务与工程工具 |
 | main、develop | 保护分支，不得直接开发 |

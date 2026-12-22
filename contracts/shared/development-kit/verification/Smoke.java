@@ -1,8 +1,8 @@
 import com.homecare.demo.MemoryKit;
 import static com.homecare.demo.MemoryKit.*;
-import com.homecare.core.contract.SettlementRecordDto;
-import com.homecare.core.contract.SettlementRecordDto.*;
-import com.homecare.core.contract.visit.VisitTypes.*;
+import com.homecare.contract.SettlementRecordDto;
+import com.homecare.contract.SettlementRecordDto.*;
+import com.homecare.contract.visit.VisitTypes.*;
 import java.util.*;
 import java.time.*;
 import java.math.BigDecimal;

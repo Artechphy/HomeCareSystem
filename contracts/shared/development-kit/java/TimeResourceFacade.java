@@ -1,7 +1,7 @@
-package com.homecare.core.contract.visit;
+package com.homecare.contract.visit;
 
 import java.util.*;
-import com.homecare.core.contract.visit.VisitTypes.*;
+import com.homecare.contract.visit.VisitTypes.*;
 
 public interface TimeResourceFacade {
     List<Conflict> check(List<Visit> visits);

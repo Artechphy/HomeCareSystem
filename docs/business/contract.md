@@ -94,7 +94,7 @@ PayrollService 按合同和自然月创建 PENDING。次月初或管理员补跑
 
 复核锁账单和对应凭证，存在未决工单或争议时拒绝结案。平台输入最终金额及理由，原额转 RECORDED，变化转 ADJUSTED，同事务追加 m4_adjustment。结案后重复跑批只读。只允许一次最终复核，不能改写历史台账。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/modules/m4_contract/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 

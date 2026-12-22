@@ -88,7 +88,7 @@ SettlementReadService 注入 List<SettlementQueryProvider>，按 type 检查两�
 
 ElderHallView 目前依赖 db 和 actions.createReservation，WorkerDeskView 仍调用 workerCheckIn/Out，AdminConsoleView 的异常数来自演示工单。分别改用 M2 页面、M3 页面与 cases 查询。展示由插件自身请求，避免把敏感资料放进全局 MockDatabase。SettlementRecord 增补 ADJUSTED。LIVE 模式禁止 Mock 写入，离线演示显式标识。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/modules/m1_platform/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 

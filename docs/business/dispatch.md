@@ -90,7 +90,7 @@ ReservationController → DispatchService → AvailabilityMapper / AssignmentMap
 
 每分钟扫描未终结指派，按 Key 读取 M3.evidence。COMPLETED 且无异常，按 Σ(约定分钟 × 预约时薪) / 60 最后 HALF_UP 至分。R1 为 86.67 元。曾有异常或 TERMINATED 建 PENDING，平台逐单确认金额与原因，同额 RECORDED、改额 ADJUSTED，禁止再次调整已结记录。取消不结算。按工单、指派分别唯一，状态回写和结算同事务，故障下次重试。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/modules/m2_dispatch/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 

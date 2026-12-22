@@ -15,6 +15,12 @@
 | Agent 协作 | [AGENTS.md](AGENTS.md) · [分支规则](docs/git-branch-handbook.md) |
 | 课程报告与历史 | [报告要求](report/requirements.md) · [归档索引](archive/README.md) |
 
+## 工程目录
+
+- `backend/`：标准 Maven 单工程，Java 代码按技术层及 platform、dispatch、fulfillment、agreement 业务领域组织。公共鉴权、契约、SPI 与配置集中在 `com.homecare` 下。
+- `frontend/`：单一 Vite 工程，通用源码与业务页面共享 `src`；业务插件入口为 `src/views/<领域>/plugin.tsx`。
+- `database/`、`contracts/` 与 `tests/e2e/`：保持原有数据库写入职责、公共接口和联合验收。
+
 ## 启动与验证
 
 需要 JDK21、Maven、Node/pnpm、Python3 和 Docker（PG16）。
