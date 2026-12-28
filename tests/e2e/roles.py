@@ -14,9 +14,10 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e:responses.append(['error',str(e)]))
     def snap(n):
         p.wait_for_timeout(800)
-        p.screenshot(path=str(out/(n+'.png')),full_page=True)
+        if not re.search(r'服务码\s*\d+',p.locator('body').inner_text()):
+            p.screenshot(path=str(out/(n+'.png')),full_page=True)
         (out/'requests.json').write_text(json.dumps(responses,ensure_ascii=False,indent=1))
-        print(n,p.locator('body').inner_text()[-130:],flush=True)
+        print(n,re.sub(r'\d{4,}', '…',p.locator('body').inner_text()[-130:]),flush=True)
     def click(s):
         p.get_by_role('button',name=re.compile(s)).first.click()
         p.wait_for_timeout(500)
@@ -36,7 +37,8 @@ with sync_playwright() as pw:
         times=p.locator('dialog input[type=time]')
         times.first.fill('13:00');times.last.fill('15:00')
         click('下一步：查看候选');snap('candidate')
-        click('确认提交并生成工单');snap('booking')
+        click('确认提交并生成工单')
+        print('Booking dialog indicates match', '匹配成功' in p.locator('dialog[open]').inner_text())
         click('我知道了');click('时间窗口');snap('dispatch')
         print('M2 API requests',sum(path.startswith('m2/') for _,path,_ in responses))
         assert 'M2 契约 Mock' in p.locator('body').inner_text()
@@ -69,5 +71,5 @@ with sync_playwright() as pw:
         assert any(m=='POST' and path.endswith('/decision') and status==200 for m,path,status in responses)
     except Exception:
         snap('failure')
-        print(p.locator('body').inner_text()[-600:])
+        print('Browser step failed. See HTTP status log.')
         raise
