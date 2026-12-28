@@ -140,7 +140,7 @@ public final class MergeHttpValidation {
                 call("POST", path+"/code", other, null, false, 403, 13002);
                 call("POST", path+"/check-out", w1, Map.of("summary","test"), false, 409, 13007);
                 if(mode.equals("E1") && "1".equals(System.getenv("HC_BROWSER"))){
-                    browser();
+                    browser("visit");
                     check(count("select count(*) from m3_rating where order_id=? and rating=5",order)==1 &&
                           count("select count(*) from m3_fulfillment_record where order_id=? and actual_minutes=120",order)==1,"UI rating and minutes");
                 } else {
@@ -291,10 +291,14 @@ public final class MergeHttpValidation {
         if(dispute) {
             call("POST",review,admin,adjust,false,409,14005);
             check(count("select count(*) from m4_adjustment")==0,"unresolved dispute blocks final review");
-            var caseId=call("GET","/api/m3/exceptions?orderId="+first,admin,null,true).at("/items/0/caseId").asText();
-            post("/api/m3/exceptions/"+caseId+"/resolve",admin,Map.of("decision","TO_CONFIRM","note","核实签到签退"));
-            post("/api/m3/orders/"+first+"/confirm",e,null);
-            post(review,admin,adjust);
+            if("1".equals(System.getenv("HC_BROWSER"))){
+                browser("dispute");
+            } else {
+                var caseId=call("GET","/api/m3/exceptions?orderId="+first,admin,null,true).at("/items/0/caseId").asText();
+                post("/api/m3/exceptions/"+caseId+"/resolve",admin,Map.of("decision","TO_CONFIRM","note","核实签到签退"));
+                post("/api/m3/orders/"+first+"/confirm",e,null);
+                post(review,admin,adjust);
+            }
             call("POST",review,admin,adjust,false,409,14005);
             check(count("select count(*) from m4_adjustment where settlement_id=? and old_amount=2800 and new_amount=2600 and reviewer_id='U-ADMIN-01' and reason=? and created_at is not null",bid,adjust.get("reason"))==1,"one audited adjustment");
             check(count("select count(*) from m4_period_settlement where status='ADJUSTED' and amount=2600")==1,"adjusted 2600");
@@ -428,8 +432,8 @@ public final class MergeHttpValidation {
         }
     }
 
-    static void browser() throws Exception {
-        var out=java.nio.file.Files.createDirectory(java.nio.file.Path.of(System.getenv("HC_PROOF"),"visit"));
+    static void browser(String flow) throws Exception {
+        var out=java.nio.file.Files.createDirectory(java.nio.file.Path.of(System.getenv("HC_PROOF"),flow));
         var child=new ProcessBuilder("python3","tests/e2e/visit.py",base,out.toString()).inheritIO().start();
         try {
             for(int i=0;i<900 && child.isAlive();i++){
@@ -439,7 +443,7 @@ public final class MergeHttpValidation {
                 }
                 Thread.sleep(100);
             }
-            check(!child.isAlive() && child.exitValue()==0,"browser visit");
+            check(!child.isAlive() && child.exitValue()==0,"browser "+flow);
         } finally { if(child.isAlive()) child.destroy(); }
     }
 }

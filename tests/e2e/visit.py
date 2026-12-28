@@ -1,4 +1,4 @@
-"""Run via HC_BROWSER=1 ./harness/run verify E1 with Playwright installed."""
+"""Run via HC_BROWSER=1 ./harness/run verify E1 or E6 with Playwright installed."""
 import sys,json,subprocess,tempfile,socket,time,urllib.request,os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -30,33 +30,48 @@ with tempfile.TemporaryDirectory(dir=front) as tmp, sync_playwright() as pw:
             assert not p.locator('.service-code-digits,#m3-checkin-code').count()
             p.screenshot(path=str(out/(name+'.png')),full_page=True)
         def click(s):
-            p.get_by_role('button',name=s,exact=s!='工单确认').first.click()
+            p.get_by_role('button',name=s,exact=s not in ['工单确认','统一工单与履约确认','长期合同与周期计划']).first.click()
             p.wait_for_timeout(450)
         p.goto(url)
         click('JWT 实名登录')
         p.fill('#login-account','U-ELDER-01')
         p.fill('#login-password',os.environ['HC_ACCEPTANCE_PASSWORD'])
         click('登录并签发 JWT');click('我知道了')
-        p.clock.set_fixed_time('2027-02-08T09:00:00+08:00')
-        click('工单确认');snap('pending')
-        click('出示服务码')
-        code=p.locator('.service-code-digits').inner_text().strip()
-        p.keyboard.press('Escape')
-        click('劳务端 App');click('工单确认');click('输入服务码签到')
-        p.fill('#m3-checkin-code',code)
-        click('确认签到');click('我知道了');snap('checked-in')
-        (out/'advance').touch()
-        for i in range(50):
-            if (out/'advanced').exists():break
-            time.sleep(.1)
-        p.clock.set_fixed_time('2027-02-08T11:00:00+08:00')
-        click('工作台');click('工单确认');click('填写说明签退')
-        p.fill('#m3-checkout-summary','完成居家保洁及衣物洗护')
-        click('确认签退');click('我知道了');snap('checked-out')
-        click('老人端 App');click('工单确认');click('核对并确认完成');snap('confirmation')
-        click('确认完成');click('我知道了');click('评价')
-        p.get_by_role('radio',name='5 星').click()
-        click('提交评价');click('我知道了');snap('rated')
+        if out.name=='dispute':
+            p.clock.set_fixed_time('2027-02-01T08:00:00+08:00')
+            click('平台后台');click('统一工单与履约确认');snap('dispute')
+            click('裁决');click('退回待确认')
+            p.fill('#m3-resolve-note','核实签到签退')
+            snap('resolution');click('确认裁决');click('我知道了')
+            click('老人端 App');click('工单确认');click('核对并确认完成')
+            click('确认完成');click('我知道了')
+            click('平台后台');click('长期合同与周期计划')
+            p.get_by_text('周期薪资与月末核算',exact=True).first.click()
+            snap('pending-pay');click('复核并确认入账金额')
+            p.fill('#m4-review-amount','2600')
+            p.fill('#m4-review-reason','争议裁定后核改')
+            snap('review');click('提交最终复核');click('我知道了');snap('adjusted')
+        else:
+            p.clock.set_fixed_time('2027-02-08T09:00:00+08:00')
+            click('工单确认');snap('pending')
+            click('出示服务码')
+            code=p.locator('.service-code-digits').inner_text().strip()
+            p.keyboard.press('Escape')
+            click('劳务端 App');click('工单确认');click('输入服务码签到')
+            p.fill('#m3-checkin-code',code)
+            click('确认签到');click('我知道了');snap('checked-in')
+            (out/'advance').touch()
+            for i in range(50):
+                if (out/'advanced').exists():break
+                time.sleep(.1)
+            p.clock.set_fixed_time('2027-02-08T11:00:00+08:00')
+            click('工作台');click('工单确认');click('填写说明签退')
+            p.fill('#m3-checkout-summary','完成居家保洁及衣物洗护')
+            click('确认签退');click('我知道了');snap('checked-out')
+            click('老人端 App');click('工单确认');click('核对并确认完成');snap('confirmation')
+            click('确认完成');click('我知道了');click('评价')
+            p.get_by_role('radio',name='5 星').click()
+            click('提交评价');click('我知道了');snap('rated')
     finally:
         (out/'traffic.json').write_text(json.dumps(traffic,indent=1))
         proc.terminate();proc.wait(timeout=10)
