@@ -459,11 +459,14 @@ def verify(state, evidence, requested, results):
             logfile = evidence / f"{scenario}.log"
             logged(["java", "-cp", f"{build}:{classpath}", "integration.MergeHttpValidation", scenario],
                    logfile, env=env)
-            marker = f"SCENARIO {scenario} " + "PASS"
+            partial = scenario == "E5" and "SCENARIO E5 PARTIAL" in logfile.read_text()
+            marker = f"SCENARIO {scenario} " + ("PARTIAL" if partial else "PASS")
             if marker not in logfile.read_text():
                 raise Failed(f"{scenario} did not emit its completion marker.")
             results[scenario] = {"status": "passed", "reason": "real HTTP + PG16 assertions",
                                  "evidence": logfile.name}
+            if partial:
+                results[scenario].update(status="partial", reason="accepted leave retained but date rescheduled; policy review needed")
         except (Failed, Blocked) as exc:
             results[scenario] = {"status": "failed" if isinstance(exc, Failed) else "blocked", "reason": str(exc)}
     shutil.rmtree(build)

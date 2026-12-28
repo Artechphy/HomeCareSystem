@@ -25,6 +25,7 @@ public final class MergeHttpValidation {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static String base;
     private static JdbcTemplate db;
+    private static boolean leaveRescheduled;
 
     @Configuration(proxyBeanMethods = false)
     static class TestClockConfig {
@@ -119,7 +120,7 @@ public final class MergeHttpValidation {
             check(context.getBean(ContractFacade.class).getClass().getName().contains("service.agreement"),"real M4 facade");
             if (java.util.Set.of("E2","E3","E5","E6").contains(mode)) {
                 contracts(mode,elder,other,w1,w2,admin);
-                System.out.println("SCENARIO "+mode+" PASS");
+                System.out.println("SCENARIO "+mode+(leaveRescheduled?" PARTIAL":" PASS"));
                 return;
             }
             if (!mode.equals("E4")) {
@@ -204,11 +205,12 @@ public final class MergeHttpValidation {
                 var solo=second.plusDays(2);
                 availability(w1,"AV-SOLO",solo);
                 var one=post(R,elder,request(solo,"SOLO",false));
-                var back=post("/api/m2/assignments/"+one.get("assignmentId").asText()+"/return",w1,Map.of("reason","solo"));
+                var back=post("/api/m2/assignments/"+assignmentOf(one)+"/return",w1,Map.of("reason","solo"));
                 var waiting=count("select count(*) from m2_reservation where reservation_id=? and status='NO_CANDIDATE'",one.get("reservationId").asText());
                 System.out.println("solo return: HTTP data.status="+back.path("status")+" assignment="+back.path("assignmentId")+" NO_CANDIDATE rows="+waiting);
                 check(waiting==1 && count("select count(*) from m2_time_window_slot where service_date=? and status='LOCKED'",solo)==0,"no replacement leaves no locks");
                 competeReturn(elder,w1,w2,second.plusDays(1));
+                System.out.println("late return: "+late.get("_http")+"/"+late.get("code"));
                 check(late.get("_http").asInt()==409 && late.get("code").asInt()==12007,"late return must be 409/12007");
                 check(!back.path("status").asText().equals("ACTIVE"),"no active assignment when nobody available");
                 System.out.println("SCENARIO E4 PASS");
@@ -263,6 +265,8 @@ public final class MergeHttpValidation {
             call("POST",decision(j),admin,YES,false);
             call("POST",decision(j),outsider,YES,false);
             call("GET",C+"/"+id,admin,null,true);
+            call("POST",C,admin,Map.of("counterpartyId","U-WORKER-01","requestId","ADMIN","startDate","2027-01-01","endDate","2027-01-31","terms",terms(9)),false,403,10003);
+            check(count("select count(*) from m4_service_contract")==1,"administrator cannot propose as party");
             check(count("select count(*) from m4_confirmation where actor_id<>'SYSTEM'")==1,"no proxy consent");
             tally(id,0,0,0);
         }
@@ -338,10 +342,11 @@ public final class MergeHttpValidation {
         var leave=post(url,e,Map.of("kind","LEAVE","effectiveDate","2027-01-25","reason","请假"));
         post(decision(leave),w,YES);
         tally(id,3,6,3);
-        var next=post(url,e,Map.of("kind","AMEND","effectiveDate","2027-01-11","reason","再次改时","terms",terms(12)));
+        var next=post(url,e,Map.of("kind","AMEND","effectiveDate","2027-01-11","reason","再次改时","terms",terms(11)));
         post(decision(next),w,YES);
         check(count("select count(*) from m4_change where contract_id=? and kind='LEAVE' and status='ACCEPTED'",id)==1,"accepted leave history retained");
         int restored=count("select count(*) from m3_work_order where source_id=? and service_date='2027-01-25' and status<>'CANCELLED'",id);
+        leaveRescheduled=restored>0;
         System.out.println("OBSERVATION: active orders on accepted leave date after amend="+restored);
     }
     static void conflicts(String e,String w) throws Exception {
@@ -395,6 +400,11 @@ public final class MergeHttpValidation {
         return ((com.fasterxml.jackson.databind.node.ObjectNode)json).put("_http",response.statusCode());
     }
 
+    static String assignmentOf(JsonNode reservation) {
+        return db.queryForObject("select assignment_id from m2_assignment where order_id=? and status='ACTIVE'",
+                String.class,reservation.get("orderId").asText());
+    }
+
     static void competeReturn(String e,String w1,String w2,LocalDate d) throws Exception {
         CLOCK.set(d,9);
         availability(w1,"AV-R1",d);
@@ -403,7 +413,7 @@ public final class MergeHttpValidation {
         var path="/api/m3/orders/"+job.get("orderId").asText();
         var code=post(path+"/code",e,null).get("code").asText();
         var w=job.get("workerId").asText().equals("U-WORKER-01")?w1:w2;
-        var back="/api/m2/assignments/"+job.get("assignmentId").asText()+"/return";
+        var back="/api/m2/assignments/"+assignmentOf(job)+"/return";
         var barrier=new java.util.concurrent.CyclicBarrier(2);
         try(var pool=java.util.concurrent.Executors.newFixedThreadPool(2)){
             var a=pool.submit(()->{barrier.await();return raw("POST",path+"/check-in",w,Map.of("code",code));});
