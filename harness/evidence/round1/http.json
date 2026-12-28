@@ -1,0 +1,42 @@
+{
+  "time_utc": "20261228T092244Z",
+  "git": "84ddc349c31e45d3c3bebdbc9e2bad0ae18c5374",
+  "dirty": false,
+  "command": "verify-all",
+  "platform": "darwin",
+  "results": {
+    "E1": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E1.log"
+    },
+    "E2": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E2.log"
+    },
+    "E3": {
+      "status": "failed",
+      "reason": "java exited 1; inspect harness/evidence/runs/20261228T092244Z-d2d824-verify-all/E3.log"
+    },
+    "E4": {
+      "status": "failed",
+      "reason": "java exited 1; inspect harness/evidence/runs/20261228T092244Z-d2d824-verify-all/E4.log"
+    },
+    "E5": {
+      "status": "partial",
+      "reason": "accepted leave retained but date rescheduled; policy review needed",
+      "evidence": "E5.log"
+    },
+    "E6": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E6.log"
+    },
+    "E7": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E7.log"
+    }
+  }
+}

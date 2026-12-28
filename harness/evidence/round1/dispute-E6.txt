@@ -1,0 +1,65 @@
+PASS single ReservationFacade [m2ReservationFacade]
+PASS real M2 ReservationFacade
+PASS single TimeResourceFacade [timeResourceService]
+PASS real M2 TimeResourceFacade
+PASS single WorkOrderFacade [orderCommandService]
+PASS real M3 WorkOrderFacade
+PASS single FulfillmentFacade [fulfillmentQueryService]
+PASS real M3 FulfillmentFacade
+PASS absent M4 source rejected
+POST /api/common/auth/login HTTP 200 code=0 traceId=4fd748ab816e4fc299f7cfbebaf23816
+POST /api/common/auth/login HTTP 200 code=0 traceId=bc55557c837f4729891a6d883caea0ae
+POST /api/common/auth/login HTTP 200 code=0 traceId=526af64bac3e4b288a22a7b339627195
+POST /api/common/auth/login HTTP 200 code=0 traceId=38389bbbfb584f18b5afc43ab7b60a64
+POST /api/common/auth/login HTTP 200 code=0 traceId=daa228c9b83541e9be35670c443baf3c
+GET /api/common/modules HTTP 200 code=0 traceId=2632cb48fe4547b0b4f11f94f1883441
+PASS LIVE module m1_platform
+PASS LIVE module m2_dispatch
+PASS LIVE module m3_fulfillment
+PASS LIVE module m4_contract
+PASS real M4 facade
+POST /api/m2/availability HTTP 201 code=0 traceId=0334f8b19ee84e688992d61db5f651ec
+POST /api/m2/availability HTTP 201 code=0 traceId=5ab51e5ef18d4ea1851a7d10977adf3a
+POST /api/m2/availability HTTP 201 code=0 traceId=3d2ef70c51a74fe899503592d38b4e5a
+POST /api/m2/availability HTTP 201 code=0 traceId=2a7394a1b21d4bd583f59c5cfa0ae7f4
+POST /api/m4/contracts HTTP 200 code=0 traceId=b315fefe02fd4e389e89132edf8f76c8
+contract=Cf14b43069ad840ea active occurrences=0 locks=0 orders=0
+PASS contract counts
+POST /api/m4/changes/H999fb9b168704fe5/decision HTTP 200 code=0 traceId=6825849c6ccc4e2d81a839959b86118e
+PASS signed
+contract=Cf14b43069ad840ea active occurrences=4 locks=8 orders=4
+PASS contract counts
+PASS exactly two votes
+POST /api/m4/changes/H999fb9b168704fe5/decision HTTP 200 code=0 traceId=848cf36526894645964b0cda7f660348
+PASS signed
+contract=Cf14b43069ad840ea active occurrences=4 locks=8 orders=4
+PASS contract counts
+PASS exactly two votes
+POST /api/m3/orders/Oab0822b2cafe4be495bb/code HTTP 200 code=0 traceId=33c16a49d3fa435db9df8ed4b42d1d39
+POST /api/m3/orders/Oab0822b2cafe4be495bb/check-in HTTP 200 code=0 traceId=49f9e1624ec24f22af7603fcd8fbf905
+POST /api/m3/orders/Oab0822b2cafe4be495bb/check-out HTTP 200 code=0 traceId=1cfd0682d81f4e4e9776cb05a1a8b4d5
+POST /api/m3/orders/Oab0822b2cafe4be495bb/exceptions HTTP 200 code=0 traceId=b1357f4f19c44175bc074e2e8f240399
+POST /api/m3/orders/O27a1c2185f7d4ca8b0fd/code HTTP 200 code=0 traceId=08c137f409d146dc827e6ae2bb2e364c
+POST /api/m3/orders/O27a1c2185f7d4ca8b0fd/check-in HTTP 200 code=0 traceId=bf912b2bfac249849c7cbef1c3defe75
+POST /api/m3/orders/O27a1c2185f7d4ca8b0fd/check-out HTTP 200 code=0 traceId=7437e16e122349d5be141a0deb0ce64a
+POST /api/m3/orders/O27a1c2185f7d4ca8b0fd/confirm HTTP 200 code=0 traceId=111b51b990eb4c779525bd7321440c50
+POST /api/m3/orders/O33407101982a47e689d4/code HTTP 200 code=0 traceId=306f0bfc53cb422c9ce3b485059d9853
+POST /api/m3/orders/O33407101982a47e689d4/check-in HTTP 200 code=0 traceId=8be945da2c0a442e984e43b6c1520c8e
+POST /api/m3/orders/O33407101982a47e689d4/check-out HTTP 200 code=0 traceId=0397c3901448468b9e58e412bf83000b
+POST /api/m3/orders/O33407101982a47e689d4/confirm HTTP 200 code=0 traceId=73674387393642789f5daa12f14b15f4
+POST /api/m3/orders/O09fbfde37d884941b147/code HTTP 200 code=0 traceId=8c75b7c715ed4e4b8b68d03d4b6a60b0
+POST /api/m3/orders/O09fbfde37d884941b147/check-in HTTP 200 code=0 traceId=a70199aa32e4430a9ba1f191514c6806
+POST /api/m3/orders/O09fbfde37d884941b147/check-out HTTP 200 code=0 traceId=88612d3bbef54e26b6e51dbd460075ee
+POST /api/m3/orders/O09fbfde37d884941b147/confirm HTTP 200 code=0 traceId=55ab501aba7f4d68a97b3dec9031a1d1
+POST /api/m4/contracts/Cf14b43069ad840ea/close-month HTTP 200 code=0 traceId=ecd30e7b1e8f46c3948fe2f424a6bda7
+PASS base 2800 "PENDING"
+PASS no cross billing
+POST /api/m4/settlements/Bd57324f3b9a64ea1/review HTTP 409 code=14005 traceId=e1d32c2e031e46ebb2aeb6c571f6cac8
+PASS unresolved dispute blocks final review
+PASS browser dispute
+POST /api/m4/settlements/Bd57324f3b9a64ea1/review HTTP 409 code=14005 traceId=48b67d643ab443d48e8501af8735dc02
+PASS one audited adjustment
+PASS adjusted 2600
+PASS unique monthly bill
+PASS four real fulfillment records
+SCENARIO E6 PASS

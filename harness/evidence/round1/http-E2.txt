@@ -1,0 +1,62 @@
+PASS single ReservationFacade [m2ReservationFacade]
+PASS real M2 ReservationFacade
+PASS single TimeResourceFacade [timeResourceService]
+PASS real M2 TimeResourceFacade
+PASS single WorkOrderFacade [orderCommandService]
+PASS real M3 WorkOrderFacade
+PASS single FulfillmentFacade [fulfillmentQueryService]
+PASS real M3 FulfillmentFacade
+PASS absent M4 source rejected
+POST /api/common/auth/login HTTP 200 code=0 traceId=8d64eb2498ad49568bba1f9823186fde
+POST /api/common/auth/login HTTP 200 code=0 traceId=42bc76d98921418490d684da2a6194a5
+POST /api/common/auth/login HTTP 200 code=0 traceId=75842048244747bca49ccd795a91b193
+POST /api/common/auth/login HTTP 200 code=0 traceId=078b1b5d62494234bb7ad3df1f6b0596
+POST /api/common/auth/login HTTP 200 code=0 traceId=31c0a57a2d344bf286375faa1a946105
+GET /api/common/modules HTTP 200 code=0 traceId=ed84cb7ed8cb4e60b0ee5a01663d7b80
+PASS LIVE module m1_platform
+PASS LIVE module m2_dispatch
+PASS LIVE module m3_fulfillment
+PASS LIVE module m4_contract
+PASS real M4 facade
+POST /api/m2/availability HTTP 201 code=0 traceId=bcefc2e467be4c75a0f12e5dd3c18530
+POST /api/m2/availability HTTP 201 code=0 traceId=1147861d512d42bc950f43b96f7c5c6d
+POST /api/m2/availability HTTP 201 code=0 traceId=7a9bc6ab70b64d6a9412573c7b162019
+POST /api/m2/availability HTTP 201 code=0 traceId=c057ee0dd3e34e0a8f10bdf704bb65dc
+POST /api/m4/contracts HTTP 200 code=0 traceId=79983ddce66541f3a6a7e53c0347446f
+contract=C06958b3c042b479f active occurrences=0 locks=0 orders=0
+PASS contract counts
+POST /api/m4/changes/H824751e189884e93/decision HTTP 200 code=0 traceId=7b3cf87e43e64795a54dea5e15ca54c4
+PASS signed
+contract=C06958b3c042b479f active occurrences=4 locks=8 orders=4
+PASS contract counts
+PASS exactly two votes
+POST /api/m4/changes/H824751e189884e93/decision HTTP 200 code=0 traceId=48fba8bde99e4e0f8df5dc897832bd9e
+PASS signed
+contract=C06958b3c042b479f active occurrences=4 locks=8 orders=4
+PASS contract counts
+PASS exactly two votes
+POST /api/m3/orders/O64d4627f19de48ce977b/code HTTP 200 code=0 traceId=85a1dfd683f74b8289f00080b148dd83
+POST /api/m3/orders/O64d4627f19de48ce977b/check-in HTTP 200 code=0 traceId=67e292064d3e4e3daf26bcb39c5c1888
+POST /api/m3/orders/O64d4627f19de48ce977b/check-out HTTP 200 code=0 traceId=7067959f6fdc486db443317d50e3c76b
+POST /api/m3/orders/O64d4627f19de48ce977b/confirm HTTP 200 code=0 traceId=10bdf6bafdce482e8ca29a3f8dae0b34
+POST /api/m3/orders/Ocfd835cbb59540b19f3a/code HTTP 200 code=0 traceId=460f37ca8af44dc9b92ad241f1ecfb63
+POST /api/m3/orders/Ocfd835cbb59540b19f3a/check-in HTTP 200 code=0 traceId=d60e3b83ec144276af50d86dd57b3545
+POST /api/m3/orders/Ocfd835cbb59540b19f3a/check-out HTTP 200 code=0 traceId=7de1416458354474b20d9eff31b731d7
+POST /api/m3/orders/Ocfd835cbb59540b19f3a/confirm HTTP 200 code=0 traceId=0cb69d1fa1c743a4b628b445bc5e4e6d
+POST /api/m3/orders/O6018a22a4c4f4463ac2d/code HTTP 200 code=0 traceId=b9ffb9fc50d54db4b70763e1f60349ca
+POST /api/m3/orders/O6018a22a4c4f4463ac2d/check-in HTTP 200 code=0 traceId=d681733170e04b33b6180d2e19741929
+POST /api/m3/orders/O6018a22a4c4f4463ac2d/check-out HTTP 200 code=0 traceId=2b4bf4df58b040d2b2db2fcf6741c794
+POST /api/m3/orders/O6018a22a4c4f4463ac2d/confirm HTTP 200 code=0 traceId=4468e4cacb534a85a1cd78f1afc97df4
+POST /api/m3/orders/Oc9df6d41040440b993e9/code HTTP 200 code=0 traceId=31c1d34b42874f769429f2216b94d3d8
+POST /api/m3/orders/Oc9df6d41040440b993e9/check-in HTTP 200 code=0 traceId=eebc7d27193046bc8b3de38d7eb6b038
+POST /api/m3/orders/Oc9df6d41040440b993e9/check-out HTTP 200 code=0 traceId=c0bb9970e2804b189d306b14017554cf
+POST /api/m3/orders/Oc9df6d41040440b993e9/confirm HTTP 200 code=0 traceId=f6789525ec1845e5ba1b8519d655064e
+POST /api/m4/contracts/C06958b3c042b479f/close-month HTTP 200 code=0 traceId=f8a4fd731dd34cadab047e14d5b9b81b
+PASS base 2800 "RECORDED"
+PASS no cross billing
+POST /api/m4/contracts/C06958b3c042b479f/close-month HTTP 200 code=0 traceId=3d86d0f1d7614a049f31998e8432c600
+PASS idempotent close
+PASS recorded 2800
+PASS unique monthly bill
+PASS four real fulfillment records
+SCENARIO E2 PASS

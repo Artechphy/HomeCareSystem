@@ -1,0 +1,105 @@
+PASS single ReservationFacade [m2ReservationFacade]
+PASS real M2 ReservationFacade
+PASS single TimeResourceFacade [timeResourceService]
+PASS real M2 TimeResourceFacade
+PASS single WorkOrderFacade [orderCommandService]
+PASS real M3 WorkOrderFacade
+PASS single FulfillmentFacade [fulfillmentQueryService]
+PASS real M3 FulfillmentFacade
+PASS absent M4 source rejected
+POST /api/common/auth/login HTTP 200 code=0 traceId=de8a3479081f410c8a18ef533d13d5f5
+POST /api/common/auth/login HTTP 200 code=0 traceId=3c27a66f8fcb4ba2954e33811a60b8f2
+POST /api/common/auth/login HTTP 200 code=0 traceId=96a3f35c8a504ca081f2a609a4bfe4f5
+POST /api/common/auth/login HTTP 200 code=0 traceId=4788403085f443ebb43b4484534be983
+POST /api/common/auth/login HTTP 200 code=0 traceId=29b7a2bfcb59462487dca242a7757c47
+GET /api/common/modules HTTP 200 code=0 traceId=ddf7f2f0caa049e6bdc390519f899549
+PASS LIVE module m1_platform
+PASS LIVE module m2_dispatch
+PASS LIVE module m3_fulfillment
+PASS LIVE module m4_contract
+PASS real M4 facade
+POST /api/m2/availability HTTP 201 code=0 traceId=cf91d810ffe94aeba5575eeef96a8bcd
+POST /api/m2/reservations/preview HTTP 200 code=0 traceId=694c48f3d37743e4a1e1f2a280b3e2f5
+PASS E1 preview without lock
+POST /api/m2/reservations HTTP 201 code=0 traceId=1ef489d63fa84d21b64797aebf474470
+PASS E1 matched
+PASS E1 assignmentId equals visitId
+PASS E1 dual locks
+POST /api/m2/reservations HTTP 201 code=0 traceId=6f2441626b2847edb16201a970dd8bc9
+PASS E1 repeat returns same order
+POST /api/m3/orders/O52a2f1bda43440ebb814/code HTTP 403 code=13002 traceId=e3d6e7a02af2454abf6b226a5ab1f281
+POST /api/m3/orders/O52a2f1bda43440ebb814/check-out HTTP 409 code=13007 traceId=d027d1591df14205b8fc229c1fea3381
+POST /api/m3/orders/O52a2f1bda43440ebb814/code HTTP 200 code=0 traceId=bd7ad01620d54e2abf69f0f67f4faa8e
+POST /api/m3/orders/O52a2f1bda43440ebb814/check-in HTTP 403 code=13002 traceId=57bb01b45d5140898cb98964fba905f3
+POST /api/m3/orders/O52a2f1bda43440ebb814/check-in HTTP 200 code=0 traceId=95e673f3c0df45fcb3b997c17815fa6f
+POST /api/m3/orders/O52a2f1bda43440ebb814/check-out HTTP 200 code=0 traceId=26297729e1bb428b959d95eae7a220b8
+POST /api/m3/orders/O52a2f1bda43440ebb814/confirm HTTP 200 code=0 traceId=a36b3d62bbb24a3abeb6d430be278e68
+POST /api/m3/orders/O52a2f1bda43440ebb814/rating HTTP 200 code=0 traceId=1f6a096414d14ffe8dfeaa584128b618
+PASS E1 actual minutes 120
+PASS E1 one settlement 86.67 after repeat scan
+PASS E1 one order after repeat request
+PASS E1 completed without contract payroll
+SCENARIO E1 PASS
+PATCH /api/m1/users/U-ELDER-02/status HTTP 200 code=0 traceId=ddc24f5f70724d09a555744a105fe512
+POST /api/m2/reservations HTTP 403 code=10005 traceId=ae37129024fb43caa7936267e485fbb5
+PASS E7 suspended account creates no reservation
+PASS E7 unauthorized requests did not alter E1 record
+POST /api/m2/settlements/B-00000003/review HTTP 403 code=10003 traceId=ddf9d4cd33834c4ba58dc87e4df0ea1a
+PASS E7 ordinary user cannot review
+POST /api/m2/availability HTTP 201 code=0 traceId=598b3b26ebd44115b91ade6eb8cd7fa7
+POST /api/m2/availability HTTP 201 code=0 traceId=a56b2ebfd5a6423bb385e385efbbfc6a
+POST /api/m2/availability HTTP 201 code=0 traceId=6b1543165d1647d4a929a119f5a61f28
+POST /api/m2/availability HTTP 201 code=0 traceId=919fd01c3c0e4a77bd12495d8c3d7725
+POST /api/m4/contracts HTTP 200 code=0 traceId=9cc2ed08544d4d34af17e567628d755b
+contract=C287a3010d7eb416a active occurrences=0 locks=0 orders=0
+PASS contract counts
+GET /api/m4/contracts/C287a3010d7eb416a HTTP 403 code=10003 traceId=238c61ff770746d9a09859ff664c0e05
+PASS no contract data disclosed
+POST /api/m4/changes/H18680e0c29ce4aaf/decision HTTP 403 code=10003 traceId=b93d6d50af91445d8b78dcd9b072d82b
+POST /api/m4/changes/H18680e0c29ce4aaf/decision HTTP 403 code=10003 traceId=7fcb55e7fb8c48aab53c21030fd7fc5b
+GET /api/m4/contracts/C287a3010d7eb416a HTTP 200 code=0 traceId=b5493b5aa7f2410b81233e288f7e9074
+POST /api/m4/contracts HTTP 403 code=10003 traceId=b8b39f307b7c42d2b1d77ff234ce1d51
+PASS administrator cannot propose as party
+PASS no proxy consent
+contract=C287a3010d7eb416a active occurrences=0 locks=0 orders=0
+PASS contract counts
+POST /api/m4/changes/H18680e0c29ce4aaf/decision HTTP 200 code=0 traceId=7c35e2df054e45bdbe2f8e780b11e848
+PASS signed
+contract=C287a3010d7eb416a active occurrences=4 locks=8 orders=4
+PASS contract counts
+PASS exactly two votes
+POST /api/m4/changes/H18680e0c29ce4aaf/decision HTTP 200 code=0 traceId=4a780bffe41645559998f40d112fd894
+PASS signed
+contract=C287a3010d7eb416a active occurrences=4 locks=8 orders=4
+PASS contract counts
+PASS exactly two votes
+POST /api/m3/orders/O8326ddd08a1642768a24/code HTTP 200 code=0 traceId=32f23deadf7146378e4a11d45336a5cb
+POST /api/m3/orders/O8326ddd08a1642768a24/check-in HTTP 200 code=0 traceId=a1401e8cd7de49d58a7be6a0384933c5
+POST /api/m3/orders/O8326ddd08a1642768a24/check-out HTTP 200 code=0 traceId=47bc45268f0b456595372d16ade175de
+POST /api/m3/orders/O8326ddd08a1642768a24/confirm HTTP 200 code=0 traceId=7581d22369aa4f68b86c7f65fb2be30b
+POST /api/m3/orders/O28a94318da4545ef8592/code HTTP 200 code=0 traceId=5c1db8a9c52b4144bd86f506fcbfe476
+POST /api/m3/orders/O28a94318da4545ef8592/check-in HTTP 200 code=0 traceId=38c8538e46d647e8a1fdad44e19b62ef
+POST /api/m3/orders/O28a94318da4545ef8592/check-out HTTP 200 code=0 traceId=5afb6bf3dc324b698c7f86f32d0cce5b
+POST /api/m3/orders/O28a94318da4545ef8592/confirm HTTP 200 code=0 traceId=c4d078c960aa40b5b672489669b1eef1
+POST /api/m3/orders/Oaec58726d5304d6aba53/code HTTP 200 code=0 traceId=fcd1b2a5e6974992b4fc6af4c6b47394
+POST /api/m3/orders/Oaec58726d5304d6aba53/check-in HTTP 200 code=0 traceId=9654df65ee4e4039a05ea24a23dd6a70
+POST /api/m3/orders/Oaec58726d5304d6aba53/check-out HTTP 200 code=0 traceId=5d984b0501a7459fb217a8cb9c3005a7
+POST /api/m3/orders/Oaec58726d5304d6aba53/confirm HTTP 200 code=0 traceId=f4919bc087d643eb8719c65b71a8fdb4
+POST /api/m3/orders/O097740b9af7549439922/code HTTP 200 code=0 traceId=81c323867bb7416b9c4d269c6560cb5d
+POST /api/m3/orders/O097740b9af7549439922/check-in HTTP 200 code=0 traceId=9042a46e5e3a4c00b0ba8f0ade3d4ebf
+POST /api/m3/orders/O097740b9af7549439922/check-out HTTP 200 code=0 traceId=0e614ed9cfc84afcb52e94b438c31513
+POST /api/m3/orders/O097740b9af7549439922/confirm HTTP 200 code=0 traceId=6ed65e4e9f224b1a9eb91288a8e5bd7d
+POST /api/m4/contracts/C287a3010d7eb416a/close-month HTTP 200 code=0 traceId=9e0e4b6d1b9c48e1a1e49da94ba0c31b
+PASS base 2800 "RECORDED"
+PASS no cross billing
+POST /api/m4/contracts/C287a3010d7eb416a/close-month HTTP 200 code=0 traceId=fe425a2f888845329fa3919f6419f174
+PASS idempotent close
+POST /api/m4/settlements/B9f54c8d9db7e4bdf/review HTTP 403 code=10003 traceId=cdd531a48ab046d298b9a44764ea215c
+POST /api/m4/settlements/B9f54c8d9db7e4bdf/review HTTP 403 code=10003 traceId=4c887fda373b41e89d89d0e2bfef8506
+GET /api/m4/settlements?contractId=C287a3010d7eb416a HTTP 200 code=0 traceId=a9cd2eb02be849b3a8131c78b1516608
+PASS outsider sees no salary
+PASS no unauthorized adjustments
+PASS recorded 2800
+PASS unique monthly bill
+PASS four real fulfillment records
+SCENARIO E7 PASS

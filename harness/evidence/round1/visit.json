@@ -1,0 +1,14 @@
+{
+  "time_utc": "20261228T092204Z",
+  "git": "dc866fdd9a3b9856bf9fb6cf0a0f221cc3770971",
+  "dirty": false,
+  "command": "verify-E1",
+  "platform": "darwin",
+  "results": {
+    "E1": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E1.log"
+    }
+  }
+}

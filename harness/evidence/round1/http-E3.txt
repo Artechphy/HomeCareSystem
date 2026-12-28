@@ -1,0 +1,48 @@
+PASS single ReservationFacade [m2ReservationFacade]
+PASS real M2 ReservationFacade
+PASS single TimeResourceFacade [timeResourceService]
+PASS real M2 TimeResourceFacade
+PASS single WorkOrderFacade [orderCommandService]
+PASS real M3 WorkOrderFacade
+PASS single FulfillmentFacade [fulfillmentQueryService]
+PASS real M3 FulfillmentFacade
+PASS absent M4 source rejected
+POST /api/common/auth/login HTTP 200 code=0 traceId=1861bc01a2314bda960df9803ced1f25
+POST /api/common/auth/login HTTP 200 code=0 traceId=6f2b0a2d6ea943fa8c820d11b6c37eea
+POST /api/common/auth/login HTTP 200 code=0 traceId=4901fcef1b7c4fcd8b6f404ff9b96c37
+POST /api/common/auth/login HTTP 200 code=0 traceId=c053b31e92354d4e867a23d1ea59df93
+POST /api/common/auth/login HTTP 200 code=0 traceId=39ebbf29d35249bb9ea6f0bfdf56473e
+GET /api/common/modules HTTP 200 code=0 traceId=04d371706bf847d1a1fb67ed2690c574
+PASS LIVE module m1_platform
+PASS LIVE module m2_dispatch
+PASS LIVE module m3_fulfillment
+PASS LIVE module m4_contract
+PASS real M4 facade
+POST /api/m2/availability HTTP 201 code=0 traceId=3736b41789dc4883af3420fd68b64243
+POST /api/m2/availability HTTP 201 code=0 traceId=195c20d6fc7744a3ad098e40ea5bdd8f
+POST /api/m2/availability HTTP 201 code=0 traceId=6324a55a7783474689293fd61de00210
+POST /api/m2/availability HTTP 201 code=0 traceId=f2bbf97fb44b46aeac2a724e3e2fc440
+POST /api/m2/reservations HTTP 201 code=0 traceId=7abe38d0341c425ea2cff5eb66dc3fe1
+PASS last Monday occupied
+POST /api/m4/contracts HTTP 200 code=0 traceId=70452d4996b648aeaca4fd19dc32c78d
+POST /api/m4/changes/H6942d409d6794038/decision HTTP 409 code=14003 traceId=8830100bc90d49f785b1ea7a7702c876
+PASS dated conflict without participant id
+contract=C40a6e3a966294222 active occurrences=0 locks=0 orders=0
+PASS contract counts
+PASS second vote rolled back
+POST /api/m4/contracts HTTP 200 code=0 traceId=388646c634d7445ea3cd924f35cebabb
+POST /api/m4/changes/H5a37bf8ff77f4d85/decision HTTP 200 code=0 traceId=286d84d71f42410ea297dddf8f022c9c
+POST /api/m2/reservations HTTP 201 code=0 traceId=2973a51364f845c3bb1e2bdee23cb535
+PASS reverse 09:00 NO_CANDIDATE
+POST /api/m2/reservations HTTP 201 code=0 traceId=df5e14382be04ecea7e18237d46b1137
+PASS reverse 10:59 NO_CANDIDATE
+POST /api/m2/reservations HTTP 201 code=0 traceId=8d049e1c92894b2784e30e149061422e
+PASS reverse 11:00 MATCHED
+POST /api/m2/availability HTTP 201 code=0 traceId=c379beca2ef7474a975a45ba0e818146
+POST /api/m4/contracts HTTP 200 code=0 traceId=341130d1d50e4a54a50964a0148ce2a8
+POST /api/m4/changes/H0106f51594c940b7/decision HTTP 200 code=0 traceId=ba33271cb0fc411ab20b110ed7da6b05
+Caused by: org.postgresql.util.PSQLException: ERROR: conflicting key value violates exclusion constraint "m2_time_window_slot_owner_id_tsrange_excl"
+POST /api/m2/reservations HTTP 500 code=10500 traceId=cbc9c66784c544a298876d785cd4569c
+race: temporary=10500 contract=0 locks=2 orders=1
+PASS single race winner, two locks
+Exception in thread "main" java.lang.AssertionError: cross-track concurrent winner  / 0

@@ -1,0 +1,8 @@
+new_reservations|0
+new_contracts|1
+new_orders|4
+new_locks|8
+new_changes|0
+C1|2027-01-01|2027-01-31|ACTIVE
+C669ba56010604b56|2027-04-01|2027-04-30|ACTIVE
+B2|PENDING|2800.00

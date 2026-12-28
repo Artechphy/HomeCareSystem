@@ -1,0 +1,64 @@
+[FAIL] Ownership violation detected on branch 'fix/integration-all-modules' (Authorized cross-module integration task):
+  - .agents/skills/home-care-merge/SKILL.md
+  - AGENTS.md
+  - README.md
+  - docs/adr/ADR-001-tech-stack.md
+  - docs/adr/ADR-002-settlement-ownership.md
+  - docs/architecture.md
+  - docs/git-branch-handbook.md
+  - docs/report/m4-contract/evidence/browser-e2e-db-state.txt
+  - docs/report/m4-contract/evidence/browser-e2e.txt
+  - docs/report/m4-contract/evidence/frontend-build.txt
+  - docs/report/m4-contract/evidence/mvn-integration-attempt1-failures.txt
+  - docs/report/m4-contract/evidence/mvn-integration-pass.txt
+  - docs/report/m4-contract/evidence/mvn-m4-tests-attempt1-env-error.txt
+  - docs/report/m4-contract/evidence/mvn-m4-tests.txt
+  - docs/report/m4-contract/evidence/mvn-unit-tests.txt
+  - docs/report/m4-contract/evidence/ownership-check.txt
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_01_elder_contracts.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_02_elder_contract_detail.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_03_elder_propose_form.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_04_elder_preview_skipped_month.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_05_propose_success_notice.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_06_pending_consent_card_elder.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_07_worker_contracts.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_08_worker_consent_card.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_09_confirm_modal.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_10_worker_after_approve_dialog.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_10b_worker_after_approve.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_11_admin_contracts.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_12_admin_contract_detail.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_13_admin_payroll.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_14_admin_close_month_conflict.png
+  - docs/report/m4-contract/evidence/screenshots/m4_fig_15_admin_review_modal.png
+  - docs/report/m4-contract/evidence/sql-constraints-verify.txt
+  - docs/report/m4-contract/worklog/20261222-M4-ALL/record.md
+  - harness/README.md
+  - harness/acceptance/E4.md
+  - harness/scripts/check_ownership.py
+  - harness/scripts/run.py
+  - scripts/check-ownership.sh
+  - scripts/migration/RuntimeInventory.java
+  - scripts/migration/adapt.py
+  - scripts/migration/browser.py
+  - scripts/migration/compare_behavior.py
+  - scripts/migration/compare_offline.py
+  - scripts/migration/compare_runtime.py
+  - scripts/migration/mapping.json
+  - scripts/migration/migrate.py
+  - scripts/migration/verify_structure.py
+
+Allowed paths for this branch:
+  * backend/
+  * frontend/
+  * database/
+  * tests/
+  * contracts/
+  * docs/business/
+  * docs/flows.md
+  * harness/tasks/
+  * harness/evidence/
+  * harness/status.md
+  * report/chapters/
+
+Remediation: revert out-of-bounds files (e.g., git checkout origin/main -- <file>) or use a contract/align-* branch after team alignment.
