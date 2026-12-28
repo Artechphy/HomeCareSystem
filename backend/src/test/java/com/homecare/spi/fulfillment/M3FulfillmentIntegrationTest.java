@@ -964,6 +964,7 @@ class M3FulfillmentIntegrationTest {
         }
 
         @Bean
+        @Primary
         ContractFacade contractFacade() {
             return new ContractFacade() {
                 @Override
