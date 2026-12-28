@@ -16,7 +16,7 @@ import java.net.http.*;
 import java.time.*;
 import java.util.Map;
 
-/** Runs real HTTP against an isolated, seeded PG16 database. Only the M3 clock is replaced. */
+/** Runs real HTTP against an isolated, seeded PG16 database. Only the injected business clock is replaced. */
 public final class MergeHttpValidation {
     private static final ZoneId ZONE = ZoneId.of("Asia/Shanghai");
     private static final LocalDate DATE = LocalDate.of(2027, 2, 8);
@@ -32,7 +32,7 @@ public final class MergeHttpValidation {
     }
 
     static class MutableClock extends Clock {
-        private Instant now;
+        private volatile Instant now;
         void set(LocalDate date, int hour) { now = date.atTime(hour, 0).atZone(ZONE).toInstant(); }
         public ZoneId getZone() { return ZONE; }
         public Clock withZone(ZoneId zone) { return Clock.fixed(now, zone); }
@@ -50,20 +50,12 @@ public final class MergeHttpValidation {
 
     static JsonNode call(String method, String path, String token, Object payload, boolean ok,
                          int expectedStatus, int expectedCode) throws Exception {
-        var request = HttpRequest.newBuilder(URI.create(base + path)).header("Content-Type", "application/json");
-        if (token != null) request.header("Authorization", "Bearer " + token);
-        request.method(method, payload == null ? HttpRequest.BodyPublishers.noBody()
-                : HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(payload)));
-        var response = HTTP.send(request.build(), HttpResponse.BodyHandlers.ofString());
-        var json = JSON.readTree(response.body());
-        int code = json.path("code").asInt(-1);
-        // Avoid putting tokens, service codes or user profiles in the log.
-        System.out.printf("%s %s HTTP %d code=%d traceId=%s%n", method, path, response.statusCode(), code,
-                json.path("traceId").asText());
-        if (ok ? !(response.statusCode() >= 200 && response.statusCode() < 300 && code == 0)
-                : !(response.statusCode() >= 400 && response.statusCode() < 500 && code > 0))
+        var json=raw(method,path,token,payload);
+        int status=json.get("_http").asInt(), code=json.path("code").asInt(-1);
+        if (ok ? !(status >= 200 && status < 300 && code == 0)
+                : !(status >= 400 && status < 500 && code > 0))
             throw new AssertionError("Unexpected HTTP result for " + path + ": " + json.path("message").asText());
-        if (expectedStatus != 0 && (response.statusCode() != expectedStatus || code != expectedCode))
+        if (expectedStatus != 0 && (status != expectedStatus || code != expectedCode))
             throw new AssertionError("Unexpected rejection status/code for " + path);
         return json.path("data");
     }
@@ -115,7 +107,7 @@ public final class MergeHttpValidation {
             String elder = login("U-ELDER-01"), other = login("U-ELDER-02");
             String w1 = login("U-WORKER-01"), w2 = login("U-WORKER-02"), admin = login("U-ADMIN-01");
             var modules = call("GET", "/api/common/modules", elder, null, true);
-            for (String id : java.util.List.of("m1_platform", "m2_dispatch", "m3_fulfillment")) {
+            for (String id : java.util.List.of("m1_platform", "m2_dispatch", "m3_fulfillment", "m4_contract")) {
                 boolean mounted = false;
                 for (JsonNode module : modules) {
                     if (id.equals(module.path("id").asText()) && "LIVE".equals(module.path("mode").asText())) mounted = true;
@@ -124,11 +116,17 @@ public final class MergeHttpValidation {
             }
 
             String mode = args.length == 0 ? "all" : args[0];
-            if (!java.util.Set.of("E1", "E4", "E7", "all").contains(mode))
-                throw new IllegalArgumentException("Supported scenarios: E1, E4, E7, all");
+            check(context.getBean(ContractFacade.class).getClass().getName().contains("service.agreement"),"real M4 facade");
+            if (java.util.Set.of("E2","E3","E5","E6").contains(mode)) {
+                contracts(mode,elder,other,w1,w2,admin);
+                System.out.println("SCENARIO "+mode+" PASS");
+                return;
+            }
             if (!mode.equals("E4")) {
                 availability(w1, "MERGE-AV1", DATE);
                 var e1 = request(DATE, "MERGE-E1", true);
+                check(post("/api/m2/reservations/preview",elder,e1).path("amount").asDouble()==86.67
+                    && count("select count(*) from m2_time_window_slot")==0,"E1 preview without lock");
                 var response = post("/api/m2/reservations", elder, e1);
                 String order = response.path("orderId").asText();
                 String reservation = response.path("reservationId").asText();
@@ -140,19 +138,26 @@ public final class MergeHttpValidation {
                 String path="/api/m3/orders/"+order;
                 call("POST", path+"/code", other, null, false, 403, 13002);
                 call("POST", path+"/check-out", w1, Map.of("summary","test"), false, 409, 13007);
-                String code=post(path+"/code", elder, null).path("code").asText();
-                call("POST", path+"/check-in", w2, Map.of("code",code), false, 403, 13002);
-                post(path+"/check-in", w1, Map.of("code",code));
-                CLOCK.set(DATE, 11);
-                post(path+"/check-out", w1, Map.of("summary","acceptance"));
-                post(path+"/confirm", elder, null);
-                var record=post(path+"/rating", elder, Map.of("rating",5,"comment","acceptance"));
-                check(record.path("actualMinutes").asInt()==120, "E1 actual minutes 120");
+                if(mode.equals("E1") && "1".equals(System.getenv("HC_BROWSER"))){
+                    browser();
+                    check(count("select count(*) from m3_rating where order_id=? and rating=5",order)==1 &&
+                          count("select count(*) from m3_fulfillment_record where order_id=? and actual_minutes=120",order)==1,"UI rating and minutes");
+                } else {
+                    String code=post(path+"/code", elder, null).path("code").asText();
+                    call("POST", path+"/check-in", w2, Map.of("code",code), false, 403, 13002);
+                    post(path+"/check-in", w1, Map.of("code",code));
+                    CLOCK.set(DATE, 11);
+                    post(path+"/check-out", w1, Map.of("summary","acceptance"));
+                    post(path+"/confirm", elder, null);
+                    var record=post(path+"/rating", elder, Map.of("rating",5,"comment","acceptance"));
+                    check(record.path("actualMinutes").asInt()==120, "E1 actual minutes 120");
+                }
                 context.getBean(OnceBillingScheduler.class).scan();
                 context.getBean(OnceBillingScheduler.class).scan();
                 check(count("select count(*) from m2_once_settlement where order_id=? and amount=86.67", order)==1, "E1 one settlement 86.67 after repeat scan");
                 check(count("select count(*) from m3_work_order where source_id=?",reservation)==1, "E1 one order after repeat request");
 
+                check(count("select count(*) from m4_period_settlement")==0 && count("select count(*) from m3_work_order where status='COMPLETED'")==1,"E1 completed without contract payroll");
                 System.out.println("SCENARIO E1 PASS");
                 if (mode.equals("E7") || mode.equals("all")) {
                     call("PATCH","/api/m1/users/U-ELDER-02/status",admin,Map.of("status","PAUSED"),true);
@@ -166,7 +171,8 @@ public final class MergeHttpValidation {
                             Map.of("amount", 1, "reason", "acceptance"), false, 403, 10003);
                     check(count("select count(*) from m2_once_settlement")==bills
                             && count("select count(*) from m2_once_settlement where order_id=? and amount=86.67", order)==1, "E7 ordinary user cannot review");
-                    System.out.println("SCENARIO E7 PARTIAL");
+                    contracts("E7",elder,other,w1,w2,admin);
+                    System.out.println("SCENARIO E7 PASS");
                 }
             }
             if (mode.equals("E4") || mode.equals("all")) {
@@ -190,8 +196,240 @@ public final class MergeHttpValidation {
                 call("POST",oldPath+"/check-in",oldWorker,Map.of("code",oldCode),false,409,13007);
                 check(count("select count(*) from m3_work_order where order_id=? and status='CANCELLED'",oldOrder)==1,"E4 old order cancelled");
                 check(count("select count(*) from m3_work_order where source_id=? and status<>'CANCELLED'",e4.path("reservationId").asText())==1,"E4 exactly one valid order");
+                var newWorker=oldWorker.equals(w1)?w2:w1;
+                var newPath="/api/m3/orders/"+replacement.get("orderId").asText();
+                post(newPath+"/check-in",newWorker,Map.of("code",post(newPath+"/code",elder,null).get("code").asText()));
+                var late=raw("POST","/api/m2/assignments/"+newAssignment+"/return",newWorker,Map.of("reason","late"));
+                check(count("select count(*) from m3_work_order where visit_id=? and status='IN_SERVICE'",newAssignment)==1,"in service cannot return");
+                var solo=second.plusDays(2);
+                availability(w1,"AV-SOLO",solo);
+                var one=post(R,elder,request(solo,"SOLO",false));
+                var back=post("/api/m2/assignments/"+one.get("assignmentId").asText()+"/return",w1,Map.of("reason","solo"));
+                var waiting=count("select count(*) from m2_reservation where reservation_id=? and status='NO_CANDIDATE'",one.get("reservationId").asText());
+                System.out.println("solo return: HTTP data.status="+back.path("status")+" assignment="+back.path("assignmentId")+" NO_CANDIDATE rows="+waiting);
+                check(waiting==1 && count("select count(*) from m2_time_window_slot where service_date=? and status='LOCKED'",solo)==0,"no replacement leaves no locks");
+                competeReturn(elder,w1,w2,second.plusDays(1));
+                check(late.get("_http").asInt()==409 && late.get("code").asInt()==12007,"late return must be 409/12007");
+                check(!back.path("status").asText().equals("ACTIVE"),"no active assignment when nobody available");
                 System.out.println("SCENARIO E4 PASS");
             }
         }
+    }
+
+    static final String M="/api/m4/", C=M+"contracts", R="/api/m2/reservations";
+    static final LocalDate JAN=LocalDate.of(2027,1,1);
+    static Map<String,Object> terms(int h) {
+        return Map.of("frequency","WEEKLY","weekdays",java.util.List.of(1),
+            "startTime","%02d:00".formatted(h),"endTime","%02d:00".formatted(h+2),
+            "items",java.util.List.of(Map.of("serviceId","SVC-01","minutes",80),
+                                      Map.of("serviceId","SVC-02","minutes",40)),"monthlySalary",2800);
+    }
+    static JsonNode propose(String elder,String id,LocalDate start,LocalDate end,int h) throws Exception {
+        return post(C,elder,Map.of("counterpartyId","U-WORKER-01","requestId",id,
+            "startDate",start.toString(),"endDate",end.toString(),"terms",terms(h)));
+    }
+    static String decision(JsonNode j) {
+        return M+"changes/"+j.path(j.has("changeId")?"changeId":"pendingChangeId").asText()+"/decision";
+    }
+    static final Map<String,Boolean> YES=Map.of("approved",true);
+    static void tally(String id,int occurrences,int locks,int orders) {
+        int o=count("select count(*) from m4_occurrence where contract_id=? and status<>'CANCELLED'",id);
+        int l=count("select count(*) from m2_time_window_slot where source_type='CONTRACT' and source_id=? and status='LOCKED'",id);
+        int w=count("select count(*) from m3_work_order where source_type='CONTRACT' and source_id=? and status<>'CANCELLED'",id);
+        System.out.printf("contract=%s active occurrences=%d locks=%d orders=%d%n",id,o,l,w);
+        check(o==occurrences && l==locks && w==orders,"contract counts");
+    }
+    static String visit(String id,int day,String elder,String w,boolean dispute) throws Exception {
+        var date=JAN.withDayOfMonth(day);
+        CLOCK.set(date,9);
+        var order=db.queryForObject("select order_id from m4_occurrence where contract_id=? and service_date=?",String.class,id,date);
+        var path="/api/m3/orders/"+order;
+        post(path+"/check-in",w,Map.of("code",post(path+"/code",elder,null).get("code").asText()));
+        CLOCK.set(date,11);
+        post(path+"/check-out",w,Map.of("summary","acceptance"));
+        if(dispute) post(path+"/exceptions",elder,Map.of("kind","DISPUTE","reason","服务质量争议"));
+        else post(path+"/confirm",elder,null);
+        return order;
+    }
+    static void contracts(String mode,String e,String other,String w,String outsider,String admin) throws Exception {
+        CLOCK.set(JAN.minusDays(4),9);
+        for(int d:new int[]{4,11,18,25}) availability(w,"AV-JAN-"+d,JAN.withDayOfMonth(d));
+        if(mode.equals("E3")) { conflicts(e,w); return; }
+        var j=propose(e,mode,JAN,JAN.plusDays(30),9);
+        var id=j.get("contractId").asText();
+        tally(id,0,0,0);
+        if(mode.equals("E7")){
+            check(call("GET",C+"/"+id,outsider,null,false,403,10003).isNull(),"no contract data disclosed");
+            call("POST",decision(j),admin,YES,false);
+            call("POST",decision(j),outsider,YES,false);
+            call("GET",C+"/"+id,admin,null,true);
+            check(count("select count(*) from m4_confirmation where actor_id<>'SYSTEM'")==1,"no proxy consent");
+            tally(id,0,0,0);
+        }
+        for(int i=0;i<2;i++){
+            check(post(decision(j),w,YES).path("status").asText().equals("ACTIVE"),"signed");
+            tally(id,4,8,4);
+            check(count("select count(*) from m4_confirmation where actor_id<>'SYSTEM'")==2,"exactly two votes");
+        }
+        boolean dispute=mode.equals("E6");
+        var first=visit(id,4,e,w,dispute);
+        if(mode.equals("E5")) { amendments(id,first,e,other,w); return; }
+        for(int day:new int[]{11,18,25}) visit(id,day,e,w,false);
+        CLOCK.set(JAN.plusMonths(1),8);
+        var close=C+"/"+id+"/close-month";
+        var month=Map.of("periodStart",JAN.toString());
+        var bill=post(close,admin,month).get("bill");
+        var bid=bill.get("settlementId").asText();
+        var review=M+"settlements/"+bid+"/review";
+        var adjust=Map.of("amount",2600,"reason","争议裁定后核改");
+        check(bill.get("amount").asDouble()==2800 && bill.get("status").asText().equals(dispute?"PENDING":"RECORDED"),"base 2800 "+bill.get("status"));
+        check(count("select count(*) from m2_once_settlement")== (mode.equals("E7")?1:0),"no cross billing");
+        if(dispute) {
+            call("POST",review,admin,adjust,false,409,14005);
+            check(count("select count(*) from m4_adjustment")==0,"unresolved dispute blocks final review");
+            var caseId=call("GET","/api/m3/exceptions?orderId="+first,admin,null,true).at("/items/0/caseId").asText();
+            post("/api/m3/exceptions/"+caseId+"/resolve",admin,Map.of("decision","TO_CONFIRM","note","核实签到签退"));
+            post("/api/m3/orders/"+first+"/confirm",e,null);
+            post(review,admin,adjust);
+            call("POST",review,admin,adjust,false,409,14005);
+            check(count("select count(*) from m4_adjustment where settlement_id=? and old_amount=2800 and new_amount=2600 and reviewer_id='U-ADMIN-01' and reason=? and created_at is not null",bid,adjust.get("reason"))==1,"one audited adjustment");
+            check(count("select count(*) from m4_period_settlement where status='ADJUSTED' and amount=2600")==1,"adjusted 2600");
+        } else {
+            check(post(close,admin,month).at("/bill/settlementId").asText().equals(bid),"idempotent close");
+            if(mode.equals("E7")) {
+                call("POST",review,e,adjust,false,403,10003);
+                call("POST",review,w,adjust,false,403,10003);
+                check(call("GET",M+"settlements?contractId="+id,outsider,null,true).path("items").isEmpty(),"outsider sees no salary");
+                check(count("select count(*) from m4_adjustment")==0,"no unauthorized adjustments");
+            }
+            check(count("select count(*) from m4_period_settlement where amount=2800 and status='RECORDED'")==1,"recorded 2800");
+        }
+        check(count("select count(*) from m4_period_settlement")==1,"unique monthly bill");
+        check(count("select count(*) from m3_fulfillment_record f join m3_work_order o using(order_id) where o.source_id=? and o.status='COMPLETED' and f.actual_minutes=120 and f.confirmed_at is not null",id)==4,"four real fulfillment records");
+    }
+    static void amendments(String id,String first,String e,String other,String w) throws Exception {
+        var url=C+"/"+id+"/changes";
+        for(String kind:new String[]{"PAUSE","RESUME"}){
+            var day=JAN.withDayOfMonth(kind.equals("PAUSE")?5:6);
+            CLOCK.set(day,8);
+            var change=post(url,e,Map.of("kind",kind,"effectiveDate",day.toString(),"reason","验收"));
+            var result=post(decision(change),w,YES);
+            check(result.path("status").asText().equals(kind.equals("PAUSE")?"PAUSED":"ACTIVE"),kind);
+        }
+        var block=propose(other,"BLOCK",JAN.withDayOfMonth(18),JAN.withDayOfMonth(18),13);
+        post(decision(block),w,YES);
+        String active="select order_id from m3_work_order where source_id=? and status='PENDING_VISIT' order by order_id";
+        var old=db.queryForList(active,String.class,id);
+        check(old.size()==3,"three future orders after resume");
+        for(int h:new int[]{13,15}){
+            var change=post(url,e,Map.of("kind","AMEND","effectiveDate","2027-01-11","reason","调时","terms",terms(h)));
+            if(h==13){
+                call("POST",decision(change),w,YES,false,409,14003);
+                check(old.equals(db.queryForList(active,String.class,id)) && count("select count(*) from m2_time_window_slot where source_id=? and status='LOCKED' and start_time='09:00'",id)==8,"amend rollback preserves original orders and locks");
+                post(decision(change),w,Map.of("approved",false));
+            } else {
+                post(decision(change),w,YES);
+                for(String key:old) check(count("select count(*) from m3_work_order o join m2_time_window_slot s using(visit_id) where o.order_id=? and o.status='CANCELLED' and s.status='RELEASED'",key)==2,"old order cancelled and both locks released");
+                check(count("select count(*) from m3_work_order where source_id=? and status='PENDING_VISIT' and start_time='15:00'",id)==3,"future orders moved");
+                check(count("select count(*) from m3_fulfillment_record where order_id=? and actual_minutes=120 and confirmed_at is not null",first)==1,"past record intact");
+                tally(id,4,8,4);
+            }
+        }
+        var leave=post(url,e,Map.of("kind","LEAVE","effectiveDate","2027-01-25","reason","请假"));
+        post(decision(leave),w,YES);
+        tally(id,3,6,3);
+        var next=post(url,e,Map.of("kind","AMEND","effectiveDate","2027-01-11","reason","再次改时","terms",terms(12)));
+        post(decision(next),w,YES);
+        check(count("select count(*) from m4_change where contract_id=? and kind='LEAVE' and status='ACCEPTED'",id)==1,"accepted leave history retained");
+        int restored=count("select count(*) from m3_work_order where source_id=? and service_date='2027-01-25' and status<>'CANCELLED'",id);
+        System.out.println("OBSERVATION: active orders on accepted leave date after amend="+restored);
+    }
+    static void conflicts(String e,String w) throws Exception {
+        check(post(R,e,request(JAN.withDayOfMonth(25),"FIRST",true)).path("status").asText().equals("MATCHED"),"last Monday occupied");
+        var j=propose(e,"CONFLICT",JAN,JAN.plusDays(30),9);
+        var error=call("POST",decision(j),w,YES,false,409,14003);
+        check(error.toString().contains("2027-01-25") && !error.toString().contains("U-"),"dated conflict without participant id");
+        tally(j.get("contractId").asText(),0,0,0);
+        check(count("select count(*) from m4_confirmation where actor_id<>'SYSTEM'")==1,"second vote rolled back");
+        var reverse=propose(e,"REVERSE",JAN,JAN.withDayOfMonth(18),9);
+        post(decision(reverse),w,YES);
+        for(String start:new String[]{"09:00","10:59","11:00"}){
+            var input=new java.util.HashMap<>(request(JAN.withDayOfMonth(4),"REV"+start.replace(":",""),false));
+            input.put("startTime",start);
+            input.put("endTime",LocalTime.parse(start).plusHours(1).toString());
+            var state=post(R,e,input).get("status").asText();
+            check(state.equals(start.equals("11:00")?"MATCHED":"NO_CANDIDATE"),"reverse "+start+" "+state);
+        }
+        var date=JAN.plusMonths(1);
+        availability(w,"AV-RACE",date);
+        var race=propose(e,"RACE",date,date,9);
+        var barrier=new java.util.concurrent.CyclicBarrier(2);
+        try(var pool=java.util.concurrent.Executors.newFixedThreadPool(2)){
+            var a=pool.submit(()->{barrier.await();return raw("POST",R,e,request(date,"CONCURRENT",true));});
+            var b=pool.submit(()->{barrier.await();return raw("POST",decision(race),w,YES);});
+            var resp=b.get();
+            var temporary=a.get();
+            var state=temporary.at("/data/status").asText();
+            var locked=count("select count(*) from m2_time_window_slot where service_date=? and status='LOCKED'",date);
+            var created=count("select count(*) from m3_work_order where service_date=?",date);
+            System.out.println("race: temporary="+temporary.get("code")+" contract="+resp.get("code")+" locks="+locked+" orders="+created);
+            check(locked==2 && created==1,"single race winner, two locks");
+            check((state.equals("MATCHED") && resp.get("code").asInt()==14003) ||
+                (state.equals("NO_CANDIDATE") && resp.get("code").asInt()==0),"cross-track concurrent winner "+state+" / "+resp.get("code"));
+
+        }
+    }
+
+    static JsonNode raw(String method,String path,String token,Object payload) throws Exception {
+        var request = HttpRequest.newBuilder(URI.create(base + path)).header("Content-Type", "application/json");
+        if (token != null) request.header("Authorization", "Bearer " + token);
+        request.method(method, payload == null ? HttpRequest.BodyPublishers.noBody()
+                : HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(payload)));
+        var response = HTTP.send(request.build(), HttpResponse.BodyHandlers.ofString());
+        var json = JSON.readTree(response.body());
+        int code = json.path("code").asInt(-1);
+        // Avoid putting tokens, service codes or user profiles in the log.
+        System.out.printf("%s %s HTTP %d code=%d traceId=%s%n", method, path, response.statusCode(), code,
+                json.path("traceId").asText());
+        if(json.path("traceId").asText().isEmpty()) throw new AssertionError("missing traceId");
+        return ((com.fasterxml.jackson.databind.node.ObjectNode)json).put("_http",response.statusCode());
+    }
+
+    static void competeReturn(String e,String w1,String w2,LocalDate d) throws Exception {
+        CLOCK.set(d,9);
+        availability(w1,"AV-R1",d);
+        availability(w2,"AV-R2",d);
+        var job=post(R,e,request(d,"RETURN-RACE",false));
+        var path="/api/m3/orders/"+job.get("orderId").asText();
+        var code=post(path+"/code",e,null).get("code").asText();
+        var w=job.get("workerId").asText().equals("U-WORKER-01")?w1:w2;
+        var back="/api/m2/assignments/"+job.get("assignmentId").asText()+"/return";
+        var barrier=new java.util.concurrent.CyclicBarrier(2);
+        try(var pool=java.util.concurrent.Executors.newFixedThreadPool(2)){
+            var a=pool.submit(()->{barrier.await();return raw("POST",path+"/check-in",w,Map.of("code",code));});
+            var b=pool.submit(()->{barrier.await();return raw("POST",back,w,Map.of("reason","race"));});
+            var x=a.get(); var y=b.get();
+            var active=count("select count(*) from m3_work_order where service_date=? and status<>'CANCELLED'",d);
+            var locks=count("select count(*) from m2_time_window_slot where service_date=? and status='LOCKED'",d);
+            System.out.println("return race: checkin="+x.get("code")+" return="+y.get("code")+" active="+active+" locks="+locks);
+            check(active==1 && locks==2,"one active visit with two locks");
+            check((x.get("code").asInt()==0 && y.get("_http").asInt()==409) ||
+                (y.get("code").asInt()==0 && x.get("_http").asInt()==409),"serialized return and check-in");
+        }
+    }
+
+    static void browser() throws Exception {
+        var out=java.nio.file.Files.createDirectory(java.nio.file.Path.of(System.getenv("HC_PROOF"),"visit"));
+        var child=new ProcessBuilder("python3","tests/e2e/visit.py",base,out.toString()).inheritIO().start();
+        try {
+            for(int i=0;i<900 && child.isAlive();i++){
+                if(java.nio.file.Files.exists(out.resolve("advance")) && !java.nio.file.Files.exists(out.resolve("advanced"))){
+                    CLOCK.set(DATE,11);
+                    java.nio.file.Files.createFile(out.resolve("advanced"));
+                }
+                Thread.sleep(100);
+            }
+            check(!child.isAlive() && child.exitValue()==0,"browser visit");
+        } finally { if(child.isAlive()) child.destroy(); }
     }
 }

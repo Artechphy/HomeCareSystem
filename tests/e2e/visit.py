@@ -1,0 +1,62 @@
+"""Run via HC_BROWSER=1 ./harness/run verify E1 with Playwright installed."""
+import sys,json,subprocess,tempfile,socket,time,urllib.request,os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+server=sys.argv[1]
+assert server.startswith('http://127.0.0.1:') and server.split(':')[-1].isdigit()
+out=Path(sys.argv[2]).resolve()
+front=Path('frontend').resolve()
+traffic=[]
+with tempfile.TemporaryDirectory(dir=front) as tmp, sync_playwright() as pw:
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1',0))
+        port=sock.getsockname()[1]
+    cfg=Path(tmp)/'vite.config.mts'
+    cfg.write_text("import base from '../vite.config.ts'; export default {...base, server:{...base.server,proxy:{'/api':{target:"+json.dumps(server)+"}}}}")
+    proc=subprocess.Popen(['node','node_modules/vite/bin/vite.js','--config',str(cfg),'--host','127.0.0.1','--port',str(port),'--strictPort'],cwd=front)
+    try:
+        url='http://127.0.0.1:'+str(port)
+        for i in range(50):
+            try:
+                with urllib.request.urlopen(url+'/api/common/health',timeout=2) as r:
+                    assert json.load(r)['code']==0
+                break
+            except OSError:time.sleep(.2)
+        p=pw.chromium.launch().new_page(viewport={'width':1400,'height':900},timezone_id='Asia/Shanghai')
+        p.set_default_timeout(6000)
+        p.on('response',lambda r:traffic.append([r.request.method,r.url.split('/api/')[1].split('?')[0],r.status]) if '/api/' in r.url else None)
+        def snap(name):
+            p.wait_for_timeout(550)
+            assert not p.locator('.service-code-digits,#m3-checkin-code').count()
+            p.screenshot(path=str(out/(name+'.png')),full_page=True)
+        def click(s):
+            p.get_by_role('button',name=s,exact=s!='工单确认').first.click()
+            p.wait_for_timeout(450)
+        p.goto(url)
+        click('JWT 实名登录')
+        p.fill('#login-account','U-ELDER-01')
+        p.fill('#login-password',os.environ['HC_ACCEPTANCE_PASSWORD'])
+        click('登录并签发 JWT');click('我知道了')
+        p.clock.set_fixed_time('2027-02-08T09:00:00+08:00')
+        click('工单确认');snap('pending')
+        click('出示服务码')
+        code=p.locator('.service-code-digits').inner_text().strip()
+        p.keyboard.press('Escape')
+        click('劳务端 App');click('工单确认');click('输入服务码签到')
+        p.fill('#m3-checkin-code',code)
+        click('确认签到');click('我知道了');snap('checked-in')
+        (out/'advance').touch()
+        for i in range(50):
+            if (out/'advanced').exists():break
+            time.sleep(.1)
+        p.clock.set_fixed_time('2027-02-08T11:00:00+08:00')
+        click('工作台');click('工单确认');click('填写说明签退')
+        p.fill('#m3-checkout-summary','完成居家保洁及衣物洗护')
+        click('确认签退');click('我知道了');snap('checked-out')
+        click('老人端 App');click('工单确认');click('核对并确认完成');snap('confirmation')
+        click('确认完成');click('我知道了');click('评价')
+        p.get_by_role('radio',name='5 星').click()
+        click('提交评价');click('我知道了');snap('rated')
+    finally:
+        (out/'traffic.json').write_text(json.dumps(traffic,indent=1))
+        proc.terminate();proc.wait(timeout=10)
