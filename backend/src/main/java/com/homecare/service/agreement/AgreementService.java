@@ -124,11 +124,16 @@ public class AgreementService {
     /** 发起签约或续约：写入合同（PENDING_CONFIRM）、PROPOSED 条款版本、SIGN 请求与发起人同意票。 */
     @Transactional(rollbackFor = Exception.class)
     public M4Views.ContractView propose(UserPrincipal principal, M4Requests.ProposalInput input) {
-        ProposalContext context = resolve(principal, input);
-        M4ServiceContractEntity replay = contracts.selectByRequest(principal.userId(), context.requestId());
-        if (replay != null) {
-            return assembler.contractView(replay);
+        if (principal == null || (principal.role() != RoleCode.ELDER && principal.role() != RoleCode.WORKER)) {
+            throw new BusinessException(ErrorCode.FORBIDDEN);
         }
+        if (input != null && input.requestId() != null && !input.requestId().isBlank()) {
+            M4ServiceContractEntity replay = contracts.selectByRequest(principal.userId(), input.requestId().trim());
+            if (replay != null) {
+                return assembler.contractView(replay);
+            }
+        }
+        ProposalContext context = resolve(principal, input);
         ScheduleExpander.Expansion expansion = expander.expand(context.terms(), context.startDate(),
                 context.endDate().plusDays(1));
         if (expansion.dates().isEmpty()) {
@@ -147,7 +152,11 @@ public class AgreementService {
         contract.endDate = context.endDate();
         contract.renewedFrom = context.renewedFrom();
         contract.createdAt = now;
-        contracts.insertContract(contract);
+        try {
+            contracts.insertContract(contract);
+        } catch (DataIntegrityViolationException duplicate) {
+            throw M4Error.STATE_CONFLICT.exception("重复的签约请求键，请刷新后核对当前合同");
+        }
 
         M4RecurringPlanEntity plan = buildPlan(contract.contractId, 1, context.terms(), context.startDate(),
                 context.endDate().plusDays(1));
@@ -296,6 +305,9 @@ public class AgreementService {
             }
             if (!original.elderId.equals(elderId) || !original.workerId.equals(workerId)) {
                 throw M4Error.STATE_CONFLICT.exception("续约须保持原合同的老人与劳务双方");
+            }
+            if ("PENDING_CONFIRM".equals(original.status) || "REJECTED".equals(original.status)) {
+                throw M4Error.STATE_CONFLICT.exception("原合同尚未生效或已拒绝，不能续约");
             }
             if (!startDate.isAfter(original.endDate)) {
                 throw M4Error.INVALID_TERMS.exception("续约开始日期须晚于原合同截止日");

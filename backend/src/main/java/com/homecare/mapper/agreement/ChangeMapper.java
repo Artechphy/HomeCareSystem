@@ -85,7 +85,7 @@ public interface ChangeMapper extends BaseMapper<M4ChangeEntity> {
                                                @Param("toExclusive") LocalDate toExclusive);
 
     /**
-     * 来源授权：条款版本已生效，或该版本正处于一次已获双方同意的待生效请求（签约/改约）之下。
+     * 来源授权：条款版本已生效，或该版本正处于一次已获双方同意的待生效请求（签约/改约/恢复）之下。
      * 仅当合同双方均对该请求投出同意票时返回大于 0。
      */
     @Select("""
@@ -93,7 +93,7 @@ public interface ChangeMapper extends BaseMapper<M4ChangeEntity> {
             JOIN m4_confirmation a ON a.change_id = c.change_id AND a.actor_id = #{elderId} AND a.approved = TRUE
             JOIN m4_confirmation b ON b.change_id = c.change_id AND b.actor_id = #{workerId} AND b.approved = TRUE
             WHERE c.contract_id = #{contractId} AND c.plan_id = #{planId}
-              AND c.status IN ('PENDING', 'ACCEPTED') AND c.kind IN ('SIGN', 'AMEND')
+              AND c.status IN ('PENDING', 'ACCEPTED') AND c.kind IN ('SIGN', 'AMEND', 'RESUME')
             """)
     int countDoubleApproved(@Param("contractId") String contractId, @Param("planId") String planId,
                             @Param("elderId") String elderId, @Param("workerId") String workerId);

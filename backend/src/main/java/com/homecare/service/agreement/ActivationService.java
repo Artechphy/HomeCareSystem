@@ -20,6 +20,8 @@ import com.homecare.domain.agreement.M4Exception;
 import com.homecare.domain.agreement.PlanTerms;
 import com.homecare.domain.agreement.ScheduleExpander;
 import com.homecare.domain.agreement.Times;
+import com.homecare.domain.dispatch.M2ConflictException;
+import com.homecare.domain.dispatch.M2Exception;
 import com.homecare.entity.agreement.M4ChangeEntity;
 import com.homecare.entity.agreement.M4ConfirmationEntity;
 import com.homecare.entity.agreement.M4OccurrenceEntity;
@@ -323,20 +325,30 @@ public class ActivationService {
         // 1) 取消受影响的尚未开始安排（真实取消工单并释放双方占用），已开工/历史不发生项不动
         cancelUpcoming(contract.contractId, effective, now, "合同变更：" + change.reason);
 
-        // 2) 缩短旧版本或整段替代
-        M4RecurringPlanEntity current = planCovering(contract.contractId, effective);
-        if (current == null) {
+        // 2) 缩短或替代所有覆盖生效日及之后的 EFFECTIVE 版本（兼容多版本改约）
+        boolean touchedAny = false;
+        for (M4RecurringPlanEntity plan : plans.selectByContract(contract.contractId)) {
+            if (!"EFFECTIVE".equals(plan.status) || !plan.effectiveTo.isAfter(effective)) {
+                continue;
+            }
+            touchedAny = true;
+            if (plan.effectiveFrom.isBefore(effective)) {
+                plans.updateEffectiveTo(plan.planId, effective);
+                plan.effectiveTo = effective;
+            } else {
+                plans.updateStatus(plan.planId, "SUPERSEDED");
+                plan.status = "SUPERSEDED";
+            }
+        }
+        if (!touchedAny) {
             throw M4Error.STATE_CONFLICT.exception("生效日没有适用的条款版本");
         }
-        if (current.effectiveFrom.isBefore(effective)) {
-            plans.updateEffectiveTo(current.planId, effective);
-            current.effectiveTo = effective;
-        } else {
-            plans.updateStatus(current.planId, "SUPERSEDED");
-            current.status = "SUPERSEDED";
-        }
 
-        // 3) 新版本只重排尚未开始的未来安排，跳过仍有效的日期（如当日已开工）
+        // 3) 新版本只重排尚未开始的未来安排，跳过已获批请假日及仍有效的日期（如当日已开工）
+        Set<LocalDate> leaveDates = new HashSet<>();
+        for (M4ChangeEntity leave : changes.selectAcceptedByKind(contract.contractId, "LEAVE", null)) {
+            leaveDates.add(leave.effectiveDate);
+        }
         Set<LocalDate> liveDates = new HashSet<>();
         for (M4OccurrenceEntity row : occurrences.selectByContract(contract.contractId)) {
             if (!"CANCELLED".equals(row.status)) {
@@ -345,6 +357,7 @@ public class ActivationService {
         }
         ScheduleExpander.Expansion expansion = expander.expand(newTerms, newPlan.effectiveFrom, newPlan.effectiveTo);
         List<LocalDate> dates = expansion.dates().stream()
+                .filter(day -> !leaveDates.contains(day))
                 .filter(day -> !liveDates.contains(day))
                 .filter(day -> startsInFuture(day, newTerms.startTime(), now))
                 .toList();
@@ -420,17 +433,16 @@ public class ActivationService {
     private void executePause(M4ServiceContractEntity contract, M4ChangeEntity change, OffsetDateTime now) {
         LocalDate effective = change.effectiveDate;
         cancelUpcoming(contract.contractId, effective, now, "合同暂停：" + change.reason);
-        M4RecurringPlanEntity current = planCovering(contract.contractId, effective);
-        if (current == null) {
-            current = latestEffectivePlan(contract.contractId);
-        }
-        if (current != null && current.effectiveTo.isAfter(effective)) {
-            if (current.effectiveFrom.isBefore(effective)) {
-                plans.updateEffectiveTo(current.planId, effective);
-                current.effectiveTo = effective;
+        for (M4RecurringPlanEntity plan : plans.selectByContract(contract.contractId)) {
+            if (!"EFFECTIVE".equals(plan.status) || !plan.effectiveTo.isAfter(effective)) {
+                continue;
+            }
+            if (plan.effectiveFrom.isBefore(effective)) {
+                plans.updateEffectiveTo(plan.planId, effective);
+                plan.effectiveTo = effective;
             } else {
-                plans.updateStatus(current.planId, "SUPERSEDED");
-                current.status = "SUPERSEDED";
+                plans.updateStatus(plan.planId, "SUPERSEDED");
+                plan.status = "SUPERSEDED";
             }
         }
         contracts.updateStatus(contract.contractId, "PAUSED");
@@ -473,15 +485,18 @@ public class ActivationService {
         }
         try {
             timeResource.lockAll(visits);
-        } catch (RuntimeException lockFailure) {
-            List<Conflict> recheck = List.of();
-            try {
-                recheck = timeResource.check(visits);
-            } catch (RuntimeException ignored) {
-                // 事务已中止（如并发排他约束冲突）时无法再查，直接按通用冲突返回
+        } catch (M2Exception lockFailure) {
+            if (lockFailure.code() != 12003) {
+                throw lockFailure;
             }
-            if (recheck != null && !recheck.isEmpty()) {
-                throw conflictOf(collisionViews(recheck));
+            List<M4Views.CollisionView> exact = List.of();
+            if (lockFailure instanceof M2ConflictException conflictEx && !conflictEx.conflictDates().isEmpty()) {
+                exact = conflictEx.conflictDates().stream()
+                        .map(date -> new M4Views.CollisionView(date, "时间资源占用冲突"))
+                        .toList();
+            }
+            if (!exact.isEmpty()) {
+                throw conflictOf(exact);
             }
             List<M4Views.CollisionView> fallback = visits.stream()
                     .map(visit -> new M4Views.CollisionView(visit.window().serviceDate(), "时间资源占用冲突"))
@@ -542,11 +557,7 @@ public class ActivationService {
         marker.actorId = SYSTEM;
         marker.approved = true;
         marker.createdAt = now;
-        try {
-            confirmations.insertConfirmation(marker);
-        } catch (DataIntegrityViolationException alreadyMarked) {
-            // 幂等：同一请求只落地一次
-        }
+        confirmations.insertConfirmationIdempotent(marker);
     }
 
     private List<Visit> buildVisits(M4ServiceContractEntity contract, M4RecurringPlanEntity plan,
