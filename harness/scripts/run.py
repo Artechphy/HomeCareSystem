@@ -449,8 +449,14 @@ def check(state, evidence):
             shutil.copy(tests / name, copy)
         env["HOME_CARE_REPO"] = str(ROOT)
         logged(["python3", str(copy / "run_m2_test.py")], evidence / "m2-domain.log", env=env)
+    logged(["python3", "harness/scripts/check_openapi_coverage.py"], evidence / "openapi-coverage.log")
     logged(["python3", "harness/scripts/check_links.py"], evidence / "links.log")
     logged(["python3", "harness/scripts/check_ownership.py"], evidence / "ownership.log")
+    branch = output(["git", "branch", "--show-current"], check=False).stdout.strip()
+    if branch and branch not in ("main", "develop"):
+        logged(["bash", "harness/scripts/check-ownership.sh"], evidence / "branch-ownership.log")
+    else:
+        print(f"Skipping real-branch ownership check on '{branch or 'DETACHED'}'; synthetic policy check passed.")
 
 
 def verify(state, evidence, requested, results):
