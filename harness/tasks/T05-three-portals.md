@@ -33,3 +33,9 @@
 1. 先核对[四模块第一轮实测](../evidence/round1/README.md)及当前 Controller。E3 并发冲突、E4 退单错误与无人匹配状态、E5 请假后改约均有已知问题。V1 已明确获批请假跨改约保留。遇到接口缺口，写明影响和待补能力，勿将空指派显示为成功、将缺失金额显示为零或用 Mock 补齐真实结果。跨模块接口调整另行对齐。
 2. 三个角色分别在 1440 × 960 截图对照，检查首屏主操作、导航、文字和图标。用同一次真实上门核对老人出码、劳务核码、管理查看进度。补查无预约、加载失败、异常、切换账号、大字、键盘焦点和长文本。按 V1 在 320、368、390、768、1024 及约 900px 检查布局，记录尚未覆盖的页面。
 3. 按 [Harness](../README.md) 使用隔离 PG16，执行 doctor、up、seed、check、相关 E 场景及 down，另跑 bash scripts/check-ownership.sh。按 V1 对应 U1–U5 记录实际浏览器覆盖，不能用 HTTP 结果代替页面验收。保存脱敏截图、受测提交、失败与复测证据，更新本任务和[状态](../status.md)。成员签认单独记录。
+
+## 2026-12-29 实现与实测进展
+
+- 已完成三端首页（[ElderHallView.tsx](../../frontend/src/views/platform/ElderHallView.tsx)、[WorkerDeskView.tsx](../../frontend/src/views/platform/WorkerDeskView.tsx)、[AdminConsoleView.tsx](../../frontend/src/views/platform/AdminConsoleView.tsx)）、统一屋顶爱心标志与门户壳层（[App.tsx](../../frontend/src/App.tsx)），取消模拟手机框和手动宽屏选择，将演示切换/登录/状态收进可折叠演示面板并持续标明实时/离线模式，同时补齐二级导航页面与 M2 真实前端客户端（[m2Api.ts](../../frontend/src/api/m2Api.ts)）。
+- 实测与脱敏截图见 [三端首页实测证据](../evidence/three-portals/README.md)：1440×960 三端对照、同一次真实预约→出码→核码签到→管理端实时进度闭环、U5 刷新恢复与跨账号隔离、500 错误恢复、大字模式、键盘焦点及 320–1440px 共 21 组视口 0 溢出全部通过（43/43）；`doctor`、`up`、`seed`、`check`、`verify E1/E2/E6/E7`、`down` 均通过。
+- 接口缺口（M2 个人按次结算查询、劳务受限上门社区资料、管理端社区字段）已按实记录并在界面明示，未以 0 或 Mock 补齐；后端已知 E3/E4/E5 问题及成员签认待另行推进。

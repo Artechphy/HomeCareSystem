@@ -249,10 +249,13 @@ export interface ShellRuntimeContext {
     ) => ActionResult | Promise<ActionResult>;
     adminToggleUserStatus: (userId: string) => Promise<ActionResult>;
     loginWithPassword: (account: string, password: string) => Promise<ActionResult>;
+    logoutSession: () => Promise<void>;
     probeBackend403: () => Promise<ActionResult>;
     refreshFromBackend: () => Promise<void>;
     resetDemoData: () => void;
   };
+  a11yMode?: 'standard' | 'care-large' | 'high-contrast';
+  setA11yMode?: (mode: 'standard' | 'care-large' | 'high-contrast') => void;
 }
 
 /** 平台壳模块插件规范（M1–M4 共用） */

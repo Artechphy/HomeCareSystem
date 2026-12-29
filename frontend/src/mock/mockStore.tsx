@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ApiClientError, getAuthToken, m1Api, setAuthToken } from '../api/client';
 import type {
@@ -48,13 +48,17 @@ interface MockShellProviderProps {
   activeRoute: string;
   onNavigate: (routeId: string) => void;
   onNotify: (msg: string, tone?: 'info' | 'success' | 'error') => void;
+  onSessionUserResolved?: (user: User) => void;
+  a11yMode: 'standard' | 'care-large' | 'high-contrast';
+  setA11yMode: (mode: 'standard' | 'care-large' | 'high-contrast') => void;
 }
 
 interface InternalStoreValue {
   ctx: ShellRuntimeContext;
-  switchUserByRole: (role: RoleCode) => Promise<void>;
-  switchUserById: (userId: string) => Promise<void>;
+  switchUserByRole: (role: RoleCode) => Promise<User | null>;
+  switchUserById: (userId: string) => Promise<User | null>;
   activeRoute: string;
+  sessionReady: boolean;
 }
 
 const ShellContext = createContext<InternalStoreValue | null>(null);
@@ -64,10 +68,17 @@ export function MockShellProvider({
   activeRoute,
   onNavigate,
   onNotify,
+  onSessionUserResolved,
+  a11yMode,
+  setA11yMode,
 }: MockShellProviderProps) {
   const [db, setDb] = useState<MockDatabase>(() => loadInitialDb());
   const [currentUserId, setCurrentUserId] = useState<string>('U-ELDER-01');
   const [liveUser, setLiveUser] = useState<User | null>(null);
+  const [sessionReady, setSessionReady] = useState<boolean>(false);
+  const authEpochRef = useRef<number>(0);
+  const onSessionUserResolvedRef = useRef(onSessionUserResolved);
+  onSessionUserResolvedRef.current = onSessionUserResolved;
   const [backend, setBackend] = useState<BackendRuntimeMeta>({
     mode: 'MOCK_FALLBACK',
     healthy: false,
@@ -85,25 +96,41 @@ export function MockShellProvider({
     }
   }, [db]);
 
-  const syncLiveCatalogAndUsers = useCallback(async (role: RoleCode, user: User) => {
-    const svcRes = await m1Api.fetchServices();
+  const syncLiveCatalogAndUsers = useCallback(async (role: RoleCode, user: User, epoch: number) => {
+    const [svcRes, demoRes] = await Promise.all([
+      m1Api.fetchServices(),
+      m1Api.fetchDemoAccounts().catch(() => null),
+    ]);
+    if (authEpochRef.current !== epoch) return;
+
     let liveUsers: User[] | null = null;
     if (role === 'ADMIN') {
       const usersRes = await m1Api.fetchUsers();
+      if (authEpochRef.current !== epoch) return;
       liveUsers = usersRes.data.items;
+    } else if (demoRes?.data?.length) {
+      liveUsers = demoRes.data.map((acc) => ({
+        userId: acc.userId,
+        role: acc.role,
+        name: acc.name,
+        phone: acc.phone,
+        status: acc.status,
+      }));
     }
+
     setDb((prev) => ({
       ...prev,
       serviceItems: svcRes.data.items,
       users: liveUsers
-        ? liveUsers
+        ? liveUsers.map((u) => (u.userId === user.userId ? { ...u, ...user } : u))
         : prev.users.map((u) => (u.userId === user.userId ? { ...u, ...user } : u)),
     }));
     setBackend((prev) => ({ ...prev, lastTraceId: svcRes.traceId }));
   }, []);
 
   const applyAuthenticatedSession = useCallback(
-    async (user: User, permissions: PermissionCode[], traceId?: string) => {
+    async (user: User, permissions: PermissionCode[], epoch: number, traceId?: string) => {
+      if (authEpochRef.current !== epoch) return;
       setLiveUser(user);
       setCurrentUserId(user.userId);
       setBackend((prev) => ({
@@ -114,20 +141,25 @@ export function MockShellProvider({
         permissions,
         lastTraceId: traceId ?? prev.lastTraceId,
       }));
-      await syncLiveCatalogAndUsers(user.role, user);
+      onSessionUserResolvedRef.current?.(user);
+      await syncLiveCatalogAndUsers(user.role, user, epoch);
     },
     [syncLiveCatalogAndUsers]
   );
 
   const loginWithPassword = useCallback(
     async (account: string, password: string): Promise<ActionResult> => {
+      const epoch = ++authEpochRef.current;
       try {
         const res = await m1Api.login(account.trim(), password);
+        if (authEpochRef.current !== epoch) {
+          return { ok: false, code: 'STALE', message: '登录请求已被新会话覆盖。' };
+        }
         setAuthToken(res.data.token);
-        await applyAuthenticatedSession(res.data.user, res.data.permissions, res.traceId);
+        await applyAuthenticatedSession(res.data.user, res.data.permissions, epoch, res.traceId);
         return {
           ok: true,
-          message: `已通过 Spring Boot + PG16 验密登录：${res.data.user.name}（${res.data.user.role}，TraceId: ${res.traceId}）。`,
+          message: `已通过后端实名登录：${res.data.user.name}（${res.data.user.role}，TraceId: ${res.traceId}）。`,
         };
       } catch (err) {
         if (err instanceof ApiClientError) {
@@ -140,19 +172,35 @@ export function MockShellProvider({
         return {
           ok: false,
           code: 'NETWORK',
-          message: '无法连接后端服务（127.0.0.1:8080），当前可继续在本地 Mock 模式体验。',
+          message: '无法连接后端服务，当前处于离线演示模式。',
         };
       }
     },
     [applyAuthenticatedSession]
   );
 
+  const logoutSession = useCallback(async () => {
+    authEpochRef.current += 1;
+    try {
+      if (backend.mode === 'LIVE_API' && getAuthToken()) {
+        await m1Api.logout();
+      }
+    } catch {
+      // ignore logout transport error
+    }
+    setAuthToken(null);
+    setLiveUser(null);
+    setBackend((prev) => ({ ...prev, tokenPresent: false }));
+  }, [backend.mode]);
+
   const refreshFromBackend = useCallback(async () => {
+    const epoch = ++authEpochRef.current;
     try {
       const [healthRes, modulesRes] = await Promise.all([
         m1Api.checkHealth(),
         m1Api.fetchModules(),
       ]);
+      if (authEpochRef.current !== epoch) return;
       const healthy = healthRes.data.application === 'UP' && healthRes.data.database === 'UP';
       setBackend((prev) => ({
         ...prev,
@@ -162,12 +210,17 @@ export function MockShellProvider({
         mountedModules: modulesRes.data,
         lastTraceId: healthRes.traceId,
       }));
-      if (!healthy) return;
+      if (!healthy) {
+        setSessionReady(true);
+        return;
+      }
 
       if (getAuthToken()) {
         try {
           const meRes = await m1Api.fetchMe();
-          await applyAuthenticatedSession(meRes.data.user, meRes.data.permissions, meRes.traceId);
+          if (authEpochRef.current !== epoch) return;
+          await applyAuthenticatedSession(meRes.data.user, meRes.data.permissions, epoch, meRes.traceId);
+          setSessionReady(true);
           return;
         } catch {
           setAuthToken(null);
@@ -175,15 +228,19 @@ export function MockShellProvider({
       }
 
       const demoRes = await m1Api.login('U-ELDER-01', DEMO_PASSWORD);
+      if (authEpochRef.current !== epoch) return;
       setAuthToken(demoRes.data.token);
-      await applyAuthenticatedSession(demoRes.data.user, demoRes.data.permissions, demoRes.traceId);
+      await applyAuthenticatedSession(demoRes.data.user, demoRes.data.permissions, epoch, demoRes.traceId);
+      setSessionReady(true);
     } catch {
+      if (authEpochRef.current !== epoch) return;
       setBackend((prev) => ({
         ...prev,
         mode: 'MOCK_FALLBACK',
         healthy: false,
         databaseStatus: 'OFFLINE',
       }));
+      setSessionReady(true);
     }
   }, [applyAuthenticatedSession]);
 
@@ -209,38 +266,47 @@ export function MockShellProvider({
   );
 
   const switchUserByRole = useCallback(
-    async (role: RoleCode) => {
+    async (role: RoleCode): Promise<User | null> => {
       const target =
         db.users.find((u) => u.role === role) ??
         INITIAL_MOCK_DB.users.find((u) => u.role === role);
-      if (!target) return;
+      if (!target) return null;
       if (backend.mode === 'LIVE_API') {
         const res = await loginWithPassword(target.userId, DEMO_PASSWORD);
         if (!res.ok) {
           onNotify(res.message, 'error');
+          return null;
         }
-        return;
+        return target;
       }
+      authEpochRef.current += 1;
       setCurrentUserId(target.userId);
+      onSessionUserResolvedRef.current?.(target);
       onNotify(`已切换身份：${target.name}（${role}）`, 'info');
+      return target;
     },
     [backend.mode, db.users, loginWithPassword, onNotify]
   );
 
   const switchUserById = useCallback(
-    async (userId: string) => {
+    async (userId: string): Promise<User | null> => {
       if (backend.mode === 'LIVE_API') {
         const res = await loginWithPassword(userId, DEMO_PASSWORD);
         if (!res.ok) {
           onNotify(res.message, 'error');
+          return null;
         }
-        return;
+        return db.users.find((u) => u.userId === userId) ?? null;
       }
       const target = db.users.find((u) => u.userId === userId);
       if (target) {
+        authEpochRef.current += 1;
         setCurrentUserId(target.userId);
+        onSessionUserResolvedRef.current?.(target);
         onNotify(`已切换账号：${target.name}`, 'info');
+        return target;
       }
+      return null;
     },
     [backend.mode, db.users, loginWithPassword, onNotify]
   );
@@ -1001,12 +1067,16 @@ export function MockShellProvider({
         adminAddService,
         adminToggleUserStatus,
         loginWithPassword,
+        logoutSession,
         probeBackend403,
         refreshFromBackend,
         resetDemoData,
       },
+      a11yMode,
+      setA11yMode,
     }),
     [
+      a11yMode,
       adminAddService,
       adminResolveException,
       adminToggleService,
@@ -1021,6 +1091,7 @@ export function MockShellProvider({
       generateNextContractOrder,
       hasPermission,
       loginWithPassword,
+      logoutSession,
       onNavigate,
       onNotify,
       previewMatch,
@@ -1028,14 +1099,15 @@ export function MockShellProvider({
       raiseException,
       refreshFromBackend,
       resetDemoData,
+      setA11yMode,
       workerCheckIn,
       workerCheckOut,
     ]
   );
 
   const value = useMemo(
-    () => ({ ctx, switchUserByRole, switchUserById, activeRoute }),
-    [activeRoute, ctx, switchUserById, switchUserByRole]
+    () => ({ ctx, switchUserByRole, switchUserById, activeRoute, sessionReady }),
+    [activeRoute, ctx, sessionReady, switchUserById, switchUserByRole]
   );
 
   return <ShellContext.Provider value={value}>{children}</ShellContext.Provider>;

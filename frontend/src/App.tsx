@@ -1,31 +1,40 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Accessibility,
   AlertTriangle,
-  ArrowUp,
+  BarChart3,
   Briefcase,
+  Calendar,
+  CalendarCheck2,
   CalendarClock,
   CheckCircle2,
+  ChevronDown,
   ClipboardCheck,
+  Coins,
   Database,
   FileText,
-  HeartHandshake,
   Home,
   Info,
+  Layers,
   Lock,
-  Monitor,
+  Menu,
+  RefreshCw,
+  RotateCcw,
+  Search,
+  ShieldAlert,
   ShieldCheck,
-  Smartphone,
+  SlidersHorizontal,
   UserRound,
+  Wallet,
+  X,
 } from 'lucide-react';
+import { BrandLogo } from './components/BrandLogo';
 import { ModalDialog } from './components/ModalDialog';
 import { MockShellProvider, useShell } from './mock/mockStore';
 import { ROLE_LABELS } from './mock/seedData';
 import { resolveModulePlugins } from './registry/moduleRegistry';
-import type { ModuleRouteSpec, RoleCode } from './types/domain';
+import type { ModuleRouteSpec, RoleCode, User } from './types/domain';
 
 type A11yMode = 'standard' | 'care-large' | 'high-contrast';
-type ViewportPref = 'auto' | 'mobile' | 'wide';
 
 function defaultRouteForRole(role: RoleCode): string {
   if (role === 'ELDER') return 'm1-elder-hall';
@@ -33,48 +42,34 @@ function defaultRouteForRole(role: RoleCode): string {
   return 'm1-admin-console';
 }
 
-function getTabIcon(routeId: string) {
-  switch (routeId) {
-    case 'm1-elder-hall':
-      return <Home size={20} aria-hidden="true" />;
-    case 'm1-worker-desk':
-      return <Briefcase size={20} aria-hidden="true" />;
-    case 'm2-dispatch-view':
-      return <CalendarClock size={20} aria-hidden="true" />;
-    case 'm3-fulfillment-view':
-      return <ClipboardCheck size={20} aria-hidden="true" />;
-    case 'm4-contract-view':
-      return <FileText size={20} aria-hidden="true" />;
-    default:
-      return <Database size={20} aria-hidden="true" />;
+function readHashRoute(): string | null {
+  try {
+    const raw = window.location.hash.replace(/^#\/?/, '').trim();
+    return raw || null;
+  } catch {
+    return null;
   }
 }
 
-function getShortTabLabel(route: ModuleRouteSpec): string {
-  if (route.id === 'm1-elder-hall') return '服务大厅';
-  if (route.id === 'm1-worker-desk') return '工作台';
-  if (route.id === 'm2-dispatch-view') return '时间窗口';
-  if (route.id === 'm3-fulfillment-view') return '工单确认';
-  if (route.id === 'm4-contract-view') return '长期合同';
-  return route.label;
+function writeHashRoute(routeId: string) {
+  try {
+    const target = `#/${routeId}`;
+    if (window.location.hash !== target) {
+      window.history.replaceState(null, '', target);
+    }
+  } catch {
+    // ignore history errors in sandboxed iframes
+  }
 }
 
 function ShellFrame({
   a11yMode,
   onChangeA11yMode,
-  showA11yBar,
-  onToggleA11yBar,
-  viewportPref,
-  onChangeViewportPref,
   modalAlert,
   onDismissModalAlert,
 }: {
   a11yMode: A11yMode;
   onChangeA11yMode: (mode: A11yMode) => void;
-  showA11yBar: boolean;
-  onToggleA11yBar: () => void;
-  viewportPref: ViewportPref;
-  onChangeViewportPref: (pref: ViewportPref) => void;
   modalAlert: { text: string; tone: 'info' | 'success' | 'error' } | null;
   onDismissModalAlert: () => void;
 }) {
@@ -89,43 +84,50 @@ function ShellFrame({
 
   const currentRoute = allRoutes.find((r) => r.id === activeRoute) ?? allRoutes[0];
   const isAllowed = currentRoute.allowedRoles.includes(ctx.currentUser.role);
+  const role = ctx.currentUser.role;
 
   useEffect(() => {
-    document.title = `${currentRoute.label} | 安居照护 · 居家养老服务平台`;
+    document.documentElement.dataset.portal = role;
+  }, [role]);
+
+  useEffect(() => {
+    document.title = `${currentRoute.label} | 安居照护`;
   }, [currentRoute.label]);
 
-  const authorizedRoutes = allRoutes.filter((r) =>
-    r.allowedRoles.includes(ctx.currentUser.role)
-  );
-  const restrictedRoutes = allRoutes.filter(
-    (r) => !r.allowedRoles.includes(ctx.currentUser.role)
-  );
-  const sameRoleAccounts = ctx.db.users.filter((u) => u.role === ctx.currentUser.role);
+  const sameRoleAccounts = ctx.db.users.filter((u) => u.role === role);
+  const restrictedRoutes = allRoutes.filter((r) => !r.allowedRoles.includes(role));
 
-  // 自动双端形态：老人端/劳务端默认移动 App 形态，管理后台与 Mock 数据视图默认宽屏 Web 中台
-  const isDataOrAdminRoute =
-    activeRoute === 'm1-data-model' ||
-    activeRoute === 'm1-admin-console' ||
-    ctx.currentUser.role === 'ADMIN';
-
-  const useMobileAppFrame =
-    !isDataOrAdminRoute &&
-    (viewportPref === 'mobile' || (viewportPref === 'auto' && ctx.currentUser.role !== 'ADMIN'));
-
-  const mobileTabs = authorizedRoutes.filter((r) => r.id !== 'm1-data-model').slice(0, 4);
-
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
-  const [loginAccount, setLoginAccount] = useState('U-ADMIN-01');
+  const [loginAccount, setLoginAccount] = useState('U-ELDER-01');
   const [loginPassword, setLoginPassword] = useState('HomeCare@2026');
   const [loginBusy, setLoginBusy] = useState(false);
 
-  const handleRoleSwitch = (role: RoleCode) => {
-    void switchUserByRole(role);
-    // 切换至老人端时，默认引导进入大字关怀体验（用户可随时在工具条切回标准）
-    if (role === 'ELDER' && a11yMode === 'standard') {
-      onChangeA11yMode('care-large');
+  // Close mobile drawer when route or user changes
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [activeRoute, ctx.currentUser.userId]);
+
+  // Esc closes demo panel or drawer
+  useEffect(() => {
+    if (!demoOpen && !drawerOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDemoOpen(false);
+        setDrawerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [demoOpen, drawerOpen]);
+
+  const handleRoleSwitch = async (nextRole: RoleCode) => {
+    const switched = await switchUserByRole(nextRole);
+    if (switched) {
+      ctx.navigate(defaultRouteForRole(nextRole));
+      setDemoOpen(false);
     }
-    ctx.navigate(defaultRouteForRole(role));
   };
 
   const handleManualLogin = async (e: React.FormEvent) => {
@@ -135,6 +137,7 @@ function ShellFrame({
     setLoginBusy(false);
     if (res.ok) {
       setLoginOpen(false);
+      setDemoOpen(false);
       const targetUser = ctx.db.users.find(
         (u) => u.userId === loginAccount.trim() || u.phone === loginAccount.trim()
       );
@@ -146,20 +149,22 @@ function ShellFrame({
   };
 
   const renderUnauthorized = () => (
-    <section className="card" role="alert">
+    <section className="card" role="alert" style={{ maxWidth: 720, margin: '1rem auto' }}>
       <span className="badge badge-danger">403 Forbidden · 路由级 + 后端双层 RBAC 拦截</span>
-      <h1 style={{ marginTop: '0.65rem' }}>当前角色无权访问「{currentRoute.label}」</h1>
+      <h1 style={{ marginTop: '0.75rem', fontSize: '1.35rem' }}>
+        当前角色无权访问「{currentRoute.label}」
+      </h1>
       <p className="page-subtitle" style={{ marginBottom: '1rem' }}>
-        当前会话角色为 <strong className="mono">{ctx.currentUser.role}</strong>，该视图仅允许{' '}
-        <strong className="mono">{currentRoute.allowedRoles.join(' / ')}</strong> 访问。本界面演示平台框架不依赖“仅隐藏前端按钮”实现权限控制。
+        当前会话角色为 <strong className="mono">{role}</strong>，该视图仅允许{' '}
+        <strong className="mono">{currentRoute.allowedRoles.join(' / ')}</strong> 访问。
       </p>
       <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
         <button
           type="button"
           className="btn btn-primary"
-          onClick={() => ctx.navigate(defaultRouteForRole(ctx.currentUser.role))}
+          onClick={() => ctx.navigate(defaultRouteForRole(role))}
         >
-          返回我的合法工作入口
+          返回我的工作入口
         </button>
         {ctx.backend.mode === 'LIVE_API' && (
           <button
@@ -177,337 +182,561 @@ function ShellFrame({
     </section>
   );
 
+  // Per-portal navigation menus matching docs/business/three-portals.md & PNG mockups
+  const elderNavItems = [
+    { id: 'm1-elder-hall', label: '首页', shortLabel: '首页', icon: <Home size={20} aria-hidden="true" /> },
+    { id: 'm1-elder-services', label: '找服务', shortLabel: '找服务', icon: <Search size={20} aria-hidden="true" /> },
+    { id: 'm3-fulfillment-view', label: '我的日程', shortLabel: '日程', icon: <Calendar size={20} aria-hidden="true" /> },
+    { id: 'm1-elder-billing', label: '我的费用', shortLabel: '费用', icon: <Wallet size={20} aria-hidden="true" /> },
+    { id: 'm1-profile', label: '个人中心', shortLabel: '我的', icon: <UserRound size={20} aria-hidden="true" /> },
+  ];
+
+  const workerNavItems = [
+    { id: 'm1-worker-desk', label: '今日工作', shortLabel: '工作', icon: <CalendarCheck2 size={19} aria-hidden="true" /> },
+    { id: 'm3-fulfillment-view', label: '我的任务', shortLabel: '任务', icon: <ClipboardCheck size={19} aria-hidden="true" /> },
+    { id: 'm1-worker-calendar', label: '工作日历', shortLabel: '日历', icon: <CalendarClock size={19} aria-hidden="true" /> },
+    { id: 'm4-contract-view', label: '固定合同', shortLabel: '合同', icon: <FileText size={19} aria-hidden="true" /> },
+    { id: 'm1-worker-income', label: '我的收入', shortLabel: '收入', icon: <Coins size={19} aria-hidden="true" /> },
+    { id: 'm1-profile', label: '个人中心', shortLabel: '我的', icon: <UserRound size={19} aria-hidden="true" /> },
+  ];
+
+  const workerMobileTabs = [
+    workerNavItems[0],
+    workerNavItems[2],
+    workerNavItems[3],
+    workerNavItems[4],
+    workerNavItems[5],
+  ];
+
+  const adminBusinessNav = [
+    { id: 'm1-admin-base', label: '基础管理', icon: <Layers size={18} aria-hidden="true" /> },
+    { id: 'm1-admin-dispatch', label: '预约与调度', icon: <CalendarClock size={18} aria-hidden="true" /> },
+    { id: 'm3-fulfillment-view', label: '工单监管', icon: <ClipboardCheck size={18} aria-hidden="true" /> },
+    { id: 'm4-contract-view', label: '合同管理', icon: <FileText size={18} aria-hidden="true" /> },
+  ];
+
+  const adminOversightNav = [
+    { id: 'm1-admin-exceptions', label: '异常处理', icon: <ShieldAlert size={18} aria-hidden="true" /> },
+    { id: 'm1-admin-settlements', label: '费用结算', icon: <Coins size={18} aria-hidden="true" /> },
+  ];
+
+  const isNavActive = (itemId: string) => {
+    if (activeRoute === itemId) return true;
+    if (role === 'ELDER' && itemId === 'm3-fulfillment-view' && (activeRoute === 'm4-contract-view' || activeRoute === 'm2-dispatch-view')) {
+      return true;
+    }
+    return false;
+  };
+
+  const renderWorkerSidebarContent = () => (
+    <aside className="worker-sidebar" aria-label="劳务端导航">
+      <div className="worker-sidebar-brand">
+        <BrandLogo portal="WORKER" size={34} />
+      </div>
+      <nav aria-label="劳务端主菜单" style={{ flex: 1 }}>
+        <ul className="worker-nav-list">
+          {workerNavItems.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className="worker-nav-btn"
+                aria-current={activeRoute === item.id ? 'page' : undefined}
+                onClick={() => ctx.navigate(item.id)}
+              >
+                <span className="worker-nav-btn-main">
+                  {item.icon}
+                  <span>{item.label}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="worker-sidebar-footer">
+        <button
+          type="button"
+          className="worker-user-btn"
+          onClick={() => ctx.navigate('m1-profile')}
+        >
+          <span className="worker-avatar" aria-hidden="true">
+            <UserRound size={18} />
+          </span>
+          <span>{ctx.currentUser.name}</span>
+        </button>
+      </div>
+    </aside>
+  );
+
+  const renderAdminSidebarContent = () => (
+    <aside className="admin-sidebar" aria-label="管理端导航">
+      <div className="admin-sidebar-brand">
+        <BrandLogo portal="ADMIN" size={34} />
+      </div>
+      <nav aria-label="管理端主菜单" style={{ flex: 1 }}>
+        <ul className="admin-nav-list">
+          <li>
+            <button
+              type="button"
+              className="admin-nav-btn"
+              aria-current={activeRoute === 'm1-admin-console' ? 'page' : undefined}
+              onClick={() => ctx.navigate('m1-admin-console')}
+            >
+              <span className="worker-nav-btn-main">
+                <BarChart3 size={18} aria-hidden="true" />
+                <span>工作概览</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <div className="admin-nav-group-label">业务管理</div>
+        <ul className="admin-nav-list">
+          {adminBusinessNav.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className="admin-nav-btn"
+                aria-current={activeRoute === item.id ? 'page' : undefined}
+                onClick={() => ctx.navigate(item.id)}
+              >
+                <span className="worker-nav-btn-main">
+                  {item.icon}
+                  <span>{item.label}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="admin-nav-group-label">监管与结算</div>
+        <ul className="admin-nav-list">
+          {adminOversightNav.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className="admin-nav-btn"
+                aria-current={activeRoute === item.id ? 'page' : undefined}
+                onClick={() => ctx.navigate(item.id)}
+              >
+                <span className="worker-nav-btn-main">
+                  {item.icon}
+                  <span>{item.label}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="admin-sidebar-footer">
+        <button
+          type="button"
+          className="admin-user-btn"
+          onClick={() => setDemoOpen((v) => !v)}
+          aria-expanded={demoOpen}
+        >
+          <span className="worker-nav-btn-main">
+            <span className="admin-avatar" aria-hidden="true">
+              <UserRound size={17} />
+            </span>
+            <span>{ctx.currentUser.name}</span>
+          </span>
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+      </div>
+    </aside>
+  );
+
+  // Main routed content (keyed by currentUser.userId to guarantee instant state isolation on account switch)
+  const mainContentNode = (
+    <div key={ctx.currentUser.userId}>
+      {isAllowed ? currentRoute.render(ctx) : renderUnauthorized()}
+    </div>
+  );
+
+  const isMockMode = ctx.backend.mode !== 'LIVE_API';
+
   return (
-    <div className="app-shell" id="page-top">
+    <div className="hc-shell" id="page-top">
       <a href="#main-content" className="skip-link visually-hidden">
         跳至主内容区
       </a>
 
-      {/* 铁路 12306 风格：无障碍适老工具条 */}
-      {showA11yBar && (
-        <div className="a11y-toolbar" role="region" aria-label="适老化与无障碍调节工具栏">
-          <div className="a11y-toolbar-group">
-            <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <Accessibility size={16} aria-hidden="true" />
-              无障碍关怀工具栏：
-            </span>
-            <button
-              type="button"
-              className="a11y-chip"
-              aria-pressed={a11yMode === 'standard'}
-              onClick={() => onChangeA11yMode('standard')}
-            >
-              标准字号
-            </button>
-            <button
-              type="button"
-              className="a11y-chip"
-              aria-pressed={a11yMode === 'care-large'}
-              onClick={() => onChangeA11yMode('care-large')}
-            >
-              大字关怀版
-            </button>
-            <button
-              type="button"
-              className="a11y-chip"
-              aria-pressed={a11yMode === 'high-contrast'}
-              onClick={() => onChangeA11yMode('high-contrast')}
-            >
-              超高对比度
-            </button>
-          </div>
-
-          <div className="a11y-toolbar-group">
-            {!isDataOrAdminRoute && (
-              <>
-                <button
-                  type="button"
-                  className="a11y-chip"
-                  aria-pressed={useMobileAppFrame}
-                  onClick={() => onChangeViewportPref('mobile')}
-                >
-                  <Smartphone size={14} aria-hidden="true" />
-                  App 手机视图
-                </button>
-                <button
-                  type="button"
-                  className="a11y-chip"
-                  aria-pressed={!useMobileAppFrame}
-                  onClick={() => onChangeViewportPref('wide')}
-                >
-                  <Monitor size={14} aria-hidden="true" />
-                  宽屏展开
-                </button>
-              </>
-            )}
-            <button
-              type="button"
-              className="a11y-chip"
-              onClick={() => {
-                onChangeA11yMode('standard');
-                onChangeViewportPref('auto');
-              }}
-            >
-              恢复默认
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* 政务信任蓝主顶栏 */}
-      <header className="topbar">
-        <div className="brand-group">
-          <div className="brand-mark" aria-hidden="true">
-            <HeartHandshake size={24} />
-          </div>
-          <div>
-            <div className="brand-title">安居照护 · 居家养老服务平台</div>
-            <div className="brand-sub">
-              {ctx.backend.mode === 'LIVE_API'
-                ? `Spring Boot 3 + PG16 实时联调中 · 数据库 ${ctx.backend.databaseStatus} · 已挂载 ${ctx.backend.mountedModules.length} 个后端模块`
-                : '政务适老化风格样张 · 本地 Mock 离线模式（未连接 8080 后端）'}
-            </div>
-          </div>
-        </div>
-
-        <div className="topbar-controls">
-          <div className="role-switcher" role="group" aria-label="切换三方业务角色端">
-            <button
-              type="button"
-              className="role-btn"
-              aria-pressed={ctx.currentUser.role === 'ELDER'}
-              onClick={() => handleRoleSwitch('ELDER')}
-            >
-              <UserRound size={15} aria-hidden="true" />
-              老人端 App
-            </button>
-            <button
-              type="button"
-              className="role-btn"
-              aria-pressed={ctx.currentUser.role === 'WORKER'}
-              onClick={() => handleRoleSwitch('WORKER')}
-            >
-              <Briefcase size={15} aria-hidden="true" />
-              劳务端 App
-            </button>
-            <button
-              type="button"
-              className="role-btn"
-              aria-pressed={ctx.currentUser.role === 'ADMIN'}
-              onClick={() => handleRoleSwitch('ADMIN')}
-            >
-              <ShieldCheck size={15} aria-hidden="true" />
-              平台后台
-            </button>
-          </div>
-
-          <button
-            type="button"
-            className="topbar-ghost-btn"
-            aria-pressed={showA11yBar}
-            onClick={onToggleA11yBar}
-          >
-            <Accessibility size={16} aria-hidden="true" />
-            关怀工具条
-          </button>
-
-          <button
-            type="button"
-            className="topbar-ghost-btn"
-            onClick={() => setLoginOpen(true)}
-          >
-            <Lock size={16} aria-hidden="true" />
-            {ctx.backend.mode === 'LIVE_API' ? 'JWT 实名登录' : '账号登录'}
-          </button>
-
-          <button
-            type="button"
-            className="topbar-ghost-btn"
-            aria-pressed={activeRoute === 'm1-data-model'}
-            onClick={() => ctx.navigate('m1-data-model')}
-          >
-            <Database size={16} aria-hidden="true" />
-            Mock 数据视图
-          </button>
-        </div>
-      </header>
-
-      {/* 双端自适应承载区 */}
-      {useMobileAppFrame ? (
-        <div className="mobile-stage">
-          <div className="mobile-device">
-            <div className="mobile-status-bar">
-              <span>
-                {ctx.currentUser.role === 'ELDER' ? '安居照护 · 长辈关怀版' : '安居照护 · 劳务工作台'}
-              </span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {sameRoleAccounts.length > 1 && (
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <span className="visually-hidden">切换账号</span>
-                    <select
-                      aria-label="切换当前角色账号"
-                      value={ctx.currentUser.userId}
-                      onChange={(e) => switchUserById(e.target.value)}
-                      style={{
-                        fontSize: '0.75rem',
-                        borderRadius: 6,
-                        border: '1px solid rgba(255,255,255,0.45)',
-                        background: 'rgba(255,255,255,0.16)',
-                        color: '#fff',
-                        padding: '2px 6px',
-                      }}
-                    >
-                      {sameRoleAccounts.map((acc) => (
-                        <option key={acc.userId} value={acc.userId} style={{ color: '#111827' }}>
-                          {acc.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
-                <span>{a11yMode === 'care-large' ? '大字版' : a11yMode === 'high-contrast' ? '高对比' : '标准'}</span>
-              </div>
-            </div>
-
-            <main id="main-content" className="mobile-scroll-body" tabIndex={-1}>
-              {isAllowed ? (
-                activeRoute === 'm1-elder-hall' ? (
-                  currentRoute.render(ctx)
-                ) : (
-                  <div className="mobile-inner-pad">{currentRoute.render(ctx)}</div>
-                )
-              ) : (
-                <div className="mobile-inner-pad">{renderUnauthorized()}</div>
-              )}
-            </main>
-
-            <nav className="mobile-tabbar" aria-label="App 底部主导航">
-              {mobileTabs.map((route) => {
-                const count = route.badgeCount ? route.badgeCount(ctx) : 0;
-                return (
-                  <button
-                    key={route.id}
-                    type="button"
-                    className="mobile-tab-btn"
-                    aria-current={activeRoute === route.id ? 'page' : undefined}
-                    onClick={() => ctx.navigate(route.id)}
-                  >
-                    {getTabIcon(route.id)}
-                    <span>{getShortTabLabel(route)}</span>
-                    {count > 0 && <span className="mobile-tab-badge">{count}</span>}
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-        </div>
-      ) : (
-        <div className="shell-body">
-          <aside className="sidebar" aria-label="模块导航与角色账号切换">
-            <div>
-              <p className="nav-section-title">
-                {ctx.backend.mode === 'LIVE_API'
-                  ? '当前登录态（Spring Boot JWT）'
-                  : '当前登录态（Mock 会话）'}
-              </p>
-              <div
-                style={{
-                  padding: '0.7rem 0.8rem',
-                  borderRadius: 'var(--radius-sm)',
-                  background: 'var(--brand-soft)',
-                  border: '1px solid var(--brand-border)',
-                }}
+      {/* ===== 01. ELDER PORTAL ===== */}
+      {role === 'ELDER' && (
+        <div className="elder-shell">
+          <header className="elder-topbar">
+            <div className="elder-topbar-inner">
+              <button
+                type="button"
+                onClick={() => ctx.navigate('m1-elder-hall')}
+                style={{ border: 0, background: 'transparent', padding: 0, cursor: 'pointer' }}
+                aria-label="安居照护首页"
               >
-                <div style={{ fontWeight: 800, fontSize: '0.96rem' }}>
-                  {ctx.currentUser.name}{' '}
-                  <span className="mono" style={{ fontWeight: 500, color: 'var(--ink-secondary)' }}>
-                    ({ctx.currentUser.userId})
-                  </span>
-                </div>
-                <div className="field-hint">{ROLE_LABELS[ctx.currentUser.role]}</div>
-                {sameRoleAccounts.length > 1 && (
-                  <div className="field" style={{ marginTop: '0.5rem' }}>
-                    <label htmlFor="account-select" className="field-hint">
-                      切换同角色账号：
-                    </label>
-                    <select
-                      id="account-select"
-                      value={ctx.currentUser.userId}
-                      onChange={(e) => switchUserById(e.target.value)}
-                      style={{ minBlockSize: 38, fontSize: '0.86rem', padding: '0.25rem 0.5rem' }}
-                    >
-                      {sameRoleAccounts.map((acc) => (
-                        <option key={acc.userId} value={acc.userId}>
-                          {acc.name}（{acc.userId}）
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-              </div>
-            </div>
+                <BrandLogo portal="ELDER" size={36} />
+              </button>
 
-            <nav aria-label="已授权模块导航">
-              <p className="nav-section-title">当前角色可用视图</p>
-              <ul className="nav-list">
-                {authorizedRoutes.map((route) => {
-                  const count = route.badgeCount ? route.badgeCount(ctx) : 0;
-                  return (
-                    <li key={route.id}>
+              <nav aria-label="老人端主导航">
+                <ul className="elder-nav-list">
+                  {elderNavItems.map((item) => (
+                    <li key={item.id}>
                       <button
                         type="button"
-                        className="nav-item-btn"
-                        aria-current={activeRoute === route.id ? 'page' : undefined}
-                        onClick={() => ctx.navigate(route.id)}
+                        className="elder-nav-btn"
+                        aria-current={isNavActive(item.id) ? 'page' : undefined}
+                        onClick={() => ctx.navigate(item.id)}
                       >
-                        <span>{route.label}</span>
-                        {count > 0 && <span className="badge badge-danger">{count}</span>}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            {restrictedRoutes.length > 0 && (
-              <nav aria-label="越权访问拦截验证区">
-                <p className="nav-section-title">权限守卫演示（越权将拦 403）</p>
-                <ul className="nav-list">
-                  {restrictedRoutes.map((route) => (
-                    <li key={route.id}>
-                      <button
-                        type="button"
-                        className="nav-item-btn locked-hint"
-                        aria-current={activeRoute === route.id ? 'page' : undefined}
-                        onClick={() => ctx.navigate(route.id)}
-                      >
-                        <span>{route.label}</span>
-                        <Lock size={15} aria-hidden="true" />
+                        {item.label}
                       </button>
                     </li>
                   ))}
                 </ul>
               </nav>
-            )}
-          </aside>
 
-          <main id="main-content" className="main-content" tabIndex={-1}>
-            {isAllowed ? currentRoute.render(ctx) : renderUnauthorized()}
+              <button
+                type="button"
+                className="elder-font-btn"
+                aria-pressed={a11yMode === 'care-large'}
+                onClick={() =>
+                  onChangeA11yMode(a11yMode === 'care-large' ? 'standard' : 'care-large')
+                }
+              >
+                大字模式
+              </button>
+            </div>
+          </header>
+
+          <main id="main-content" className="elder-main" tabIndex={-1}>
+            {mainContentNode}
           </main>
+
+          <nav className="mobile-bottom-nav" aria-label="老人端底部导航">
+            {elderNavItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="mobile-bottom-btn"
+                aria-current={isNavActive(item.id) ? 'page' : undefined}
+                onClick={() => ctx.navigate(item.id)}
+              >
+                {item.icon}
+                <span>{item.shortLabel}</span>
+              </button>
+            ))}
+          </nav>
         </div>
       )}
 
-      {/* 支付宝关怀版参考：右下角一键回顶 */}
+      {/* ===== 02. WORKER PORTAL ===== */}
+      {role === 'WORKER' && (
+        <div className="sidebar-portal-shell">
+          {renderWorkerSidebarContent()}
+
+          <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+            <header className="mobile-topbar worker">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  aria-label="打开导航菜单"
+                  onClick={() => setDrawerOpen(true)}
+                >
+                  <Menu size={18} aria-hidden="true" />
+                </button>
+                <BrandLogo portal="WORKER" size={28} />
+              </div>
+              <span style={{ fontWeight: 700, fontSize: '0.92rem' }}>{ctx.currentUser.name}</span>
+            </header>
+
+            <main id="main-content" className="portal-main-area" tabIndex={-1}>
+              {mainContentNode}
+            </main>
+          </div>
+
+          <nav className="mobile-bottom-nav" aria-label="劳务端底部导航">
+            {workerMobileTabs.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="mobile-bottom-btn"
+                aria-current={activeRoute === item.id ? 'page' : undefined}
+                onClick={() => ctx.navigate(item.id)}
+              >
+                {item.icon}
+                <span>{item.shortLabel}</span>
+              </button>
+            ))}
+          </nav>
+        </div>
+      )}
+
+      {/* ===== 03. ADMIN PORTAL ===== */}
+      {role === 'ADMIN' && (
+        <div className="sidebar-portal-shell">
+          {renderAdminSidebarContent()}
+
+          <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+            <header className="mobile-topbar admin">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <button
+                  type="button"
+                  aria-label="打开管理导航菜单"
+                  onClick={() => setDrawerOpen(true)}
+                  style={{
+                    border: '1px solid rgba(255,255,255,0.28)',
+                    background: 'rgba(255,255,255,0.1)',
+                    color: '#fff',
+                    borderRadius: 8,
+                    width: 40,
+                    height: 40,
+                    display: 'grid',
+                    placeItems: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Menu size={18} aria-hidden="true" />
+                </button>
+                <BrandLogo portal="ADMIN" size={28} />
+              </div>
+              <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{ctx.currentUser.name}</span>
+            </header>
+
+            <main id="main-content" className="portal-main-area" tabIndex={-1}>
+              {mainContentNode}
+            </main>
+          </div>
+        </div>
+      )}
+
+      {/* Responsive Collapsible Sidebar Drawer (768–1023px / Mobile Admin) */}
+      {drawerOpen && role !== 'ELDER' && (
+        <div
+          className="drawer-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setDrawerOpen(false);
+          }}
+        >
+          <div className="drawer-panel" role="dialog" aria-label="侧栏导航">
+            {role === 'WORKER' ? renderWorkerSidebarContent() : renderAdminSidebarContent()}
+          </div>
+        </div>
+      )}
+
+      {/* ===== Persistent Demo Mode Indicator & Collapsible Demo Control Panel ===== */}
       <button
         type="button"
-        className="fab-top"
-        aria-label="回到页面顶部"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className={`demo-dock-trigger ${isMockMode ? 'is-mock' : ''}`}
+        aria-expanded={demoOpen}
+        aria-controls="demo-control-panel"
+        onClick={() => setDemoOpen((v) => !v)}
       >
-        <ArrowUp size={18} aria-hidden="true" />
-        回顶部
+        <span className="demo-dock-dot" aria-hidden="true" />
+        <SlidersHorizontal size={14} aria-hidden="true" />
+        <span>{isMockMode ? '演示模式（离线 Mock）' : '课程演示 · 实时联调'}</span>
       </button>
 
+      {demoOpen && (
+        <section
+          id="demo-control-panel"
+          className="demo-panel-drawer"
+          aria-label="演示与联调控制面板"
+        >
+          <div className="demo-panel-head">
+            <h2>演示与联调控制面板</h2>
+            <button
+              type="button"
+              className="btn btn-sm"
+              aria-label="收起演示面板"
+              onClick={() => setDemoOpen(false)}
+            >
+              <X size={15} aria-hidden="true" />
+              收起
+            </button>
+          </div>
+
+          <div
+            style={{
+              padding: '0.65rem 0.8rem',
+              borderRadius: 10,
+              background: isMockMode ? '#fff7e6' : '#edf8f3',
+              border: `1px solid ${isMockMode ? '#f5c97a' : '#a8e1cb'}`,
+              fontSize: '0.82rem',
+            }}
+          >
+            <div style={{ fontWeight: 800 }}>
+              {isMockMode
+                ? '当前处于离线 Mock 模式（未连接后端）'
+                : `实时联调中 · 数据库 ${ctx.backend.databaseStatus} · 已挂载 ${ctx.backend.mountedModules.length} 个后端模块`}
+            </div>
+            <div style={{ color: 'var(--ink-secondary)', marginTop: 2 }}>
+              当前登录：{ctx.currentUser.name}（<span className="mono">{ctx.currentUser.userId}</span> ·{' '}
+              {ROLE_LABELS[role]}）
+            </div>
+          </div>
+
+          <div>
+            <div className="demo-section-label">角色切换（实时模式自动 JWT 验密切换）</div>
+            <div className="demo-chip-row" role="group" aria-label="切换三方业务角色端">
+              <button
+                type="button"
+                className="demo-chip"
+                aria-pressed={role === 'ELDER'}
+                onClick={() => void handleRoleSwitch('ELDER')}
+              >
+                <UserRound size={14} aria-hidden="true" />
+                老人端
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                aria-pressed={role === 'WORKER'}
+                onClick={() => void handleRoleSwitch('WORKER')}
+              >
+                <Briefcase size={14} aria-hidden="true" />
+                劳务端
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                aria-pressed={role === 'ADMIN'}
+                onClick={() => void handleRoleSwitch('ADMIN')}
+              >
+                <ShieldCheck size={14} aria-hidden="true" />
+                管理端
+              </button>
+            </div>
+          </div>
+
+          {sameRoleAccounts.length > 1 && (
+            <div className="field">
+              <label htmlFor="demo-account-select" style={{ fontSize: '0.82rem' }}>
+                同角色账号切换
+              </label>
+              <select
+                id="demo-account-select"
+                value={ctx.currentUser.userId}
+                onChange={(e) => {
+                  void switchUserById(e.target.value);
+                  setDemoOpen(false);
+                }}
+                style={{ minBlockSize: 38, fontSize: '0.85rem', padding: '0.3rem 0.6rem' }}
+              >
+                {sameRoleAccounts.map((acc) => (
+                  <option key={acc.userId} value={acc.userId}>
+                    {acc.name}（{acc.userId}）
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          <div>
+            <div className="demo-section-label">字号与显示辅助</div>
+            <div className="demo-chip-row">
+              <button
+                type="button"
+                className="demo-chip"
+                aria-pressed={a11yMode === 'standard'}
+                onClick={() => onChangeA11yMode('standard')}
+              >
+                标准字号
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                aria-pressed={a11yMode === 'care-large'}
+                onClick={() => onChangeA11yMode('care-large')}
+              >
+                大字模式
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                aria-pressed={a11yMode === 'high-contrast'}
+                onClick={() => onChangeA11yMode('high-contrast')}
+              >
+                高对比度
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div className="demo-section-label">联调与验收工具</div>
+            <div className="demo-chip-row">
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => {
+                  setLoginOpen(true);
+                  setDemoOpen(false);
+                }}
+              >
+                <Lock size={14} aria-hidden="true" />
+                JWT 实名登录
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => {
+                  ctx.navigate('m1-data-model');
+                  setDemoOpen(false);
+                }}
+              >
+                <Database size={14} aria-hidden="true" />
+                数据建模视图
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => void ctx.actions.refreshFromBackend()}
+              >
+                <RefreshCw size={14} aria-hidden="true" />
+                刷新后端状态
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
+                onClick={() => ctx.actions.resetDemoData()}
+                title="仅重置本地浏览器 Mock 演示数据，不影响真实 PG16 数据库"
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                重置本地演示数据
+              </button>
+            </div>
+          </div>
+
+          {restrictedRoutes.length > 0 && (
+            <div>
+              <div className="demo-section-label">权限守卫自检（点击将触发 403 拦截）</div>
+              <div className="demo-chip-row">
+                {restrictedRoutes.slice(0, 3).map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="demo-chip"
+                    onClick={() => {
+                      ctx.navigate(r.id);
+                      setDemoOpen(false);
+                    }}
+                  >
+                    <Lock size={13} aria-hidden="true" />
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {ctx.backend.mountedModules.length > 0 && (
+            <div style={{ fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+              已接入后端模块：
+              {ctx.backend.mountedModules.map((m) => `${m.id}(${m.mode})`).join('、')}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Unified Login Modal */}
       <ModalDialog
         open={loginOpen}
         title="三方统一身份登录（BCrypt + JWT）"
@@ -515,7 +744,9 @@ function ShellFrame({
       >
         <form className="form-grid" onSubmit={handleManualLogin}>
           <p className="field-hint" style={{ margin: 0 }}>
-            支持输入账号 ID（如 <code className="mono">U-ELDER-01</code>、<code className="mono">U-WORKER-01</code>、<code className="mono">U-ADMIN-01</code>）或手机号，演示种子默认密码 <code className="mono">HomeCare@2026</code>。
+            支持输入账号 ID（如 <code className="mono">U-ELDER-01</code>、
+            <code className="mono">U-WORKER-01</code>、<code className="mono">U-ADMIN-01</code>
+            ）或手机号。
           </p>
           <div className="field">
             <label htmlFor="login-account">用户 ID 或手机号</label>
@@ -543,7 +774,7 @@ function ShellFrame({
         </form>
       </ModalDialog>
 
-      {/* T/NIFA 27-2023 适老化规范：用带「我知道了」按钮的模态弹窗替代自动消失的 Toast */}
+      {/* Accessible Non-Auto-Dismiss Alert Modal */}
       <ModalDialog
         open={Boolean(modalAlert)}
         title={
@@ -584,21 +815,57 @@ function ShellFrame({
 }
 
 export function App() {
-  const [activeRoute, setActiveRoute] = useState<string>('m1-elder-hall');
-  const [a11yMode, setA11yMode] = useState<A11yMode>('care-large');
-  const [showA11yBar, setShowA11yBar] = useState<boolean>(true);
-  const [viewportPref, setViewportPref] = useState<ViewportPref>('auto');
+  const plugins = useMemo(() => resolveModulePlugins(), []);
+  const allRouteSpecs = useMemo(() => plugins.flatMap((p) => p.routes), [plugins]);
+  const allRouteMapRef = useRef(new Map(allRouteSpecs.map((r) => [r.id, r])));
+  allRouteMapRef.current = new Map(allRouteSpecs.map((r) => [r.id, r]));
+
+  const [activeRoute, setActiveRouteState] = useState<string>(() => {
+    const fromHash = readHashRoute();
+    return fromHash && allRouteSpecs.some((r) => r.id === fromHash) ? fromHash : 'm1-elder-hall';
+  });
+  const [a11yMode, setA11yMode] = useState<A11yMode>('standard');
   const [modalAlert, setModalAlert] = useState<{
     text: string;
     tone: 'info' | 'success' | 'error';
   } | null>(null);
+
+  const navigate = useCallback((routeId: string) => {
+    setActiveRouteState(routeId);
+    writeHashRoute(routeId);
+  }, []);
+
+  // Sync browser back/forward hash navigation
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = readHashRoute();
+      if (next && allRouteMapRef.current.has(next)) {
+        setActiveRouteState(next);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Restore legal route on session init / refresh (fixes admin reload falling into elder route)
+  const handleSessionUserResolved = useCallback((user: User) => {
+    setActiveRouteState((prev) => {
+      const spec = allRouteMapRef.current.get(prev);
+      if (spec && spec.allowedRoles.includes(user.role)) {
+        writeHashRoute(prev);
+        return prev;
+      }
+      const fallback = defaultRouteForRole(user.role);
+      writeHashRoute(fallback);
+      return fallback;
+    });
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.a11yMode = a11yMode;
   }, [a11yMode]);
 
   const notify = useCallback((text: string, tone: 'info' | 'success' | 'error' = 'info') => {
-    // 切换身份的轻通知不强制弹窗打断，业务提交/冲突报错/成功结果均用非自动消失弹窗
     if (tone === 'info' && text.startsWith('已切换')) {
       return;
     }
@@ -608,16 +875,15 @@ export function App() {
   return (
     <MockShellProvider
       activeRoute={activeRoute}
-      onNavigate={setActiveRoute}
+      onNavigate={navigate}
       onNotify={notify}
+      onSessionUserResolved={handleSessionUserResolved}
+      a11yMode={a11yMode}
+      setA11yMode={setA11yMode}
     >
       <ShellFrame
         a11yMode={a11yMode}
         onChangeA11yMode={setA11yMode}
-        showA11yBar={showA11yBar}
-        onToggleA11yBar={() => setShowA11yBar((v) => !v)}
-        viewportPref={viewportPref}
-        onChangeViewportPref={setViewportPref}
         modalAlert={modalAlert}
         onDismissModalAlert={() => setModalAlert(null)}
       />

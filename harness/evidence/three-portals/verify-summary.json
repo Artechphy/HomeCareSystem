@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-29",
+  "window": "11:37-13:37",
+  "checks": [
+    {
+      "check": "live-api-connected",
+      "passed": true,
+      "detail": "dock=课程演示 · 实时联调"
+    },
+    {
+      "check": "no-mobile-frame",
+      "passed": true,
+      "detail": "simulated phone frame removed"
+    },
+    {
+      "check": "privacy:elder-initial",
+      "passed": true,
+      "detail": "phone=False, addr=False, plaintext_code=False"
+    },
+    {
+      "check": "privacy:worker-initial",
+      "passed": true,
+      "detail": "phone=False, addr=False, plaintext_code=False"
+    },
+    {
+      "check": "U2:publish-availability",
+      "passed": true,
+      "detail": "published 2026-12-29 10:00-14:59"
+    },
+    {
+      "check": "U1:real-m2-reservation",
+      "passed": true,
+      "detail": "booked 2026-12-29 11:37-13:37"
+    },
+    {
+      "check": "elder-imminent-cta",
+      "passed": true,
+      "detail": "Hero shows 出示服务码 for today's live visit"
+    },
+    {
+      "check": "privacy:elder-imminent",
+      "passed": true,
+      "detail": "phone=False, addr=False, plaintext_code=False"
+    },
+    {
+      "check": "overflow:elder-1440-large",
+      "passed": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "check": "elder-issue-code",
+      "passed": true,
+      "detail": "6-digit code issued via M3 API"
+    },
+    {
+      "check": "privacy:worker-live",
+      "passed": true,
+      "detail": "phone=False, addr=False, plaintext_code=False"
+    },
+    {
+      "check": "worker-sees-same-visit",
+      "passed": true,
+      "detail": "window 11:37-13:37 visible on worker desk"
+    },
+    {
+      "check": "worker-no-code-bypass",
+      "passed": true,
+      "detail": "Exception modal enforces manual verification without direct check-in"
+    },
+    {
+      "check": "worker-real-checkin",
+      "passed": true,
+      "detail": "Worker checked in with real 6-digit service code"
+    },
+    {
+      "check": "admin-kpi-matches-donut",
+      "passed": true,
+      "detail": "KPI=1, Donut=1"
+    },
+    {
+      "check": "admin-no-proxy-checkin",
+      "passed": true,
+      "detail": "Admin overview does not allow acting as elder/worker check-in/confirm"
+    },
+    {
+      "check": "admin-all-dates-consistent",
+      "passed": true,
+      "detail": "ALL dates KPI=6, Donut=6"
+    },
+    {
+      "check": "U5:admin-reload-stays-admin",
+      "passed": true,
+      "detail": "Admin remains on Admin Console after full page reload"
+    },
+    {
+      "check": "U5:elder-switch-isolation-and-nocandidate",
+      "passed": true,
+      "detail": "U-ELDER-02 isolated from U-ELDER-01 and sees NO_CANDIDATE state honestly"
+    },
+    {
+      "check": "error-state-honest",
+      "passed": true,
+      "detail": "Shows honest error notice and retry button on 500"
+    },
+    {
+      "check": "keyboard-focus",
+      "passed": true,
+      "detail": "activeElement=BUTTON"
+    },
+    {
+      "check": "overflow:elder-320px",
+      "passed": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "check": "overflow:elder-368px",
+      "passed": true,
+      "detail": "scrollWidth=368 clientWidth=368"
+    },
+    {
+      "check": "overflow:elder-390px",
+      "passed": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "check": "overflow:elder-768px",
+      "passed": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "check": "overflow:elder-900px",
+      "passed": true,
+      "detail": "scrollWidth=900 clientWidth=900"
+    },
+    {
+      "check": "overflow:elder-1024px",
+      "passed": true,
+      "detail": "scrollWidth=1024 clientWidth=1024"
+    },
+    {
+      "check": "overflow:elder-1440px",
+      "passed": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "check": "overflow:worker-320px",
+      "passed": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "check": "overflow:worker-368px",
+      "passed": true,
+      "detail": "scrollWidth=368 clientWidth=368"
+    },
+    {
+      "check": "overflow:worker-390px",
+      "passed": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "check": "overflow:worker-768px",
+      "passed": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "check": "overflow:worker-900px",
+      "passed": true,
+      "detail": "scrollWidth=900 clientWidth=900"
+    },
+    {
+      "check": "overflow:worker-1024px",
+      "passed": true,
+      "detail": "scrollWidth=1024 clientWidth=1024"
+    },
+    {
+      "check": "overflow:worker-1440px",
+      "passed": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "check": "overflow:admin-320px",
+      "passed": true,
+      "detail": "scrollWidth=320 clientWidth=320"
+    },
+    {
+      "check": "overflow:admin-368px",
+      "passed": true,
+      "detail": "scrollWidth=368 clientWidth=368"
+    },
+    {
+      "check": "overflow:admin-390px",
+      "passed": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "check": "overflow:admin-768px",
+      "passed": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "check": "overflow:admin-900px",
+      "passed": true,
+      "detail": "scrollWidth=900 clientWidth=900"
+    },
+    {
+      "check": "overflow:admin-1024px",
+      "passed": true,
+      "detail": "scrollWidth=1024 clientWidth=1024"
+    },
+    {
+      "check": "overflow:admin-1440px",
+      "passed": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "check": "zero-page-errors",
+      "passed": true,
+      "detail": "page_errors=[]"
+    }
+  ],
+  "pageErrors": [],
+  "apiCallsCount": 161,
+  "apiSummary": [
+    "GET client.ts -> 200",
+    "GET common/auth/demo-accounts -> 200",
+    "GET common/auth/me -> 200",
+    "GET common/health -> 200",
+    "GET common/modules -> 200",
+    "GET m1/services -> 200",
+    "GET m1/users -> 200",
+    "GET m2/availability -> 200",
+    "GET m2/reservations -> 200",
+    "GET m2/reservations -> 401",
+    "GET m2/settlements -> 200",
+    "GET m2/slots -> 200",
+    "GET m2Api.ts -> 200",
+    "GET m3/exceptions -> 200",
+    "GET m3/orders -> 200",
+    "GET m3/orders -> 401",
+    "GET m3/orders -> 500",
+    "GET m4/contracts -> 200",
+    "GET m4/contracts -> 401",
+    "GET m4/settlements -> 200",
+    "POST common/auth/login -> 200",
+    "POST m2/availability -> 201",
+    "POST m2/reservations -> 201",
+    "POST m2/reservations/preview -> 200",
+    "POST m3/orders/Oa2868cbae3504dbb9337/check-in -> 200",
+    "POST m3/orders/Oa2868cbae3504dbb9337/code -> 200"
+  ]
+}
