@@ -45,7 +45,7 @@ public class M2Configuration {
                                            QuoteService quote, TimeResourceService timeResource,
                                            WorkOrderFacade workOrder, JdbcM2Store store) {
         return new DispatchService(platform, ranker, quote, timeResource, workOrder,
-                store::saveAssignment, key -> {}, store);
+                v -> {}, key -> {}, store);
     }
 
     @Bean

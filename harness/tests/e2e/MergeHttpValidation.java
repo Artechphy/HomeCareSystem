@@ -133,6 +133,9 @@ public final class MergeHttpValidation {
                 String reservation = response.path("reservationId").asText();
                 check("MATCHED".equals(response.path("status").asText()), "E1 matched");
                 String assignment = db.queryForObject("select assignment_id from m2_assignment where order_id=?", String.class, order);
+                check(count("select count(*) from m2_assignment where assignment_id=? and score > 0", assignment)==1, "E1 persisted RFL score > 0");
+                call("DELETE", "/api/m2/availability/MERGE-AV1", w1, null, false, 409, 12003);
+                check(count("select count(*) from m2_availability where availability_id='MERGE-AV1'")==1, "E1 occupied availability cannot be withdrawn");
                 check(count("select count(*) from m3_work_order where order_id=? and visit_id=?", order, assignment)==1, "E1 assignmentId equals visitId");
                 check(count("select count(*) from m2_time_window_slot where visit_id=? and status='LOCKED'", assignment)==2, "E1 dual locks");
                 check(order.equals(post("/api/m2/reservations", elder, e1).path("orderId").asText()), "E1 repeat returns same order");
@@ -156,6 +159,8 @@ public final class MergeHttpValidation {
                 context.getBean(OnceBillingScheduler.class).scan();
                 context.getBean(OnceBillingScheduler.class).scan();
                 check(count("select count(*) from m2_once_settlement where order_id=? and amount=86.67", order)==1, "E1 one settlement 86.67 after repeat scan");
+                check(count("select count(*) from m2_assignment where assignment_id=? and status='FINISHED'", assignment)==1, "E1 assignment marked FINISHED");
+                check(count("select count(*) from m2_reservation where reservation_id=? and status='FINISHED'", reservation)==1, "E1 reservation marked FINISHED");
                 check(count("select count(*) from m3_work_order where source_id=?",reservation)==1, "E1 one order after repeat request");
 
                 check(count("select count(*) from m4_period_settlement")==0 && count("select count(*) from m3_work_order where status='COMPLETED'")==1,"E1 completed without contract payroll");
@@ -187,32 +192,42 @@ public final class MergeHttpValidation {
                 String oldWorker=e4.path("workerId").asText().equals("U-WORKER-01")?w1:w2;
                 String oldPath="/api/m3/orders/"+oldOrder;
                 String oldCode=post(oldPath+"/code",elder,null).path("code").asText();
-                var replacement=post("/api/m2/assignments/"+oldAssignment+"/return",oldWorker,Map.of("reason","acceptance"));
-                check(!oldAssignment.equals(replacement.path("assignmentId").asText()) && !replacement.path("assignmentId").asText().isBlank(),"E4 new assignment");
+                var returned=post("/api/m2/assignments/"+oldAssignment+"/return",oldWorker,Map.of("reason","acceptance"));
+                check(oldAssignment.equals(returned.path("assignmentId").asText())
+                        && "RETURNED".equals(returned.path("status").asText())
+                        && e4.path("workerId").asText().equals(returned.path("workerId").asText())
+                        && "acceptance".equals(returned.path("endReason").asText()),
+                        "E4 return response returns original RETURNED assignment without leaking new worker");
                 check(count("select count(*) from m2_time_window_slot where visit_id=? and status='RELEASED'",oldAssignment)==2,"E4 two locks released");
-                check(count("select count(*) from m2_assignment where assignment_id=? and status='RETURNED'",oldAssignment)==1,"E4 old assignment returned");
-                String newAssignment = replacement.path("assignmentId").asText();
+                check(count("select count(*) from m2_assignment where assignment_id=? and status='RETURNED' and end_reason='acceptance'",oldAssignment)==1,"E4 old assignment returned with reason");
+                String reservationId = e4.path("reservationId").asText();
+                String newAssignment = db.queryForObject("select assignment_id from m2_assignment where reservation_id=? and status='ACTIVE'",String.class,reservationId);
+                String newWorkerId = db.queryForObject("select worker_id from m2_assignment where assignment_id=?",String.class,newAssignment);
+                String newOrderId = db.queryForObject("select order_id from m2_assignment where assignment_id=?",String.class,newAssignment);
+                check(!oldAssignment.equals(newAssignment) && !newAssignment.isBlank(),"E4 new assignment");
                 check(count("select count(*) from m2_time_window_slot where visit_id=? and status='LOCKED'",newAssignment)==2,"E4 replacement has two locks");
-                check(!e4.path("workerId").asText().equals(replacement.path("workerId").asText()),"E4 replacement worker differs");
+                check(!e4.path("workerId").asText().equals(newWorkerId),"E4 replacement worker differs");
                 call("POST",oldPath+"/check-in",oldWorker,Map.of("code",oldCode),false,409,13007);
                 check(count("select count(*) from m3_work_order where order_id=? and status='CANCELLED'",oldOrder)==1,"E4 old order cancelled");
-                check(count("select count(*) from m3_work_order where source_id=? and status<>'CANCELLED'",e4.path("reservationId").asText())==1,"E4 exactly one valid order");
+                check(count("select count(*) from m3_work_order where source_id=? and status<>'CANCELLED'",reservationId)==1,"E4 exactly one valid order");
                 var newWorker=oldWorker.equals(w1)?w2:w1;
-                var newPath="/api/m3/orders/"+replacement.get("orderId").asText();
+                var newPath="/api/m3/orders/"+newOrderId;
                 post(newPath+"/check-in",newWorker,Map.of("code",post(newPath+"/code",elder,null).get("code").asText()));
                 var late=raw("POST","/api/m2/assignments/"+newAssignment+"/return",newWorker,Map.of("reason","late"));
                 check(count("select count(*) from m3_work_order where visit_id=? and status='IN_SERVICE'",newAssignment)==1,"in service cannot return");
                 var solo=second.plusDays(2);
                 availability(w1,"AV-SOLO",solo);
                 var one=post(R,elder,request(solo,"SOLO",false));
-                var back=post("/api/m2/assignments/"+assignmentOf(one)+"/return",w1,Map.of("reason","solo"));
+                String soloAssignment = assignmentOf(one);
+                var back=post("/api/m2/assignments/"+soloAssignment+"/return",w1,Map.of("reason","solo"));
                 var waiting=count("select count(*) from m2_reservation where reservation_id=? and status='NO_CANDIDATE'",one.get("reservationId").asText());
                 System.out.println("solo return: HTTP data.status="+back.path("status")+" assignment="+back.path("assignmentId")+" NO_CANDIDATE rows="+waiting);
                 check(waiting==1 && count("select count(*) from m2_time_window_slot where service_date=? and status='LOCKED'",solo)==0,"no replacement leaves no locks");
                 competeReturn(elder,w1,w2,second.plusDays(1));
                 System.out.println("late return: "+late.get("_http")+"/"+late.get("code"));
                 check(late.get("_http").asInt()==409 && late.get("code").asInt()==12007,"late return must be 409/12007");
-                check(!back.path("status").asText().equals("ACTIVE"),"no active assignment when nobody available");
+                check("RETURNED".equals(back.path("status").asText()) && soloAssignment.equals(back.path("assignmentId").asText()),
+                        "solo return reports original RETURNED assignment");
                 System.out.println("SCENARIO E4 PASS");
             }
         }
@@ -256,7 +271,7 @@ public final class MergeHttpValidation {
     static void contracts(String mode,String e,String other,String w,String outsider,String admin) throws Exception {
         CLOCK.set(JAN.minusDays(4),9);
         for(int d:new int[]{4,11,18,25}) availability(w,"AV-JAN-"+d,JAN.withDayOfMonth(d));
-        if(mode.equals("E3")) { conflicts(e,w); return; }
+        if(mode.equals("E3")) { conflicts(e,other,w); return; }
         var j=propose(e,mode,JAN,JAN.plusDays(30),9);
         var id=j.get("contractId").asText();
         tally(id,0,0,0);
@@ -277,7 +292,7 @@ public final class MergeHttpValidation {
         }
         boolean dispute=mode.equals("E6");
         var first=visit(id,4,e,w,dispute);
-        if(mode.equals("E5")) { amendments(id,first,e,other,w); return; }
+        if(mode.equals("E5")) { amendments(id,first,e,other,w,admin); return; }
         for(int day:new int[]{11,18,25}) visit(id,day,e,w,false);
         CLOCK.set(JAN.plusMonths(1),8);
         var close=C+"/"+id+"/close-month";
@@ -315,7 +330,7 @@ public final class MergeHttpValidation {
         check(count("select count(*) from m4_period_settlement")==1,"unique monthly bill");
         check(count("select count(*) from m3_fulfillment_record f join m3_work_order o using(order_id) where o.source_id=? and o.status='COMPLETED' and f.actual_minutes=120 and f.confirmed_at is not null",id)==4,"four real fulfillment records");
     }
-    static void amendments(String id,String first,String e,String other,String w) throws Exception {
+    static void amendments(String id,String first,String e,String other,String w,String admin) throws Exception {
         var url=C+"/"+id+"/changes";
         for(String kind:new String[]{"PAUSE","RESUME"}){
             var day=JAN.withDayOfMonth(kind.equals("PAUSE")?5:6);
@@ -346,14 +361,29 @@ public final class MergeHttpValidation {
         var leave=post(url,e,Map.of("kind","LEAVE","effectiveDate","2027-01-25","reason","请假"));
         post(decision(leave),w,YES);
         tally(id,3,6,3);
+        // 15:00–17:00 → 14:00–16:00 重叠挪移预览（1 月 18 日 13:00–15:00 有第三方合同 BLOCK，应精确报 1 月 18 日冲突而非 1 月 11 日误报）
+        var shiftPreviewChange=post(url,e,Map.of("kind","AMEND","effectiveDate","2027-01-11","reason","重叠挪时试算","terms",terms(14)));
+        var shiftPreview=call("GET",M+"changes/"+shiftPreviewChange.get("changeId").asText()+"/preview",e,null,true);
+        check(shiftPreview.path("conflicts").size()==1
+                && "2027-01-18".equals(shiftPreview.at("/conflicts/0/serviceDate").asText()),
+                "overlapping shift preview reports only third-party conflict on 2027-01-18");
+        post(decision(shiftPreviewChange),w,Map.of("approved",false));
         var next=post(url,e,Map.of("kind","AMEND","effectiveDate","2027-01-11","reason","再次改时","terms",terms(11)));
+        var nextPreview=call("GET",M+"changes/"+next.get("changeId").asText()+"/preview",e,null,true);
+        check(nextPreview.path("windows").size()==2, "amend preview excludes accepted leave date");
         post(decision(next),w,YES);
         check(count("select count(*) from m4_change where contract_id=? and kind='LEAVE' and status='ACCEPTED'",id)==1,"accepted leave history retained");
         int restored=count("select count(*) from m3_work_order where source_id=? and service_date='2027-01-25' and status<>'CANCELLED'",id);
-        leaveRescheduled=restored>0;
-        System.out.println("OBSERVATION: active orders on accepted leave date after amend="+restored);
+        check(restored==0, "accepted leave date not rescheduled by amend");
+        tally(id,3,6,3);
+        // 验证改约后月结 computeDifferences 不会因 CANCELLED 行吞掉 1 月 11/18 日的活发生项
+        CLOCK.set(JAN.plusMonths(1),8);
+        var closed=post(C+"/"+id+"/close-month",admin,Map.of("periodStart",JAN.toString()));
+        var diffs=closed.path("differences").toString();
+        check(diffs.contains("\"LEAVE\"") && diffs.contains("\"ABSENT\"") && diffs.contains("2027-01-11") && diffs.contains("2027-01-18"),
+                "post-amend payroll inspects live occurrences without being shadowed by cancelled rows");
     }
-    static void conflicts(String e,String w) throws Exception {
+    static void conflicts(String e,String other,String w) throws Exception {
         check(post(R,e,request(JAN.withDayOfMonth(25),"FIRST",true)).path("status").asText().equals("MATCHED"),"last Monday occupied");
         var j=propose(e,"CONFLICT",JAN,JAN.plusDays(30),9);
         var error=call("POST",decision(j),w,YES,false,409,14003);
@@ -362,13 +392,26 @@ public final class MergeHttpValidation {
         check(count("select count(*) from m4_confirmation where actor_id<>'SYSTEM'")==1,"second vote rolled back");
         var reverse=propose(e,"REVERSE",JAN,JAN.withDayOfMonth(18),9);
         post(decision(reverse),w,YES);
+        // 老人自身时段冲突 -> 409/12003；相邻 11:00 -> MATCHED
         for(String start:new String[]{"09:00","10:59","11:00"}){
-            var input=new java.util.HashMap<>(request(JAN.withDayOfMonth(4),"REV"+start.replace(":",""),false));
+            var input=new java.util.HashMap<>(request(JAN.withDayOfMonth(4),"REV-E-"+start.replace(":",""),false));
             input.put("startTime",start);
             input.put("endTime",LocalTime.parse(start).plusHours(1).toString());
-            var state=post(R,e,input).get("status").asText();
-            check(state.equals(start.equals("11:00")?"MATCHED":"NO_CANDIDATE"),"reverse "+start+" "+state);
+            if (start.equals("11:00")) {
+                check("MATCHED".equals(post(R,e,input).get("status").asText()),"reverse elder adjacent 11:00 MATCHED");
+            } else {
+                call("POST",R,e,input,false,409,12003);
+            }
         }
+        // 仅劳务被合同占用（另一老人 Elder2 发起）-> NO_CANDIDATE；相邻 11:00 -> MATCHED
+        for(String start:new String[]{"09:00","10:59","11:00"}){
+            var input=new java.util.HashMap<>(request(JAN.withDayOfMonth(11),"REV-W-"+start.replace(":",""),false));
+            input.put("startTime",start);
+            input.put("endTime",LocalTime.parse(start).plusHours(1).toString());
+            var state=post(R,other,input).get("status").asText();
+            check(state.equals(start.equals("11:00")?"MATCHED":"NO_CANDIDATE"),"reverse worker-only "+start+" "+state);
+        }
+        // 并发双轨抢窗 #1：同老人 + 同劳务（胜方一单两锁，败方合同 14003 或临时 12003，禁止 500）
         var date=JAN.plusMonths(1);
         availability(w,"AV-RACE",date);
         var race=propose(e,"RACE",date,date,9);
@@ -381,11 +424,30 @@ public final class MergeHttpValidation {
             var state=temporary.at("/data/status").asText();
             var locked=count("select count(*) from m2_time_window_slot where service_date=? and status='LOCKED'",date);
             var created=count("select count(*) from m3_work_order where service_date=?",date);
-            System.out.println("race: temporary="+temporary.get("code")+" contract="+resp.get("code")+" locks="+locked+" orders="+created);
+            System.out.println("race(same-elder): temporary="+temporary.get("_http")+"/"+temporary.get("code")+"("+state+") contract="+resp.get("_http")+"/"+resp.get("code")+" locks="+locked+" orders="+created);
             check(locked==2 && created==1,"single race winner, two locks");
-            check((state.equals("MATCHED") && resp.get("code").asInt()==14003) ||
-                (state.equals("NO_CANDIDATE") && resp.get("code").asInt()==0),"cross-track concurrent winner "+state+" / "+resp.get("code"));
-
+            check((state.equals("MATCHED") && resp.get("_http").asInt()==409 && resp.get("code").asInt()==14003) ||
+                (temporary.get("_http").asInt()==409 && temporary.get("code").asInt()==12003 && resp.get("code").asInt()==0),
+                "cross-track same-elder concurrent winner");
+        }
+        // 并发双轨抢窗 #2：不同老人竞争同一劳务（验证保存点回滚，败方合同 14003 或临时 NO_CANDIDATE，禁止 500）
+        var date2=date.plusWeeks(1);
+        availability(w,"AV-RACE-2",date2);
+        var race2=propose(e,"RACE-2",date2,date2,9);
+        var barrier2=new java.util.concurrent.CyclicBarrier(2);
+        try(var pool=java.util.concurrent.Executors.newFixedThreadPool(2)){
+            var a=pool.submit(()->{barrier2.await();return raw("POST",R,other,request(date2,"CONCURRENT-W",true));});
+            var b=pool.submit(()->{barrier2.await();return raw("POST",decision(race2),w,YES);});
+            var resp=b.get();
+            var temporary=a.get();
+            var state=temporary.at("/data/status").asText();
+            var locked=count("select count(*) from m2_time_window_slot where service_date=? and status='LOCKED'",date2);
+            var created=count("select count(*) from m3_work_order where service_date=?",date2);
+            System.out.println("race(same-worker): temporary="+temporary.get("_http")+"/"+temporary.get("code")+"("+state+") contract="+resp.get("_http")+"/"+resp.get("code")+" locks="+locked+" orders="+created);
+            check(locked==2 && created==1,"single worker race winner, two locks");
+            check((state.equals("MATCHED") && resp.get("_http").asInt()==409 && resp.get("code").asInt()==14003) ||
+                (state.equals("NO_CANDIDATE") && resp.get("code").asInt()==0),
+                "cross-track same-worker concurrent winner");
         }
     }
 

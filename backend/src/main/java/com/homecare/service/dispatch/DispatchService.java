@@ -69,20 +69,36 @@ public class DispatchService {
      */
     public SubmitResult reserve(String elderId, String requestId, Window window,
                                 Map<String, Integer> minutes, String note) {
+        return reserve(elderId, requestId, window, minutes, null, note);
+    }
+
+    /**
+     * 带客户端预览时薪的提交重载：核对报价是否变化，变价抛 12006；
+     * 若为同键重放，则优先与原预约快照比对。
+     */
+    public SubmitResult reserve(String elderId, String requestId, Window window,
+                                Map<String, Integer> minutes, Map<String, BigDecimal> expectedRates, String note) {
         platform.requireUserWithRole(elderId, RoleCode.ELDER);
         QuoteService.Quote quote = quoteService.quote(window, minutes);
 
         Optional<ReservationRecord> previous = store.findByRequest(elderId, requestId);
         if (previous.isPresent()) {
             ReservationRecord old = previous.get();
-            if (old.window().equals(window) && samePayload(old, quote, note)) {
+            boolean ratesMatch = expectedRates == null
+                    ? sameRates(old.rates(), quoteRates(quote))
+                    : sameRates(old.rates(), expectedRates);
+            if (old.window().equals(window) && Objects.equals(old.note(), note)
+                    && old.minutes().equals(minutes) && ratesMatch) {
                 return toResult(old);
             }
             throw new M2Exception(12006);
         }
 
-        Map<String, BigDecimal> rates = new LinkedHashMap<>();
-        for (QuoteService.ServiceLine l : quote.lines()) rates.put(l.serviceId(), l.hourlyRate());
+        Map<String, BigDecimal> rates = quoteRates(quote);
+        if (expectedRates != null && !sameRates(rates, expectedRates)) {
+            throw new M2Exception(12006);
+        }
+
         store.prepareIds();
         ReservationRecord r = new ReservationRecord(Ids.reservation(), elderId, requestId,
                 window, minutes, rates, note);
@@ -92,9 +108,11 @@ public class DispatchService {
         return toResult(r);
     }
 
-    /** 对一条预约执行派单：按排名逐个尝试占用 + 建单。 */
+    /** 对一条预约执行派单：老人自冲突抛 12003；否则按排名在候选保存点内逐个尝试占用 + 建单。 */
     private void dispatch(ReservationRecord r) {
-        // 老人自身冲突 → 整笔失败，保留 NO_CANDIDATE
+        if (timeResource.hasOverlap(r.elderId(), r.window())) {
+            throw new M2ConflictException(List.of(r.window().serviceDate()), "ELDER");
+        }
         List<String> serviceIds = new ArrayList<>(r.minutes().keySet());
         List<CandidateRanker.Ranked> candidates = ranker.rank(
                 r.elderId(), serviceIds, r.window(), r.returnedWorkers());
@@ -108,19 +126,33 @@ public class DispatchService {
         for (CandidateRanker.Ranked c : candidates) {
             String assignmentId = Ids.assignment();
             Visit v = r.visit(assignmentId, c.workerId());
-            // 保存点语义：先校验这批占用，冲突则换下一候选，不影响已写入数据
-            if (!timeResource.check(List.of(v)).isEmpty()) continue;
-            try {
-                timeResource.lockAll(List.of(v));
-            } catch (M2Exception e) {
-                continue; // 占用阶段冲突（23P01）回滚到候选保存点，试下一人
+            if (!timeResource.check(List.of(v)).isEmpty()) {
+                if (timeResource.hasOverlap(r.elderId(), r.window())) {
+                    throw new M2ConflictException(List.of(r.window().serviceDate()), "ELDER");
+                }
+                continue;
             }
-            assignmentSink.accept(v); // 指派落库，供 M3 通过 ReservationFacade.assignment 回查
-            Order order = workOrder.create(v); // 建单异常由上层整笔回滚
-            r.setActive(assignmentId, c.workerId());
-            store.setActiveOrder(assignmentId, order.orderId());
-            store.save(r);
-            return;
+            try {
+                Order order = store.runInSavepoint(() -> {
+                    timeResource.lockAll(List.of(v));
+                    store.saveAssignment(v, c.score(), c.reason());
+                    assignmentSink.accept(v); // 内存替身回查钩子；真实实现已由 store.saveAssignment 落库
+                    Order created = workOrder.create(v);
+                    store.setActiveOrder(assignmentId, created.orderId());
+                    return created;
+                });
+                r.setActive(assignmentId, c.workerId());
+                store.save(r);
+                return;
+            } catch (M2Exception e) {
+                if (e.code() != 12003) throw e;
+                boolean elderConflict = (e instanceof M2ConflictException ce && "ELDER".equals(ce.conflictOwnerRole()))
+                        || timeResource.hasOverlap(r.elderId(), r.window());
+                if (elderConflict) {
+                    throw new M2ConflictException(List.of(r.window().serviceDate()), "ELDER");
+                }
+                // 仅劳务占用竞争冲突（已回滚到候选保存点），尝试下一候选
+            }
         }
         r.status("NO_CANDIDATE");
         store.save(r);
@@ -131,21 +163,24 @@ public class DispatchService {
         return new SubmitResult(r, r.activeAssignmentId(), oid, r.workerId());
     }
 
-    private boolean samePayload(ReservationRecord r, QuoteService.Quote q, String note) {
-        if (!Objects.equals(r.note(), note)) return false;
-        if (r.minutes().size() != q.lines().size()) return false;
-        Map<String, BigDecimal> qRates = new LinkedHashMap<>();
-        Map<String, Integer> qMinutes = new LinkedHashMap<>();
-        for (QuoteService.ServiceLine l : q.lines()) {
-            qRates.put(l.serviceId(), l.hourlyRate());
-            qMinutes.put(l.serviceId(), l.minutes());
+    private static Map<String, BigDecimal> quoteRates(QuoteService.Quote q) {
+        Map<String, BigDecimal> rates = new LinkedHashMap<>();
+        for (QuoteService.ServiceLine l : q.lines()) rates.put(l.serviceId(), l.hourlyRate());
+        return rates;
+    }
+
+    private static boolean sameRates(Map<String, BigDecimal> a, Map<String, BigDecimal> b) {
+        if (a.size() != b.size()) return false;
+        for (Map.Entry<String, BigDecimal> e : a.entrySet()) {
+            BigDecimal other = b.get(e.getKey());
+            if (other == null || e.getValue() == null || e.getValue().compareTo(other) != 0) return false;
         }
-        return qRates.equals(r.rates()) && qMinutes.equals(r.minutes());
+        return true;
     }
 
     /** 无人预约时，老人在原时间重试。 */
     public SubmitResult retry(String elderId, String reservationId) {
-        ReservationRecord r = store.find(reservationId).orElseThrow(() -> new M2Exception(12002));
+        ReservationRecord r = store.lockReservation(reservationId).orElseThrow(() -> new M2Exception(12002));
         if (!r.elderId().equals(elderId)) throw new M2Exception(12003);
         if (!"NO_CANDIDATE".equals(r.status())) throw new M2Exception(12007);
         r.status("PENDING_MATCH");
@@ -156,13 +191,15 @@ public class DispatchService {
 
     /** 老人取消未开工预约：释放当前占用与工单。 */
     public ReservationRecord cancel(String elderId, String reservationId, String reason) {
-        ReservationRecord r = store.find(reservationId).orElseThrow(() -> new M2Exception(12002));
+        ReservationRecord r = store.lockReservation(reservationId).orElseThrow(() -> new M2Exception(12002));
         if (!r.elderId().equals(elderId)) throw new M2Exception(12003);
+        if ("CANCELLED".equals(r.status()) || "FINISHED".equals(r.status())) throw new M2Exception(12007);
         if ("MATCHED".equals(r.status()) && r.activeAssignmentId() != null) {
             String aid = r.activeAssignmentId();
+            store.lockAssignment(aid);
             workOrder.cancel(new Key(Source.RESERVATION, aid), reason);
             releaseBoth(new Key(Source.RESERVATION, aid));
-            store.removeActiveOrder(aid, "CANCELLED");
+            store.removeActiveOrder(aid, "CANCELLED", reason);
             r.clearActive();
         }
         r.status("CANCELLED");
@@ -175,17 +212,18 @@ public class DispatchService {
      * 已签到（工单非 PENDING_VISIT）拒绝，返回 12007。
      */
     public SubmitResult giveBack(String workerId, String assignmentId, String reason) {
+        store.lockAssignment(assignmentId);
         String orderId = store.activeOrderId(assignmentId);
         if (orderId == null) throw new M2Exception(12002);
         Order order = workOrder.byOrderId(orderId).orElseThrow(() -> new M2Exception(12002));
         if (order.status() != State.PENDING_VISIT) throw new M2Exception(12007);
         String reservationId = order.visit().sourceId();
-        ReservationRecord r = store.find(reservationId).orElseThrow(() -> new M2Exception(12002));
+        ReservationRecord r = store.lockReservation(reservationId).orElseThrow(() -> new M2Exception(12002));
         if (!workerId.equals(r.workerId())) throw new M2Exception(12003);
 
         workOrder.cancel(new Key(Source.RESERVATION, assignmentId), reason);
         releaseBoth(new Key(Source.RESERVATION, assignmentId));
-        store.removeActiveOrder(assignmentId, "RETURNED");
+        store.removeActiveOrder(assignmentId, "RETURNED", reason);
         r.clearActive();
         r.markReturned(workerId);
         store.save(r);

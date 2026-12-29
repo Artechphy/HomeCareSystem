@@ -66,6 +66,9 @@ public interface AssignmentMapper extends BaseMapper<AssignmentEntity> {
               UNION ALL
               SELECT CAST(substring(settlement_id FROM 3) AS bigint)
                 FROM m2_once_settlement WHERE settlement_id ~ '^B-[0-9]+$'
+              UNION ALL
+              SELECT CAST(substring(availability_id FROM 4) AS bigint)
+                FROM m2_availability WHERE availability_id ~ '^AV-[0-9]+$'
             ) t
             """)
     Long selectMaxIdSequence();

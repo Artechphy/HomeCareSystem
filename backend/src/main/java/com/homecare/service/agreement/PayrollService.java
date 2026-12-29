@@ -292,18 +292,28 @@ public class PayrollService {
 
     // ------------------------------------------------------------------ 约定额与差异
 
-    /** 月初适用约定额；月初没有版本时取该月首个适用版本；整月无版本时退到最近一次生效版本。 */
+    /** 月初适用约定额（同日替换时优先 EFFECTIVE 及更高版本）；月初没有版本时取该月首个适用版本；整月无版本时退到最近一次生效版本。 */
     BigDecimal computeBaseAmount(M4ServiceContractEntity contract, LocalDate periodStart, LocalDate periodEnd) {
         List<M4RecurringPlanEntity> applicable = applicablePlans(contract.contractId, periodStart, periodEnd);
         if (applicable.isEmpty()) {
             throw M4Error.INVALID_TERMS.exception("该月没有适用的条款版本");
         }
+        M4RecurringPlanEntity coveringStart = null;
         for (M4RecurringPlanEntity plan : applicable) {
             if (!periodStart.isBefore(plan.effectiveFrom) && periodStart.isBefore(plan.effectiveTo)) {
-                return Money.stored(plan.monthlySalary);
+                if (coveringStart == null || isPreferredPlan(plan, coveringStart)) {
+                    coveringStart = plan;
+                }
             }
         }
-        applicable.sort((left, right) -> left.effectiveFrom.compareTo(right.effectiveFrom));
+        if (coveringStart != null) {
+            return Money.stored(coveringStart.monthlySalary);
+        }
+        applicable.sort((left, right) -> {
+            int cmp = left.effectiveFrom.compareTo(right.effectiveFrom);
+            if (cmp != 0) return cmp;
+            return isPreferredPlan(left, right) ? -1 : 1;
+        });
         for (M4RecurringPlanEntity plan : applicable) {
             if (!plan.effectiveFrom.isBefore(periodStart) && plan.effectiveFrom.isBefore(periodEnd)) {
                 return Money.stored(plan.monthlySalary);
@@ -312,7 +322,8 @@ public class PayrollService {
         M4RecurringPlanEntity latestBefore = null;
         for (M4RecurringPlanEntity plan : applicable) {
             if (plan.effectiveFrom.isBefore(periodStart)
-                    && (latestBefore == null || plan.effectiveFrom.isAfter(latestBefore.effectiveFrom))) {
+                    && (latestBefore == null || plan.effectiveFrom.isAfter(latestBefore.effectiveFrom)
+                    || (plan.effectiveFrom.equals(latestBefore.effectiveFrom) && isPreferredPlan(plan, latestBefore)))) {
                 latestBefore = plan;
             }
         }
@@ -320,6 +331,17 @@ public class PayrollService {
             return Money.stored(latestBefore.monthlySalary);
         }
         throw M4Error.INVALID_TERMS.exception("该月没有适用的条款版本");
+    }
+
+    private static boolean isPreferredPlan(M4RecurringPlanEntity candidate, M4RecurringPlanEntity current) {
+        boolean candEffective = "EFFECTIVE".equals(candidate.status);
+        boolean currEffective = "EFFECTIVE".equals(current.status);
+        if (candEffective != currEffective) {
+            return candEffective;
+        }
+        int candVer = candidate.versionNo == null ? 0 : candidate.versionNo;
+        int currVer = current.versionNo == null ? 0 : current.versionNo;
+        return candVer > currVer;
     }
 
     /** 与该自然月有交集的已生效/被替代条款版本（PROPOSED/REJECTED 不计）。 */
@@ -371,10 +393,17 @@ public class PayrollService {
                     "月内条款版本或月薪发生变更，固定月薪需人工核对"));
         }
 
-        // 3) 月内已批准的暂停、恢复、请假、提前解除
-        Map<LocalDate, M4OccurrenceEntity> monthOccurrences = occurrences
-                .selectBetween(contract.contractId, periodStart, periodEnd).stream()
-                .collect(Collectors.toMap(row -> row.serviceDate, row -> row, (left, right) -> left));
+        // 3) 月内已批准的暂停、恢复、请假、提前解除（按日期分别保留活发生项与已取消项，避免旧 CANCELLED 覆盖活行）
+        List<M4OccurrenceEntity> allMonthOccurrences = occurrences.selectBetween(contract.contractId, periodStart, periodEnd);
+        Map<LocalDate, M4OccurrenceEntity> cancelledByDate = new java.util.LinkedHashMap<>();
+        List<M4OccurrenceEntity> liveOccurrences = new ArrayList<>();
+        for (M4OccurrenceEntity row : allMonthOccurrences) {
+            if ("CANCELLED".equals(row.status)) {
+                cancelledByDate.putIfAbsent(row.serviceDate, row);
+            } else {
+                liveOccurrences.add(row);
+            }
+        }
         for (M4ChangeEntity change : changes.selectAcceptedBetween(contract.contractId, periodStart, periodEnd)) {
             switch (change.kind) {
                 case "PAUSE" -> deltas.add(new M4Views.DeltaView("PAUSE", change.effectiveDate, null,
@@ -382,7 +411,7 @@ public class PayrollService {
                 case "RESUME" -> deltas.add(new M4Views.DeltaView("RESUME", change.effectiveDate, null,
                         "当月恢复服务，需按实际履约核对"));
                 case "LEAVE" -> {
-                    M4OccurrenceEntity cancelled = monthOccurrences.get(change.effectiveDate);
+                    M4OccurrenceEntity cancelled = cancelledByDate.get(change.effectiveDate);
                     deltas.add(new M4Views.DeltaView("LEAVE", change.effectiveDate,
                             cancelled == null ? null : cancelled.orderId, "已批准请假，当日服务取消"));
                 }
@@ -392,16 +421,11 @@ public class PayrollService {
             }
         }
 
-        // 4) 逐个应执行发生项对照 M3 履约凭证（已取消的不参与；整月无发生项单独列入差异）
-        int liveCount = 0;
-        for (M4OccurrenceEntity occurrence : monthOccurrences.values()) {
-            if ("CANCELLED".equals(occurrence.status)) {
-                continue;
-            }
-            liveCount++;
+        // 4) 逐个应执行发生项对照 M3 履约凭证（仅扫描非 CANCELLED 活发生项；整月无发生项单独列入差异）
+        for (M4OccurrenceEntity occurrence : liveOccurrences) {
             inspectOccurrence(occurrence, deltas);
         }
-        if (liveCount == 0) {
+        if (liveOccurrences.isEmpty()) {
             deltas.add(new M4Views.DeltaView("NO_OCCURRENCE", periodStart, null,
                     "该月没有应履约发生项（整月暂停、跳过整月或无可执行日期），固定月薪需人工核对"));
         }

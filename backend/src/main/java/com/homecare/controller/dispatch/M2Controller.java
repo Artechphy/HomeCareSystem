@@ -1,6 +1,7 @@
 package com.homecare.controller.dispatch;
 
 import com.homecare.common.api.ApiResponse;
+import com.homecare.common.api.BusinessException;
 import com.homecare.common.api.PageResult;
 import com.homecare.auth.*;
 import com.homecare.contract.M1PlatformFacade;
@@ -74,10 +75,14 @@ public class M2Controller {
     @RequireActiveUser
     @PostMapping("/availability")
     @ResponseStatus(HttpStatus.CREATED)
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ApiResponse<AvailabilityDto> publish(@RequestBody @Valid AvailabilityInput input) {
         String workerId = currentUserId();
         requireRole(workerId, RoleCode.WORKER);
+        if (platform.listWorkerSkillIds(workerId).isEmpty()) {
+            throw new M2Exception(12001);
+        }
+        store.prepareIds();
         String availabilityId = (input.availabilityId() == null || input.availabilityId().isBlank())
                 ? com.homecare.domain.dispatch.Ids.assignment().replace("A-", "AV-")
                 : input.availabilityId();
@@ -89,16 +94,16 @@ public class M2Controller {
     @RequireRole(RoleCode.WORKER)
     @RequireActiveUser
     @DeleteMapping("/availability/{availabilityId}")
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ApiResponse<AvailabilityDto> withdraw(@PathVariable String availabilityId) {
         String workerId = currentUserId();
-        // 归属校验：只可撤回自己的时段
-        var target = timeResource.listAvailability(workerId, null).stream()
-                .filter(a -> a.availabilityId().equals(availabilityId)).findFirst()
-                .orElseThrow(() -> new M2Exception(12003));
-        // 覆盖中的有效任务存在则拒绝（T11）：查 m2_time_window_slot 中该劳务当日 LOCKED 占用
-        boolean occupied = timeResource.slots(workerId, target.serviceDate()).stream().anyMatch(s ->
-                !s.startTime().isAfter(target.startTime()) && !s.endTime().isBefore(target.endTime()));
+        // 先锁对应可用时段行并核验归属
+        var locked = store.lockAvailability(availabilityId);
+        if (locked == null) throw new M2Exception(12002);
+        if (!workerId.equals(locked.workerId)) throw new M2Exception(12003);
+        // 覆盖中的有效任务存在则拒绝（T11）：任一 LOCKED 占用与该可用时段存在时间重叠即禁止撤回
+        boolean occupied = timeResource.slots(workerId, locked.serviceDate).stream().anyMatch(s ->
+                s.startTime().isBefore(locked.endTime) && locked.startTime.isBefore(s.endTime()));
         if (occupied) throw new M2Exception(12003);
         var a = timeResource.withdraw(availabilityId, av -> false);
         return ApiResponse.ok(availabilityDto(a));
@@ -142,11 +147,12 @@ public class M2Controller {
     @RequireActiveUser
     @PostMapping("/reservations")
     @ResponseStatus(HttpStatus.CREATED)
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ApiResponse<ReservationDto> reserve(@RequestBody @Valid SubmitInput input) {
         String elderId = currentUserId();
         Window window = window(input.serviceDate(), input.startTime(), input.endTime());
-        var result = dispatch.reserve(elderId, input.requestId(), window, toMinutesQuoted(input.items()), input.note());
+        var result = dispatch.reserve(elderId, input.requestId(), window,
+                toMinutesQuoted(input.items()), toRatesQuoted(input.items()), input.note());
         return ApiResponse.ok(reservationDto(result.reservation(), result.assignmentId(), result.orderId()));
     }
 
@@ -180,14 +186,14 @@ public class M2Controller {
         dispatch.find(reservationId);
         var rows = store.assignmentsOf(reservationId).stream()
                 .map(a -> new AssignmentDto(a.assignmentId, a.workerId, reservationId,
-                        a.score, a.status, a.orderId, a.endReason)).toList();
+                        a.score, a.reason, a.status, a.orderId, a.endReason)).toList();
         return ApiResponse.ok(rows);
     }
 
     @RequireRole(RoleCode.ELDER)
     @RequireActiveUser
     @PostMapping("/reservations/{reservationId}/retry")
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ApiResponse<ReservationDto> retry(@PathVariable String reservationId) {
         var result = dispatch.retry(currentUserId(), reservationId);
         return ApiResponse.ok(reservationDto(result.reservation(), result.assignmentId(), result.orderId()));
@@ -196,23 +202,37 @@ public class M2Controller {
     @RequireRole(RoleCode.ELDER)
     @RequireActiveUser
     @PostMapping("/reservations/{reservationId}/cancel")
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ApiResponse<ReservationDto> cancel(@PathVariable String reservationId,
                                               @RequestBody @Valid ReasonInput input) {
-        var r = dispatch.cancel(currentUserId(), reservationId, input.reason());
-        return ApiResponse.ok(reservationDto(r, r.activeAssignmentId(), null));
+        try {
+            var r = dispatch.cancel(currentUserId(), reservationId, input.reason());
+            return ApiResponse.ok(reservationDto(r, r.activeAssignmentId(), null));
+        } catch (BusinessException ex) {
+            if (ex.code() == 13007) throw new M2Exception(12007);
+            throw ex;
+        }
     }
 
     @RequireRole(RoleCode.WORKER)
     @RequireActiveUser
     @PostMapping("/assignments/{assignmentId}/return")
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ApiResponse<AssignmentDto> giveBack(@PathVariable String assignmentId,
                                                @RequestBody @Valid ReasonInput input) {
         String workerId = currentUserId();
-        var result = dispatch.giveBack(workerId, assignmentId, input.reason());
-        return ApiResponse.ok(new AssignmentDto(result.assignmentId(), result.workerId(),
-                result.reservation().reservationId(), null, "ACTIVE", result.orderId(), input.reason()));
+        try {
+            dispatch.giveBack(workerId, assignmentId, input.reason());
+        } catch (BusinessException ex) {
+            if (ex.code() == 13007) throw new M2Exception(12007);
+            throw ex;
+        }
+        // 严格遵守隐私与 OpenAPI 契约：仅返回原 RETURNED 指派，不向退单劳务暴露新接单劳务
+        var original = store.assignmentEntity(assignmentId);
+        if (original == null) throw new M2Exception(12002);
+        return ApiResponse.ok(new AssignmentDto(original.assignmentId, original.workerId,
+                original.reservationId, original.score, original.reason, original.status,
+                original.orderId, original.endReason));
     }
 
     // ---------- 结算 ----------
@@ -233,12 +253,12 @@ public class M2Controller {
     @RequireRole(RoleCode.ADMIN)
     @RequireActiveUser
     @PostMapping("/settlements/{settlementId}/review")
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public ApiResponse<SettlementDto> review(@PathVariable String settlementId,
                                              @RequestBody @Valid ReviewInput input) {
         var s = billing.review(settlementId, input.amount(), currentUserId(), input.reason());
-        return ApiResponse.ok(new SettlementDto(s.settlementId(), s.orderId(), null, null,
-                null, s.amount(), s.status(), s.reviewNote()));
+        return ApiResponse.ok(new SettlementDto(s.settlementId(), s.orderId(), s.elderId(), s.workerId(),
+                s.periodLabel(), s.amount(), s.status(), s.reviewNote()));
     }
 
     // ---------- 辅助 ----------
@@ -263,13 +283,25 @@ public class M2Controller {
 
     private static Map<String, Integer> toMinutes(List<ItemInput> items) {
         Map<String, Integer> m = new LinkedHashMap<>();
-        for (ItemInput i : items) m.merge(i.serviceId(), i.minutes(), Integer::sum);
+        for (ItemInput i : items) {
+            if (m.put(i.serviceId(), i.minutes()) != null) throw new M2Exception(12001);
+        }
         return m;
     }
 
     private static Map<String, Integer> toMinutesQuoted(List<QuotedItemInput> items) {
         Map<String, Integer> m = new LinkedHashMap<>();
-        for (QuotedItemInput i : items) m.merge(i.serviceId(), i.minutes(), Integer::sum);
+        for (QuotedItemInput i : items) {
+            if (m.put(i.serviceId(), i.minutes()) != null) throw new M2Exception(12001);
+        }
+        return m;
+    }
+
+    private static Map<String, BigDecimal> toRatesQuoted(List<QuotedItemInput> items) {
+        Map<String, BigDecimal> m = new LinkedHashMap<>();
+        for (QuotedItemInput i : items) {
+            if (m.put(i.serviceId(), i.hourlyRate()) != null) throw new M2Exception(12001);
+        }
         return m;
     }
 
@@ -302,8 +334,8 @@ public class M2Controller {
                              @NotEmpty List<@Valid ItemInput> items, String note) {}
     public record SubmitInput(@NotNull LocalDate serviceDate, @NotNull LocalTime startTime, @NotNull LocalTime endTime,
                               @NotEmpty List<@Valid QuotedItemInput> items, String note,
-                              @NotBlank String requestId) {}
-    public record AvailabilityInput(String availabilityId, @NotNull LocalDate serviceDate,
+                              @NotBlank @Size(max = 32) String requestId) {}
+    public record AvailabilityInput(@Size(max = 32) String availabilityId, @NotNull LocalDate serviceDate,
                                     @NotNull LocalTime startTime, @NotNull LocalTime endTime) {}
     public record ReasonInput(@NotBlank String reason) {}
     public record ReviewInput(@NotNull @DecimalMin("0") BigDecimal amount, @NotBlank String reason) {}
@@ -318,7 +350,7 @@ public class M2Controller {
                                  String workerId, String orderId, String note, LocalDate serviceDate,
                                  LocalTime startTime, LocalTime endTime) {}
     public record AssignmentDto(String assignmentId, String workerId, String reservationId, BigDecimal score,
-                                String status, String orderId, String endReason) {}
+                                String reason, String status, String orderId, String endReason) {}
     public record SettlementDto(String settlementId, String orderId, String elderId, String workerId,
                                 String periodLabel, BigDecimal amount, String status, String reviewNote) {}
 }

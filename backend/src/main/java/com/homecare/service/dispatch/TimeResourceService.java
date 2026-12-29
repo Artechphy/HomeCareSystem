@@ -75,6 +75,12 @@ public class TimeResourceService implements TimeResourceFacade {
                 .toList();
     }
 
+    /** 检查指定账号在给定窗口内是否已有 LOCKED 占用重叠（左闭右开）。 */
+    public boolean hasOverlap(String ownerId, Window window) {
+        return slots(ownerId, window.serviceDate()).stream().anyMatch(s ->
+                s.startTime().isBefore(window.endTime()) && window.startTime().isBefore(s.endTime()));
+    }
+
     private static List<SlotRecord> toSlots(Visit v) {
         String roleElder = "ELDER", roleWorker = "WORKER";
         return List.of(
@@ -125,12 +131,20 @@ public class TimeResourceService implements TimeResourceFacade {
         return errors;
     }
 
-    /** 批次原子占用；任一冲突则整批不写入并抛 12003。 */
+    /** 批次原子占用；任一冲突则整批不写入并抛 12003。按 (serviceDate, ownerId, startTime, visitId) 全局排序加锁。 */
     @Override
     public void lockAll(List<Visit> visits) {
-        if (!check(visits).isEmpty()) throw new M2Exception(12003);
+        List<Conflict> conflicts = check(visits);
+        if (!conflicts.isEmpty()) {
+            List<LocalDate> dates = conflicts.stream().map(Conflict::date).filter(Objects::nonNull).distinct().toList();
+            throw new M2ConflictException(dates, null);
+        }
         List<SlotRecord> batch = new ArrayList<>();
         for (Visit v : visits) batch.addAll(toSlots(v));
+        batch.sort(Comparator.comparing(SlotRecord::serviceDate)
+                .thenComparing(SlotRecord::ownerId)
+                .thenComparing(SlotRecord::startTime)
+                .thenComparing(SlotRecord::visitId));
         store.saveSlots(batch);
     }
 

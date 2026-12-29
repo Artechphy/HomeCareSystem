@@ -5,18 +5,25 @@ import com.homecare.contract.visit.VisitTypes.Visit;
 import com.homecare.contract.visit.VisitTypes.Window;
 import com.homecare.domain.dispatch.Availability;
 import com.homecare.domain.dispatch.Ids;
+import com.homecare.domain.dispatch.M2ConflictException;
 import com.homecare.domain.dispatch.M2Exception;
 import com.homecare.domain.dispatch.ReservationRecord;
 import com.homecare.domain.dispatch.SlotRecord;
 import com.homecare.entity.dispatch.*;
 import com.homecare.mapper.dispatch.*;
 import com.homecare.service.dispatch.OnceBillingService.OnceSettlement;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
+import java.util.function.Supplier;
 
 /**
  * M2 的 PostgreSQL 仓储实现：把领域服务的读写请求映射到 6 张 m2_* 表。
@@ -36,16 +43,36 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
     private final AssignmentMapper assignmentMapper;
     private final TimeWindowSlotMapper slotMapper;
     private final OnceSettlementMapper settlementMapper;
+    private final TransactionTemplate savepointTx;
 
     public JdbcM2Store(AvailabilityMapper availabilityMapper, ReservationMapper reservationMapper,
                        ReservationServiceMapper reservationServiceMapper, AssignmentMapper assignmentMapper,
-                       TimeWindowSlotMapper slotMapper, OnceSettlementMapper settlementMapper) {
+                       TimeWindowSlotMapper slotMapper, OnceSettlementMapper settlementMapper,
+                       PlatformTransactionManager txManager) {
         this.availabilityMapper = availabilityMapper;
         this.reservationMapper = reservationMapper;
         this.reservationServiceMapper = reservationServiceMapper;
         this.assignmentMapper = assignmentMapper;
         this.slotMapper = slotMapper;
         this.settlementMapper = settlementMapper;
+        this.savepointTx = new TransactionTemplate(txManager);
+        this.savepointTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_NESTED);
+    }
+
+    @Override
+    public <T> T runInSavepoint(Supplier<T> action) {
+        return savepointTx.execute(status -> action.get());
+    }
+
+    private static boolean hasSqlState(Throwable ex, String state) {
+        Throwable cursor = ex;
+        while (cursor != null) {
+            if (cursor instanceof SQLException sqlEx && state.equals(sqlEx.getSQLState())) {
+                return true;
+            }
+            cursor = cursor.getCause();
+        }
+        return false;
     }
 
     @Override
@@ -84,7 +111,18 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
         e.serviceDate = a.serviceDate();
         e.startTime = a.startTime();
         e.endTime = a.endTime();
-        availabilityMapper.insert(e);
+        try {
+            availabilityMapper.insert(e);
+        } catch (DataIntegrityViolationException ex) {
+            if (hasSqlState(ex, "23P01") || hasSqlState(ex, "23505")) {
+                throw new M2ConflictException(List.of(a.serviceDate()), "WORKER");
+            }
+            throw ex;
+        }
+    }
+
+    public AvailabilityEntity lockAvailability(String availabilityId) {
+        return availabilityMapper.lockById(availabilityId);
     }
 
     @Override
@@ -114,7 +152,14 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
             e.serviceDate = s.serviceDate();
             e.startTime = s.startTime();
             e.endTime = s.endTime();
-            slotMapper.insert(e);
+            try {
+                slotMapper.insert(e);
+            } catch (DataIntegrityViolationException ex) {
+                if (hasSqlState(ex, "23P01") || hasSqlState(ex, "23505")) {
+                    throw new M2ConflictException(List.of(s.serviceDate()), s.ownerRole());
+                }
+                throw ex;
+            }
         }
     }
 
@@ -144,6 +189,21 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
     }
 
     @Override
+    public Optional<ReservationRecord> lockReservation(String reservationId) {
+        ReservationEntity e = reservationMapper.lockById(reservationId);
+        return e == null ? Optional.empty() : Optional.of(toRecordInstance(e));
+    }
+
+    @Override
+    public void lockAssignment(String assignmentId) {
+        assignmentMapper.lockById(assignmentId);
+    }
+
+    public AssignmentEntity assignmentEntity(String assignmentId) {
+        return assignmentMapper.selectById(assignmentId);
+    }
+
+    @Override
     public List<ReservationRecord> listByElder(String elderId) {
         List<ReservationEntity> rows = elderId == null
                 ? reservationMapper.selectList(null)
@@ -170,7 +230,14 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
             e.serviceDate = r.window().serviceDate();
             e.startTime = r.window().startTime();
             e.endTime = r.window().endTime();
-            reservationMapper.insert(e);
+            try {
+                reservationMapper.insert(e);
+            } catch (DataIntegrityViolationException ex) {
+                if (hasSqlState(ex, "23505")) {
+                    throw new M2Exception(12006);
+                }
+                throw ex;
+            }
             for (Map.Entry<String, Integer> item : r.minutes().entrySet()) {
                 ReservationServiceEntity s = new ReservationServiceEntity();
                 s.reservationId = r.reservationId();
@@ -196,12 +263,19 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
 
     @Override
     public void saveAssignment(Visit visit) {
+        saveAssignment(visit, BigDecimal.ZERO, "ADR-005 确定性派单：技能交集 / 可用时段 / 时间窗口硬过滤后择优");
+    }
+
+    @Override
+    public void saveAssignment(Visit visit, BigDecimal score, String reason) {
         AssignmentEntity a = new AssignmentEntity();
         a.assignmentId = visit.key().visitId();
         a.reservationId = visit.sourceId();
         a.workerId = visit.workerId();
-        a.score = BigDecimal.ZERO; // ADR-005 分数由候选排序阶段产出，此处仅登记指派留痕
-        a.reason = "ADR-005 确定性派单：技能交集 / 可用时段 / 时间窗口硬过滤后择优";
+        a.score = score == null ? BigDecimal.ZERO : score;
+        a.reason = (reason == null || reason.isBlank())
+                ? "ADR-005 确定性派单：技能交集 / 可用时段 / 时间窗口硬过滤后择优"
+                : reason;
         a.status = "ACTIVE";
         a.orderId = null;
         a.createdAt = OffsetDateTime.now(SHANGHAI);
@@ -221,7 +295,22 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
 
     @Override
     public void removeActiveOrder(String assignmentId, String status) {
-        assignmentMapper.endAssignment(assignmentId, status, "工单结束");
+        removeActiveOrder(assignmentId, status, "工单结束");
+    }
+
+    @Override
+    public void removeActiveOrder(String assignmentId, String status, String reason) {
+        String storedReason = (reason == null || reason.isBlank()) ? "工单结束" : reason.trim();
+        assignmentMapper.endAssignment(assignmentId, status, storedReason);
+    }
+
+    @Override
+    public void markFinished(String reservationId, String assignmentId) {
+        assignmentMapper.endAssignment(assignmentId, "FINISHED", "按次结算完成");
+        ReservationEntity patch = new ReservationEntity();
+        patch.reservationId = reservationId;
+        patch.status = "FINISHED";
+        reservationMapper.updateById(patch);
     }
 
     /** 由 m2_reservation + m2_reservation_service + m2_assignment 还原预约聚合。 */

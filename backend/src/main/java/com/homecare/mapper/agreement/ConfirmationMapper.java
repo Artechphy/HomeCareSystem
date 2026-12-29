@@ -17,6 +17,13 @@ public interface ConfirmationMapper {
             """)
     int insertConfirmation(M4ConfirmationEntity entity);
 
+    @Insert("""
+            INSERT INTO m4_confirmation(change_id, actor_id, approved, created_at)
+            VALUES (#{changeId}, #{actorId}, #{approved}, #{createdAt})
+            ON CONFLICT (change_id, actor_id) DO NOTHING
+            """)
+    int insertConfirmationIdempotent(M4ConfirmationEntity entity);
+
     /** 参与方表决记录；SYSTEM 行是落地标记，不属于任何一方投票，对外视图过滤。 */
     @Select("SELECT * FROM m4_confirmation WHERE change_id = #{changeId} AND actor_id <> 'SYSTEM' "
             + "ORDER BY created_at ASC, actor_id ASC")

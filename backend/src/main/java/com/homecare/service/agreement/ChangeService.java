@@ -240,7 +240,7 @@ public class ChangeService {
         PlanTerms terms = termsValidator.loadTerms(plan);
         OffsetDateTime now = Times.now(clock);
         return switch (change.kind) {
-            case "SIGN" -> previewExpansion(change, contract, plan, terms, now, Set.of(), Set.of(), Map.of());
+            case "SIGN" -> previewExpansion(change, contract, plan, terms, now, Set.of(), Map.of(), Map.of());
             case "AMEND" -> previewAmend(change, contract, plan, terms, now);
             case "RESUME" -> previewResume(change, contract, plan, terms, now);
             case "PAUSE", "TERMINATE" -> previewCancellation(contract, change.effectiveDate, now);
@@ -253,10 +253,12 @@ public class ChangeService {
                                               M4RecurringPlanEntity newPlan, PlanTerms newTerms, OffsetDateTime now) {
         LocalDate effective = change.effectiveDate;
         Map<String, M4RecurringPlanEntity> planCache = new HashMap<>();
-        Set<String> cancellingVisitIds = new HashSet<>();
-        Map<LocalDate, LocalDate> cancellingDates = new HashMap<>();
         Set<LocalDate> stayingLive = new HashSet<>();
         Map<LocalDate, M4RecurringPlanEntity> oldPlanOnDate = new HashMap<>();
+        // 已获批的请假日期跨改约保留，预览与落库保持一致
+        for (M4ChangeEntity leave : changes.selectAcceptedByKind(contract.contractId, "LEAVE", null)) {
+            stayingLive.add(leave.effectiveDate);
+        }
         for (M4OccurrenceEntity occurrence : occurrences.selectByContract(contract.contractId)) {
             if ("CANCELLED".equals(occurrence.status)) {
                 continue;
@@ -268,22 +270,12 @@ public class ChangeService {
                     && occPlan != null
                     && occurrence.serviceDate.atTime(occPlan.startTime).atOffset(Times.OFFSET).isAfter(now);
             if (cancellable) {
-                cancellingVisitIds.add(occurrence.visitId);
-                cancellingDates.put(occurrence.serviceDate, occurrence.serviceDate);
                 oldPlanOnDate.put(occurrence.serviceDate, occPlan);
             } else if (!occurrence.serviceDate.isBefore(effective)) {
                 stayingLive.add(occurrence.serviceDate);
             }
         }
-        // 仅当新窗口与自身即将撤销的旧窗口完全一致时，才把该日冲突视为自身占用而排除（M2 排他锁保证无第三方重叠）
-        Set<LocalDate> selfOwnedDates = new HashSet<>();
-        for (Map.Entry<LocalDate, M4RecurringPlanEntity> entry : oldPlanOnDate.entrySet()) {
-            M4RecurringPlanEntity oldPlan = entry.getValue();
-            if (oldPlan.startTime.equals(newTerms.startTime()) && oldPlan.endTime.equals(newTerms.endTime())) {
-                selfOwnedDates.add(entry.getKey());
-            }
-        }
-        return previewExpansion(change, contract, newPlan, newTerms, now, stayingLive, selfOwnedDates, Map.of());
+        return previewExpansion(change, contract, newPlan, newTerms, now, stayingLive, oldPlanOnDate, Map.of());
     }
 
     private M4Views.ScheduleView previewResume(M4ChangeEntity change, M4ServiceContractEntity contract,
@@ -300,17 +292,18 @@ public class ChangeService {
         }
         Set<LocalDate> skip = new HashSet<>(leaveDates);
         skip.addAll(liveDates);
-        return previewExpansion(change, contract, newPlan, newTerms, now, skip, Set.of(), Map.of());
+        return previewExpansion(change, contract, newPlan, newTerms, now, skip, Map.of(), Map.of());
     }
 
     private M4Views.ScheduleView previewExpansion(M4ChangeEntity change, M4ServiceContractEntity contract,
                                                   M4RecurringPlanEntity plan, PlanTerms terms, OffsetDateTime now,
-                                                  Set<LocalDate> skipDates, Set<LocalDate> selfOwnedDates,
+                                                  Set<LocalDate> skipDates,
+                                                  Map<LocalDate, M4RecurringPlanEntity> selfCancellingByDate,
                                                   Map<LocalDate, String> presetConflicts) {
         ScheduleExpander.Expansion expansion = expander.expand(terms, plan.effectiveFrom, plan.effectiveTo);
         List<LocalDate> dates = expansion.dates().stream().filter(day -> !skipDates.contains(day)).toList();
         String seed = "CHG|" + change.changeId;
-        List<Visit> visits = new ArrayList<>();
+        List<Visit> visitsToCheck = new ArrayList<>();
         List<M4Views.WindowView> windows = new ArrayList<>();
         Map<LocalDate, String> conflicts = new TreeMap<>(presetConflicts);
         for (LocalDate day : dates) {
@@ -318,17 +311,46 @@ public class ChangeService {
             if (!day.atTime(terms.startTime()).atOffset(Times.OFFSET).isAfter(now)) {
                 conflicts.putIfAbsent(day, "服务时段已开始");
             }
-            String visitId = Ids.previewVisitId(seed, day);
-            visits.add(new Visit(new Key(Source.CONTRACT, visitId), contract.contractId, plan.planId,
-                    contract.elderId, contract.workerId,
-                    new Window(day, terms.startTime(), terms.endTime()), terms.items()));
-        }
-        for (Conflict conflict : timeResource.check(visits)) {
-            LocalDate date = conflict.date();
-            if (date == null || selfOwnedDates.contains(date)) {
-                continue;
+            M4RecurringPlanEntity oldPlan = selfCancellingByDate.get(day);
+            if (oldPlan == null
+                    || !terms.startTime().isBefore(oldPlan.endTime)
+                    || !oldPlan.startTime.isBefore(terms.endTime())) {
+                // 当日无自身旧槽或新旧窗口不相交：直接整窗检查
+                String visitId = Ids.previewVisitId(seed, day);
+                visitsToCheck.add(new Visit(new Key(Source.CONTRACT, visitId), contract.contractId, plan.planId,
+                        contract.elderId, contract.workerId,
+                        new Window(day, terms.startTime(), terms.endTime()), terms.items()));
+            } else {
+                // 新旧窗口有交集：M2 排他锁保证旧槽内无第三方占用，只需校验 [newStart,newEnd) \ [oldStart,oldEnd) 的差集区间
+                String probeServiceId = terms.items().get(0).serviceId();
+                if (terms.startTime().isBefore(oldPlan.startTime)) {
+                    java.time.LocalTime leftEnd = terms.endTime().isBefore(oldPlan.startTime)
+                            ? terms.endTime() : oldPlan.startTime;
+                    int segMinutes = (int) java.time.Duration.between(terms.startTime(), leftEnd).toMinutes();
+                    visitsToCheck.add(new Visit(new Key(Source.CONTRACT, Ids.previewVisitId(seed + "|L", day)),
+                            contract.contractId, plan.planId, contract.elderId, contract.workerId,
+                            new Window(day, terms.startTime(), leftEnd),
+                            List.of(new com.homecare.contract.visit.VisitTypes.Item(probeServiceId, segMinutes))));
+                }
+                if (terms.endTime().isAfter(oldPlan.endTime)) {
+                    java.time.LocalTime rightStart = terms.startTime().isAfter(oldPlan.endTime)
+                            ? terms.startTime() : oldPlan.endTime;
+                    int segMinutes = (int) java.time.Duration.between(rightStart, terms.endTime()).toMinutes();
+                    visitsToCheck.add(new Visit(new Key(Source.CONTRACT, Ids.previewVisitId(seed + "|R", day)),
+                            contract.contractId, plan.planId, contract.elderId, contract.workerId,
+                            new Window(day, rightStart, terms.endTime()),
+                            List.of(new com.homecare.contract.visit.VisitTypes.Item(probeServiceId, segMinutes))));
+                }
             }
-            conflicts.putIfAbsent(date, AgreementService.genericReason(conflict));
+        }
+        if (!visitsToCheck.isEmpty()) {
+            for (Conflict conflict : timeResource.check(visitsToCheck)) {
+                LocalDate date = conflict.date();
+                if (date == null) {
+                    continue;
+                }
+                conflicts.putIfAbsent(date, AgreementService.genericReason(conflict));
+            }
         }
         List<M4Views.CollisionView> conflictViews = conflicts.entrySet().stream()
                 .map(entry -> new M4Views.CollisionView(entry.getKey(), entry.getValue()))
