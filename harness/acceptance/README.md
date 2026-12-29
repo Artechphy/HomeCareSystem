@@ -12,4 +12,4 @@
 | [E6](E6.md) | 争议处理 | 真实 HTTP 和数据库 |
 | [E7](E7.md) | 权限隔离 | 真实 HTTP 和数据库 |
 
-每次运行 `./harness/run verify E4` 或 `verify all` 检查当次结果，实测结论见[状态](../status.md)，原始记录见[证据](../evidence/README.md)。不能把其他层级验证记作本场景通过。失败、环境阻塞和未实现场景应如实记录。
+每次运行 `./harness/run verify E4` 或 `verify all` 检查当次结果，实测结论见[状态](../status.md)，原始记录见[证据](../evidence/README.md)，四模块成员独立签认与 ADR 评审跟踪见[成员签认清单](member-signoff.md)。不能把其他层级验证记作本场景通过。失败、环境阻塞和未实现场景应如实记录。

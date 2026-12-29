@@ -11,3 +11,4 @@ Harness 将每次命令的时间、受测 commit、状态、覆盖范围和脱�
 - [2026-12-29 Phase 1 后端一致性修复实测](p0-consistency/README.md) — M2/M4 P0+P1 修复，E1–E7 全通过实测。
 - [2026-12-29 Phase 2 M1 跨模块只读桥接实测](m1-bridges/README.md) — 受限上门资料、两轨统一账单、OpenAPI 59/59 覆盖实测。
 - [2026-12-29 Phase 3 前端业务闭环与体验修复实测](frontend-closure/README.md) — M2 真实插件、三端闭环与交互修复、15 项 Phase 3 浏览器闭环与 43 项 T05 回归实测。
+- [2026-12-29 Phase 4 Harness 防线补强与课程报告校准实测](phase4-align/README.md) — OpenAPI 59/59 自动覆盖校验、真实分支所有权校验、四成员签认清单、九章报告与 `report/dist/` 三件套实测。
