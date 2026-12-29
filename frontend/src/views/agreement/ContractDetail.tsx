@@ -191,8 +191,7 @@ export function ContractDetail({ ctx, contract, services, onRefreshContract, onB
   const canProposeChange = !readOnly && (contract.status === 'ACTIVE' || contract.status === 'PAUSED');
 
   const locateOrder = (orderId: string) => {
-    ctx.notify(`已切换到「统一工单与履约确认」，请按工单号 ${orderId} 定位处理`, 'info');
-    ctx.navigate('m3-fulfillment-view');
+    ctx.navigate('m3-fulfillment-view', { orderId });
   };
 
   return (

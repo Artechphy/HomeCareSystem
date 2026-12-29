@@ -12,7 +12,8 @@ import {
   MapPin,
   RefreshCw,
 } from 'lucide-react';
-import { ApiClientError } from '@/api/client';
+import { ApiClientError, m1Api } from '@/api/client';
+import { m2Api } from '@/api/m2Api';
 import { ModalDialog } from '@/components/ModalDialog';
 import {
   formatCurrency,
@@ -89,6 +90,56 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
 
   const [detailOrder, setDetailOrder] = useState<VisitView | null>(null);
   const [detailRecord, setDetailRecord] = useState<RecordView | null>(null);
+
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactData, setContactData] = useState<{ phone: string; address: string } | null>(null);
+  const [contactLoading, setContactLoading] = useState(false);
+  const [contactErr, setContactErr] = useState('');
+
+  const [returnOrder, setReturnOrder] = useState<VisitView | null>(null);
+  const [returnReason, setReturnReason] = useState('');
+  const [returnBusy, setReturnBusy] = useState(false);
+
+  const openVisitContact = async (orderId: string) => {
+    setContactOpen(true);
+    setContactData(null);
+    setContactErr('');
+    setContactLoading(true);
+    try {
+      const res = await m1Api.fetchVisitContact(orderId);
+      setContactData(res.data);
+    } catch (err) {
+      setContactErr(describeErr(err));
+    } finally {
+      setContactLoading(false);
+    }
+  };
+
+  const closeVisitContact = () => {
+    setContactOpen(false);
+    setContactData(null);
+    setContactErr('');
+  };
+
+  const handleReturnOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!returnOrder || !returnReason.trim()) return;
+    setReturnBusy(true);
+    try {
+      await m2Api.returnAssignment(returnOrder.visitId, returnReason.trim());
+      notify(`已提交退单申请（指派 ${returnOrder.visitId}），系统将自动释放时段并尝试重派。`, 'success');
+      setReturnOrder(null);
+      setReturnReason('');
+      await loadLiveDesk();
+    } catch (err) {
+      notify(`退单失败：${describeErr(err)}`, 'error');
+      if (err instanceof ApiClientError && err.httpStatus === 409) {
+        await loadLiveDesk();
+      }
+    } finally {
+      setReturnBusy(false);
+    }
+  };
 
   const uidRef = useRef(currentUser.userId);
   uidRef.current = currentUser.userId;
@@ -433,7 +484,7 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
                 <div className="worker-task-meta">
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                     <MapPin size={16} color="#1F7083" aria-hidden="true" />
-                    {SOURCE_LABELS[currentOrder.sourceType]} · 上门社区资料待受限接口接入
+                    {SOURCE_LABELS[currentOrder.sourceType]} · 受限上门资料按需核验（不在首页明文展示）
                   </span>
                 </div>
 
@@ -450,6 +501,15 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
                       >
                         输入服务码
                       </button>
+                      {isLive && currentOrder.serviceDate === todayIso && (
+                        <button
+                          type="button"
+                          className="worker-btn-outline"
+                          onClick={() => void openVisitContact(currentOrder.orderId)}
+                        >
+                          查看上门资料
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="worker-btn-outline"
@@ -457,6 +517,18 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
                       >
                         查看详情
                       </button>
+                      {isLive && currentOrder.sourceType === 'RESERVATION' && (
+                        <button
+                          type="button"
+                          className="worker-text-action"
+                          onClick={() => {
+                            setReturnOrder(currentOrder);
+                            setReturnReason('');
+                          }}
+                        >
+                          申请退单
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="worker-text-action"
@@ -483,6 +555,15 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
                       >
                         填写说明签退
                       </button>
+                      {isLive && currentOrder.serviceDate === todayIso && (
+                        <button
+                          type="button"
+                          className="worker-btn-outline"
+                          onClick={() => void openVisitContact(currentOrder.orderId)}
+                        >
+                          查看上门资料
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="worker-btn-outline"
@@ -926,12 +1007,74 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
               className="btn"
               onClick={() => {
                 setDetailOrder(null);
-                navigate('m3-fulfillment-view');
+                navigate('m3-fulfillment-view', { orderId: detailOrder.orderId });
               }}
             >
               前往「我的任务」查看更多记录
             </button>
           </div>
+        )}
+      </ModalDialog>
+
+      {/* Modal 5: Restricted Visit Contact (Cache-Control: no-store, cleared on close) */}
+      <ModalDialog
+        open={contactOpen}
+        title="当次上门联系资料（受限授权）"
+        onClose={closeVisitContact}
+      >
+        <div className="form-grid">
+          <div className="callout" style={{ marginBottom: 0 }}>
+            仅限当次有效指派劳务在服务当天且未签退前按需查看，不落盘缓存，关闭弹窗后立即清除。
+          </div>
+          {contactLoading ? (
+            <p className="field-hint">正在向平台核验工单归属并读取受限资料...</p>
+          ) : contactErr ? (
+            <div className="callout danger" role="alert" style={{ marginBottom: 0 }}>
+              {contactErr}
+            </div>
+          ) : contactData ? (
+            <div className="card" style={{ marginBottom: 0 }}>
+              <div><strong>联系电话：</strong><span className="mono">{contactData.phone}</span></div>
+              <div style={{ marginTop: 6 }}><strong>上门住址：</strong>{contactData.address}</div>
+            </div>
+          ) : null}
+          <button type="button" className="btn btn-primary btn-full" onClick={closeVisitContact}>
+            关闭并清除显示
+          </button>
+        </div>
+      </ModalDialog>
+
+      {/* Modal 6: Worker Return/Give-Back Temporary Order */}
+      <ModalDialog
+        open={Boolean(returnOrder)}
+        title={`临时单退单申请：${returnOrder?.orderId ?? ''}`}
+        onClose={() => setReturnOrder(null)}
+      >
+        {returnOrder && (
+          <form className="form-grid" onSubmit={(e) => void handleReturnOrder(e)}>
+            <div className="callout warn" style={{ marginBottom: 0 }}>
+              退单仅限开工签到前操作；提交后旧工单立即撤销、您的该时段占用释放，系统将自动尝试匹配其他劳务，同一预约不再派回给您。
+            </div>
+            <div className="field">
+              <label htmlFor="worker-return-reason">退单原因（必填）</label>
+              <textarea
+                id="worker-return-reason"
+                rows={3}
+                required
+                placeholder="例如：突发交通延误无法按时上门"
+                value={returnReason}
+                onChange={(e) => setReturnReason(e.target.value)}
+              />
+            </div>
+            <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end' }}>
+              <button type="button" className="btn" onClick={() => setReturnOrder(null)}>
+                取消
+              </button>
+              <button type="submit" className="btn btn-danger" disabled={returnBusy}>
+                {returnBusy ? '提交中...' : '确认退单'}
+              </button>
+            </div>
+          </form>
         )}
       </ModalDialog>
     </div>
