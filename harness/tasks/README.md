@@ -11,6 +11,8 @@
 
 实际结果统一见[项目状态](../status.md)。
 
+- [项目目录迁移及差分验收](../evidence/repository-layout/README.md)
+
 ## 可直接使用的任务提示词
 
 开发 Agent：

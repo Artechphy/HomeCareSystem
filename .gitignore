@@ -40,15 +40,14 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
-# Test & Coverage Artifacts (keep curated report screenshots under docs/report/ or tests/*/evidence/)
+# Test & Coverage Artifacts (keep curated report screenshots under report/assets/ or harness/evidence/)
 coverage/
 playwright-report/
 test-results/
 *.tmp
 
 # Local design reference packs (outside module ownership boundaries)
-assets/
-!/report/assets/
+/docs/design/style/
 /.worktrees/
 
 # Worktree-local Harness state, credentials and raw execution output

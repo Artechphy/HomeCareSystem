@@ -40,7 +40,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * M3 履约模块 HTTP 入口（/api/m3），接口形式与 contracts/shared/development-kit/openapi/home-care.json 一致。
+ * M3 履约模块 HTTP 入口（/api/m3），接口形式与 harness/tests/contracts/openapi/home-care.json 一致。
  * 角色：ELDER、WORKER、ADMIN；权限码沿用 M3_WORKORDER_CHECKIN / M3_WORKORDER_CONFIRM / M3_EXCEPTION_RESOLVE。
  */
 @RestController

@@ -1,10 +1,10 @@
 # M4 长期合同与周期薪资 · 业务设计
 
-> 原始详细设计整合。规则状态见 [决策](../decisions.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
+> 原始详细设计整合。规则状态见 [决策](../decisions/README.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
 
 ## 已确认的界面与交互设计
 
-[安居照护三端 UI 设计 V1](three-portals.md) · 场景 15、16。双方已批准的单日请假在改约、暂停和恢复后继续有效，双方明确撤销后方可恢复该日安排。排期预览与实际建单均排除请假日，保留请假记录，不产生该日有效工单和资源锁。第一轮 E5 已发现实现偏差，待修复。
+[安居照护三端 UI 设计 V1](../design/three-portals.md) · 场景 15、16。双方已批准的单日请假在改约、暂停和恢复后继续有效，双方明确撤销后方可恢复该日安排。排期预览与实际建单均排除请假日，保留请假记录，不产生该日有效工单和资源锁。第一轮 E5 已发现实现偏差，待修复。
 
 ## 目标与用例
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 ## 数据模型与约束
 
-[完整 DDL](../../contracts/shared/development-kit/database/m4_contract/01_schema.sql) · [种子](../../contracts/shared/development-kit/database/m4_contract/02_seed.sql)
+[完整 DDL](../../harness/tests/contracts/database/m4_contract/01_schema.sql) · [种子](../../harness/tests/contracts/database/m4_contract/02_seed.sql)
 
 C1 合同期为 2027 年 1 月，P1 每周一 09:00–11:00，生成 V1–V4，对应 O2–O5。H1 记录双方签约决定。B2 为 2800 元待核计划，只有复核或月结后才计入已登记金额。
 
@@ -76,7 +76,7 @@ erDiagram
  m4_period_settlement ||--o{ m4_adjustment : audit
 ```
 
-具体字段、物理约束与索引应以 [实际 SQL](../../database/m4_contract/) 为准；原始字段字典保存在 [历史设计](../../archive/docs/baseline/development-design/m4-contract/03-data-model.md)。
+具体字段、物理约束与索引应以 [实际 SQL](../../backend/src/main/resources/db/agreement/) 为准；原始字段字典保存在 [历史设计](../../archive/design/baseline/development-design/m4-contract/03-data-model.md)。
 
 ## 执行规则与依赖
 
@@ -84,7 +84,7 @@ erDiagram
 
 ContractController → AgreementService。通过历史工单选对方，老人也可从 M1 活跃技能列表选人。按 initiatorId、requestId 防重，合同双方身份从登录上下文和对方 ID 推导。提交即创建 PROPOSED 条款和 SIGN 请求，写本人同意。对方拒绝后按新条款重提。拒绝过期、空计划、无效服务和不具备全部技能的人员。
 
-ScheduleExpander 采用 [ADR-006](../adr/ADR-006-contract-scheduling.md)。预览只读，最终确认重新校验。按 changeId 锁请求并锁合同，已完成的同决定返回既有结果，反向决定拒绝。写第二票、发生项、锁、工单和合同状态均在同一事务。ContractFacade.occurrence 必须能在本事务读到刚生成的记录，不能要求先提交 ACTIVE。仅允许本次已双签请求授权的预生效来源。失败回退第二票，保留初始提案。
+ScheduleExpander 采用 [ADR-006](../decisions/ADR-006-contract-scheduling.md)。预览只读，最终确认重新校验。按 changeId 锁请求并锁合同，已完成的同决定返回既有结果，反向决定拒绝。写第二票、发生项、锁、工单和合同状态均在同一事务。ContractFacade.occurrence 必须能在本事务读到刚生成的记录，不能要求先提交 ACTIVE。仅允许本次已双签请求授权的预生效来源。失败回退第二票，保留初始提案。
 
 ### 变更
 
@@ -98,7 +98,7 @@ PayrollService 按合同和自然月创建 PENDING。次月初或管理员补跑
 
 复核锁账单和对应凭证，存在未决工单或争议时拒绝结案。平台输入最终金额及理由，原额转 RECORDED，变化转 ADJUSTED，同事务追加 m4_adjustment。结案后重复跑批只读。只允许一次最终复核，不能改写历史台账。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../harness/tests/contracts/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 
@@ -110,7 +110,7 @@ PayrollService 按合同和自然月创建 PENDING。次月初或管理员补跑
 | 14004 / 400 | 非法周期或零发生项 | 回到规则编辑 |
 | 14005 / 409 | 薪资周期未结束或凭证未决 | 待处理完再复核 |
 
-通用错误遵循[共享信封](../../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。
+通用错误遵循[共享信封](../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。
 
 ## 页面与交互
 
@@ -127,7 +127,7 @@ PayrollService 按合同和自然月创建 PENDING。次月初或管理员补跑
 | --- | --- | --- | --- |
 | 双方 协商 | TermsEditor · preview/propose | 双方固定、起止日期、周几或月日、项目分钟与非负月薪 | 短月列明跳过，零次禁签 |
 | 双方 确认 | ConsentCard · changes/schedule/decide | 显示全期、金额、版本和已投票人，确认二次提示 | 冲突列出日期，保留原提案 |
-| 全部 合同和周期日历 | ContractDetail · contracts/occurrences | 按日期定位，点击 orderId 到 M3，管理只读 | 无安排显示暂停、请假或到期原因 |
+| 全部 合同和周期日历 | ContractDetail · docs/contracts/occurrences | 按日期定位，点击 orderId 到 M3，管理只读 | 无安排显示暂停、请假或到期原因 |
 | 双方 变更 | ChangeEditor · change | 指定生效日和原因，改约比较前后，续约另发起 | 待决时不重复提交 |
 | 全部 工资详情 | PayrollList · payroll | 原额、调整额、差异与状态分列 | 未核月份显示待核，不计收入 |
 | 管 复核 | PayrollReview · closeMonth/reviewMonth | 月初日期，核凭证，金额和理由必填 | 未决争议禁结，冲突重读 |
@@ -136,4 +136,4 @@ PayrollService 按合同和自然月创建 PENDING。次月初或管理员补跑
 
 ## 验收依据
 
-联合场景见 [验收入口](../../harness/acceptance/README.md)，模块原始测试矩阵见 [历史测试设计](../../archive/docs/baseline/development-design/m4-contract/06-test-design.md)。
+联合场景见 [验收入口](../../harness/acceptance/README.md)，模块原始测试矩阵见 [历史测试设计](../../archive/design/baseline/development-design/m4-contract/06-test-design.md)。

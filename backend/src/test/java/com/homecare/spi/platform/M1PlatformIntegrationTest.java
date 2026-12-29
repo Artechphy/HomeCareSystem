@@ -386,7 +386,7 @@ class M1PlatformIntegrationTest {
 
         private static FileSystemResource sqlFile(String filename) {
             for (Path dir = Path.of("").toAbsolutePath(); dir != null; dir = dir.getParent()) {
-                Path path = dir.resolve("database/m1_platform").resolve(filename);
+                Path path = dir.resolve("backend/src/main/resources/db/platform").resolve(filename);
                 if (Files.isRegularFile(path)) {
                     return new FileSystemResource(path);
                 }

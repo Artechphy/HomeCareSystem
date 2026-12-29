@@ -30,7 +30,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * M4 长期合同与周期薪资 HTTP 入口（/api/m4），与 contracts/shared/development-kit/openapi/home-care.json 一致。
+ * M4 长期合同与周期薪资 HTTP 入口（/api/m4），与 harness/tests/contracts/openapi/home-care.json 一致。
  * 老/劳：签约、预览、变更、表决；全部已登录角色可查（仍校验资源归属）；管理员：月末核算与复核。
  */
 @RestController

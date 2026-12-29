@@ -12,9 +12,9 @@
 
 [合并复测](evidence/merge-review/README.md)记录本次版本和断言。[第一轮证据](evidence/round1/README.md)保留详细场景与浏览器验证。
 
-[三端首页实测](evidence/three-portals/README.md)覆盖老人预约、劳务可用时段和管理概览。M2 个人按次账单、受限上门资料、社区筛选仍有缺口。后续工作见[任务](tasks/README.md)，业务规则与待评审事项见[决策](../docs/decisions.md)。
+[三端首页实测](evidence/three-portals/README.md)覆盖老人预约、劳务可用时段和管理概览。M2 个人按次账单、受限上门资料、社区筛选仍有缺口。后续工作见[任务](tasks/README.md)，业务规则与待评审事项见[决策](../docs/decisions/README.md)。
 
 ## 历史基线
 
-- [初次迁移](../report/raw/shared/worklog/20261222-SHARED-MERGE/record.md)、[M2 领域验证](../report/raw/m2-dispatch/tests/VERIFICATION.md)、[Harness 重构](evidence/refactor-20261222.md)
+- [初次迁移](../archive/reports/modules/shared/worklog/20261222-SHARED-MERGE/record.md)、[M2 领域验证](../archive/reports/modules/m2-dispatch/tests/VERIFICATION.md)、[Harness 重构](evidence/refactor-20261222.md)
 - [物理统一](evidence/physical-unification/README.md)及[旧报告](../report/README.md)基于 M4 集成前版本，不能用于判断当前模块是否存在。

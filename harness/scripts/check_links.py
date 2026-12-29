@@ -1,19 +1,18 @@
-"""Check filesystem links in active documentation, excluding historical snapshots."""
+"""Check filesystem links in project documentation and archived Markdown."""
 from pathlib import Path
 import re
 import sys
 
 root = Path(__file__).resolve().parents[2]
 files = [root / "README.md", root / "AGENTS.md", root / "report/requirements.md", root / "archive/README.md"]
-for directory in ("docs", "contracts", "database", ".agent", ".agents", "harness"):
+for directory in ("docs", "backend/src/main/resources/db", ".agents", "harness", "archive"):
     files.extend(p for p in (root / directory).rglob("*.md")
-                 if not any(part in (".runtime", "runs") for part in p.parts))
+                 if not any(part in (".runtime", "runs") for part in p.parts)
+                 and not p.is_relative_to(root / "docs/design/style"))
 report = root / "report"
 files.extend(report.glob("*.md"))
-for folder in ("00-control", "chapters", "assets"):
+for folder in ("templates", "chapters", "assets"):
     files.extend((report / folder).rglob("*.md"))
-# Historical logs retain their original relative screenshot references.
-files.extend((report / "raw/m4-contract/worklog").rglob("record.md"))
 errors = []
 for page in sorted(set(files)):
     for href in re.findall(r"\]\(([^)]+)\)", page.read_text()):
@@ -21,7 +20,7 @@ for page in sorted(set(files)):
             continue
         if not (page.parent / href.split("#")[0]).exists():
             errors.append(f"{page.relative_to(root)}: {href}")
-registry = report / "00-control/figure-table-registry.md"
+registry = report / "assets/figure-table-registry.md"
 assets = report / "assets"
 registered = set()
 for entry in re.findall(r"`(?:assets/)?((?:diagrams-src|diagrams-img|screenshots)/[^`]+)`", registry.read_text()):
@@ -35,5 +34,5 @@ for folder in ("diagrams-src", "diagrams-img", "screenshots"):
 print(f"{len(registered)} registered assets checked")
 for error in errors:
     print(error)
-print(f"{len(set(files))} active documents checked, {len(errors)} issues")
+print(f"{len(set(files))} documents checked, {len(errors)} issues")
 sys.exit(bool(errors))

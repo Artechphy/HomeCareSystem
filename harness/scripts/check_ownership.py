@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parents[2]
-checker = root / "scripts/check-ownership.sh"
+checker = root / "harness/scripts/check-ownership.sh"
 with tempfile.TemporaryDirectory(prefix="home-care-ownership-") as directory:
     repo = Path(directory)
 
@@ -33,6 +33,21 @@ with tempfile.TemporaryDirectory(prefix="home-care-ownership-") as directory:
     legal.parent.mkdir(parents=True)
     legal.write_text("fixture\n")
     check(True, "module Chinese evidence")
+    for path, allowed in (
+        ("backend/src/main/resources/db/dispatch/01_schema.sql", True),
+        ("backend/src/main/resources/db/agreement/01_schema.sql", False),
+        ("harness/tests/database/dispatch/03_verify_constraints.sql", True),
+        ("harness/tests/database/platform/03_verify_constraints.sql", False),
+        ("harness/tests/integration/dispatch/Test.java", True),
+        ("docs/contracts/dispatch/notes.md", True),
+        ("docs/contracts/platform/notes.md", False),
+        ("database/m2_dispatch/01_schema.sql", False),
+    ):
+        probe = repo / path
+        probe.parent.mkdir(parents=True, exist_ok=True)
+        probe.write_text("fixture\n")
+        check(allowed, path)
+        probe.unlink()
     illegal = repo / "backend/src/main/java/com/homecare/config/other.java"
     illegal.write_text("fixture\n")
     check(False, "cross-module source")

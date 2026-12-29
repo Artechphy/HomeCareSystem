@@ -1,10 +1,10 @@
 # M2 预约派单与时间窗口 · 业务设计
 
-> 原始详细设计整合。规则状态见 [决策](../decisions.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
+> 原始详细设计整合。规则状态见 [决策](../decisions/README.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
 
 ## 已确认的界面与交互设计
 
-[安居照护三端 UI 设计 V1](three-portals.md) · 场景 25。相邻任务在日历中提示衔接风险。沿用左闭右开的时间窗口，11:00 结束与 11:00 开始可相邻，不强制增加通勤缓冲，不虚构路程。
+[安居照护三端 UI 设计 V1](../design/three-portals.md) · 场景 25。相邻任务在日历中提示衔接风险。沿用左闭右开的时间窗口，11:00 结束与 11:00 开始可相邻，不强制增加通勤缓冲，不虚构路程。
 
 ## 目标与用例
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 ## 数据模型与约束
 
-[完整 DDL](../../contracts/shared/development-kit/database/m2_dispatch/01_schema.sql) · [种子](../../contracts/shared/development-kit/database/m2_dispatch/02_seed.sql)
+[完整 DDL](../../harness/tests/contracts/database/m2_dispatch/01_schema.sql) · [种子](../../harness/tests/contracts/database/m2_dispatch/02_seed.sql)
 
 R1 → A1 → O1，80 分钟保洁与 40 分钟洗护合计 120 分钟。R2 在 07:00 无可用人员。锁表按 owner_id 做范围排他，owner_role 区分同次上门双方。预约行不冗余保存当前劳务，查询有效指派。
 
@@ -75,7 +75,7 @@ erDiagram
  m3_work_order ||..o| m2_once_settlement : evidence
 ```
 
-具体字段、物理约束与索引应以 [实际 SQL](../../database/m2_dispatch/) 为准；原始字段字典保存在 [历史设计](../../archive/docs/baseline/development-design/m2-dispatch/03-data-model.md)。
+具体字段、物理约束与索引应以 [实际 SQL](../../backend/src/main/resources/db/dispatch/) 为准；原始字段字典保存在 [历史设计](../../archive/design/baseline/development-design/m2-dispatch/03-data-model.md)。
 
 ## 执行规则与依赖
 
@@ -85,7 +85,7 @@ ReservationController → DispatchService → AvailabilityMapper / AssignmentMap
 
 ### 资源与事务
 
-1. M1 查询上架及 ACTIVE，取所有技能集合交集。AvailabilityService 将相邻可用时段合并后检查整窗覆盖。临时与合同都校验双方既有占用。具体算法见 [ADR-005](../adr/ADR-005-dispatch-algorithm.md)。
+1. M1 查询上架及 ACTIVE，取所有技能集合交集。AvailabilityService 将相邻可用时段合并后检查整窗覆盖。临时与合同都校验双方既有占用。具体算法见 [ADR-005](../decisions/ADR-005-dispatch-algorithm.md)。
 2. 写预约与服务快照。按排名对每个候选建 JDBC 保存点，锁相关可用行并复核。写 ACTIVE 指派，调用 TimeResourceFacade.lockAll，按日期、账号、起点顺序插双方记录。相同 key 且完全相同锁返回成功，已释放的 key 不复活。
 3. 仅对占用阶段的 23P01 回滚至候选保存点，清理相关缓存。老人冲突整笔失败，劳务冲突换下一人。不要捕获已标记整笔 rollback-only 的内部事务后继续。建单异常整笔回滚。建单由 M3 回查 ReservationFacade.assignment 并核验 holds，回填 order_id 后置 MATCHED。无人则持久化 NO_CANDIDATE，返回 200 和状态。
 4. 退单按预约、指派、工单顺序锁定，M3.cancel 条件更新成功后释放，用新 assignmentId 重派。退单人员响应只含原指派，不暴露新劳务。撤回可用时间先锁同一可用行，存在覆盖中的有效任务则拒绝。
@@ -94,7 +94,7 @@ ReservationController → DispatchService → AvailabilityMapper / AssignmentMap
 
 每分钟扫描未终结指派，按 Key 读取 M3.evidence。COMPLETED 且无异常，按 Σ(约定分钟 × 预约时薪) / 60 最后 HALF_UP 至分。R1 为 86.67 元。曾有异常或 TERMINATED 建 PENDING，平台逐单确认金额与原因，同额 RECORDED、改额 ADJUSTED，禁止再次调整已结记录。取消不结算。按工单、指派分别唯一，状态回写和结算同事务，故障下次重试。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../harness/tests/contracts/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 
@@ -108,7 +108,7 @@ ReservationController → DispatchService → AvailabilityMapper / AssignmentMap
 | 12006 / 409 | 请求键不同载荷或报价失效 | 重新确认并换键 |
 | 12007 / 409 | 退单或复核状态不允许 | 刷新并展示原因 |
 
-通用错误遵循[共享信封](../../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。
+通用错误遵循[共享信封](../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。
 
 ## 页面与交互
 
@@ -135,4 +135,4 @@ ReservationController → DispatchService → AvailabilityMapper / AssignmentMap
 
 ## 验收依据
 
-联合场景见 [验收入口](../../harness/acceptance/README.md)，模块原始测试矩阵见 [历史测试设计](../../archive/docs/baseline/development-design/m2-dispatch/06-test-design.md)。
+联合场景见 [验收入口](../../harness/acceptance/README.md)，模块原始测试矩阵见 [历史测试设计](../../archive/design/baseline/development-design/m2-dispatch/06-test-design.md)。

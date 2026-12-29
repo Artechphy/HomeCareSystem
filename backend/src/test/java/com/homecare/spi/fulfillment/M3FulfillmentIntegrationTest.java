@@ -1024,10 +1024,10 @@ class M3FulfillmentIntegrationTest {
                 statement.execute("CREATE SCHEMA " + fixture.schema());
                 created = true;
                 statement.execute("SET search_path TO " + fixture.schema());
-                ScriptUtils.executeSqlScript(connection, sqlFile("m1_platform", "01_schema.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m1_platform", "02_seed.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m3_fulfillment", "01_schema.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m3_fulfillment", "02_seed.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("platform", "01_schema.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("platform", "02_seed.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("fulfillment", "01_schema.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("fulfillment", "02_seed.sql"));
                 return fixture;
             } catch (RuntimeException | SQLException failure) {
                 if (created) {
@@ -1061,7 +1061,7 @@ class M3FulfillmentIntegrationTest {
 
         private static FileSystemResource sqlFile(String module, String filename) {
             for (Path dir = Path.of("").toAbsolutePath(); dir != null; dir = dir.getParent()) {
-                Path path = dir.resolve("database/" + module).resolve(filename);
+                Path path = dir.resolve("backend/src/main/resources/db/" + module).resolve(filename);
                 if (Files.isRegularFile(path)) {
                     return new FileSystemResource(path);
                 }

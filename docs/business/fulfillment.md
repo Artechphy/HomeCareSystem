@@ -1,10 +1,10 @@
 # M3 统一工单与双方履约 · 业务设计
 
-> 原始详细设计整合。规则状态见 [决策](../decisions.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
+> 原始详细设计整合。规则状态见 [决策](../decisions/README.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
 
 ## 已确认的界面与交互设计
 
-[安居照护三端 UI 设计 V1](three-portals.md) · 场景 26。无法出示或核验服务码时，提供异常登记、人工核实和处理进度入口。核实过程保留事实与处理记录，禁止直接签到、代签到或补造履约时长。
+[安居照护三端 UI 设计 V1](../design/three-portals.md) · 场景 26。无法出示或核验服务码时，提供异常登记、人工核实和处理进度入口。核实过程保留事实与处理记录，禁止直接签到、代签到或补造履约时长。
 
 ## 目标与用例
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 ## 数据模型与约束
 
-[完整 DDL](../../contracts/shared/development-kit/database/m3_fulfillment/01_schema.sql) · [种子](../../contracts/shared/development-kit/database/m3_fulfillment/02_seed.sql)
+[完整 DDL](../../harness/tests/contracts/database/m3_fulfillment/01_schema.sql) · [种子](../../harness/tests/contracts/database/m3_fulfillment/02_seed.sql)
 
 O1 连接 R1/A1，O2 连接 C1/P1/V1。预约历史允许多次指派，工单仅一张未取消。合同以发生项去重，订单包含服务名称和分钟快照，评级从已完成工单的独立记录聚合。
 
@@ -97,7 +97,7 @@ erDiagram
 
 两条虚线是互斥来源。校验 sourceType 和 planId 后再按对应来源查验，服务端拒绝跨来源拼接。
 
-具体字段、物理约束与索引应以 [实际 SQL](../../database/m3_fulfillment/) 为准；原始字段字典保存在 [历史设计](../../archive/docs/baseline/development-design/m3-fulfillment/03-data-model.md)。
+具体字段、物理约束与索引应以 [实际 SQL](../../backend/src/main/resources/db/fulfillment/) 为准；原始字段字典保存在 [历史设计](../../archive/design/baseline/development-design/m3-fulfillment/03-data-model.md)。
 
 ## 执行规则与依赖
 
@@ -107,7 +107,7 @@ OrderCommandService 实现 WorkOrderFacade。对每次请求先查幂等键，�
 
 ### 履约操作
 
-FulfillmentService 锁工单行后重读角色、归属、状态和服务器时钟。核码策略见 [ADR-004](../adr/ADR-004-checkin-verification.md)。失败计数要独立于错误响应提交，避免异常回滚计数。签退以 floor(实际秒数/60) 写实耗，提交摘要去空白。更新状态、履约行和 m3_transition 同事务。只允许 SYSTEM 或当前真实用户作为事件操作者。TransitionHistory 展示脱敏原因，不返回服务码。
+FulfillmentService 锁工单行后重读角色、归属、状态和服务器时钟。核码策略见 [ADR-004](../decisions/ADR-004-checkin-verification.md)。失败计数要独立于错误响应提交，避免异常回滚计数。签退以 floor(实际秒数/60) 写实耗，提交摘要去空白。更新状态、履约行和 m3_transition 同事务。只允许 SYSTEM 或当前真实用户作为事件操作者。TransitionHistory 展示脱敏原因，不返回服务码。
 
 ExceptionService 对同单最多一条未决异常。异常期间禁止继续普通签到签退，未签到且已过结束时刻由定时扫描登记 ABSENT。TO_CONFIRM 需要完整原始履约，TERMINATE 保留已有记录。迟到和超时同时发生时主类优先 OVERTIME，理由中列出两项偏差。实际记录不可被裁决覆盖。
 
@@ -115,7 +115,7 @@ ExceptionService 对同单最多一条未决异常。异常期间禁止继续普
 
 FulfillmentQueryService 实现 FulfillmentFacade。按 key 回传工单、实际时刻、所有异常类别和评分。contractEvidence 按约定服务日期落入 [from,to) 取数，缺失由 M4 对照计划识别。history 只计算 COMPLETED，评价均值按该劳务所有有效评分，熟悉度按双方共同完单数。无评分返回 reviews=0。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../harness/tests/contracts/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 
@@ -131,7 +131,7 @@ FulfillmentQueryService 实现 FulfillmentFacade。按 key 回传工单、实际
 | 13008 / 409 | 重复评价 | 保留首次结果 |
 | 13009 / 409 | 载荷冲突或重复有效单 | 停止重试并核对发生项 |
 
-通用错误遵循[共享信封](../../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。
+通用错误遵循[共享信封](../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。
 
 ## 页面与交互
 
@@ -157,4 +157,4 @@ FulfillmentQueryService 实现 FulfillmentFacade。按 key 回传工单、实际
 
 ## 验收依据
 
-联合场景见 [验收入口](../../harness/acceptance/README.md)，模块原始测试矩阵见 [历史测试设计](../../archive/docs/baseline/development-design/m3-fulfillment/06-test-design.md)。
+联合场景见 [验收入口](../../harness/acceptance/README.md)，模块原始测试矩阵见 [历史测试设计](../../archive/design/baseline/development-design/m3-fulfillment/06-test-design.md)。

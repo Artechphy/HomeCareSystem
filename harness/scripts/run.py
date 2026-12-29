@@ -24,7 +24,7 @@ STATE = RUNTIME / "state.json"
 OWNER = hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]
 CONTAINER = f"home-care-harness-{OWNER}"
 USER = "hc_harness"
-MODULES = ("m1_platform", "m2_dispatch", "m3_fulfillment", "m4_contract")
+MODULES = ("platform", "dispatch", "fulfillment", "agreement")
 SCENARIOS = tuple(f"E{i}" for i in range(1, 8))
 SHELL = ROOT / "frontend"
 
@@ -149,20 +149,32 @@ def sql(state, database, statement):
 
 def schema_files():
     for module in MODULES:
-        schema = ROOT / "database" / module / "01_schema.sql"
+        schema = ROOT / "backend/src/main/resources/db" / module / "01_schema.sql"
         seed = schema.with_name("02_seed.sql")
-        if not schema.exists() and not seed.exists():
-            continue
         if not schema.exists() or not seed.exists():
             raise Blocked(f"Incomplete schema/seed pair for {module}")
         yield schema
         yield seed
 
 
-def import_seed(state, database, *, actors_only=False):
-    own_container(state)
+def export_sql():
+    # Use the same sources and order as the isolated application startup.
+    target = ROOT / "report/dist/home-care-database-four-modules.sql"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    chunks = []
     for path in schema_files():
-        if actors_only and path.name == "02_seed.sql" and path.parent.name != "m1_platform":
+        chunks.append(f"-- {path.parent.name}/{path.name}\n".encode() + path.read_bytes() + b"\n")
+    temporary = target.with_suffix(".sql.tmp")
+    temporary.write_bytes(b"\n".join(chunks))
+    temporary.replace(target)
+    print(f"Exported {target.relative_to(ROOT)}")
+    return target
+
+
+def import_seed(state, database, *, actors_only=False, bundle=None):
+    own_container(state)
+    for path in ([bundle] if bundle else schema_files()):
+        if actors_only and path.name == "02_seed.sql" and path.parent.name != "platform":
             continue
         with path.open("rb") as source:
             result = subprocess.run(["docker", "exec", "-i", state["container"], "psql", "-U", USER,
@@ -188,11 +200,11 @@ def seed(state):
     save_state(state)
 
 
-def fresh_db(state, *, actors_only=False):
+def fresh_db(state, *, actors_only=False, bundle=None):
     ensure_db(state)
     database = "hcmerge_" + secrets.token_hex(6)
     output(["docker", "exec", state["container"], "createdb", "-U", USER, database])
-    import_seed(state, database, actors_only=actors_only)
+    import_seed(state, database, actors_only=actors_only, bundle=bundle)
     return database
 
 
@@ -387,7 +399,7 @@ def doctor(state):
 
 
 def contract_check(evidence, env):
-    kit = ROOT / "contracts/shared/development-kit"
+    kit = ROOT / "harness/tests/contracts"
     runtime = ROOT / "backend/src/main/java/com/homecare/contract/visit"
     for path in sorted((kit / "java").glob("*.java")):
         normalize = lambda p: "\n".join(line.rstrip() for line in p.read_text().splitlines()).strip()
@@ -416,13 +428,20 @@ def check(state, evidence):
     env = build_backend(state, evidence, verify=True)
     # Execute the actual module constraints against an independent seeded database.
     database = fresh_db(state)
-    for path in sorted((ROOT / "database").glob("*/03_verify_constraints.sql")):
+    for module in MODULES:
+        path = ROOT / "harness/tests/database" / module / "03_verify_constraints.sql"
         sql(state, database, path.read_text())
         print("Verified", path.relative_to(ROOT))
+    exported = fresh_db(state, bundle=export_sql())
+    tables = "select tablename from pg_tables where schemaname='public' order by tablename"
+    if sql(state, exported, tables) != sql(state, database, tables):
+        raise Failed("Exported schema differs from application schema")
+    for module in MODULES:
+        sql(state, exported, (ROOT / "harness/tests/database" / module / "03_verify_constraints.sql").read_text())
     install_frontend(evidence, build=True)
     contract_check(evidence, env)
     # Copy pure-Java runner to evidence so original logs stay untouched.
-    tests = ROOT / "tests/m2_dispatch"
+    tests = ROOT / "harness/tests/integration/dispatch"
     if tests.exists():
         copy = evidence / "m2-domain"
         copy.mkdir()
@@ -447,7 +466,7 @@ def verify(state, evidence, requested, results):
             if entry.startswith("BOOT-INF/lib/") and entry.endswith(".jar"):
                 archive.extract(entry, build)
     classpath = f"{ROOT / 'backend/target/classes'}:{build / 'BOOT-INF/lib/*'}"
-    logged(["javac", "-cp", classpath, "-d", str(build), "tests/e2e/MergeHttpValidation.java"],
+    logged(["javac", "-cp", classpath, "-d", str(build), "harness/tests/e2e/MergeHttpValidation.java"],
            evidence / "http-compile.log", env=env)
     for scenario in targets:
         try:
@@ -474,7 +493,7 @@ def verify(state, evidence, requested, results):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("doctor", "up", "seed", "check", "verify", "down"))
+    parser.add_argument("command", choices=("doctor", "up", "seed", "check", "verify", "down", "export-sql"))
     parser.add_argument("scenario", nargs="?", choices=(*SCENARIOS, "all"))
     args = parser.parse_args()
     if (args.command == "verify") != bool(args.scenario):
@@ -485,7 +504,9 @@ def main():
         state = read_state()
         evidence, meta = proof(args.command + ("-" + args.scenario if args.scenario else ""))
         try:
-            if args.command == "doctor":
+            if args.command == "export-sql":
+                export_sql()
+            elif args.command == "doctor":
                 doctor(state)
             elif args.command == "up":
                 up(state, evidence)

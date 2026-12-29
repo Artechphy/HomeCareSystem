@@ -1,0 +1,9 @@
+Identical: 325 JAR entries, 4 frontend files
+E1 passed passed 18 18
+E2 passed passed 31 31
+E3 failed failed 22 22
+E4 failed failed 24 24
+E5 partial partial 32 32
+E6 passed passed 36 36
+E7 passed passed 54 54
+PASS matching Maven, dispatch, browser and scenario observations

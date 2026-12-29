@@ -27,7 +27,7 @@
 
 人工审查调整：标准 Maven 源根与 build-helper 移除，Mapper 扫描新包，Vite 别名及 glob，TypeScript include 完整源码树，插件注册页的目录说明，真实 E2E 实现类型判断，以及现行文档、所有权策略、Harness 路径。M2 历史实验源码保留，按新包名建立 `tests/m2_dispatch/` 的可运行副本，独立测试断言一致。M1 的共享权限已列出具体入口和公共包；领域权限覆盖对应技术层生产与测试包，不能写其他领域的配置、视图。历史主干迁移 Skill 保留其历史路径用途。
 
-结构、映射和运行时证据：[structure.json](structure.json)、[mapping.json](../../../scripts/migration/mapping.json)、[runtime.json](runtime.json)。运行时清单由同一 Java 探针从两份早先干净构建的 JAR 分别启动 Spring Boot、使用新建隔离 PG16 数据库后读取。补充探针首次解包时漏掉 JAR 根 `META-INF/spring`，旧版本启动失败；修正解包规则后前后均启动成功，完整清单一致。Harness 本身在此前已通过真实启动。
+结构、映射和运行时证据：[structure.json](structure.json)、[mapping.json](../../../archive/migration/physical/mapping.json)、[runtime.json](runtime.json)。运行时清单由同一 Java 探针从两份早先干净构建的 JAR 分别启动 Spring Boot、使用新建隔离 PG16 数据库后读取。补充探针首次解包时漏掉 JAR 根 `META-INF/spring`，旧版本启动失败；修正解包规则后前后均启动成功，完整清单一致。Harness 本身在此前已通过真实启动。
 
 ## 行为差分
 

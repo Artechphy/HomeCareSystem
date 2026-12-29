@@ -1069,14 +1069,14 @@ class M4ContractIntegrationTest {
                 statement.execute("CREATE SCHEMA " + fixture.schema());
                 created = true;
                 statement.execute("SET search_path TO " + fixture.schema());
-                ScriptUtils.executeSqlScript(connection, sqlFile("m1_platform", "01_schema.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m1_platform", "02_seed.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m2_dispatch", "01_schema.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m2_dispatch", "02_seed.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m3_fulfillment", "01_schema.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m3_fulfillment", "02_seed.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m4_contract", "01_schema.sql"));
-                ScriptUtils.executeSqlScript(connection, sqlFile("m4_contract", "02_seed.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("platform", "01_schema.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("platform", "02_seed.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("dispatch", "01_schema.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("dispatch", "02_seed.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("fulfillment", "01_schema.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("fulfillment", "02_seed.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("agreement", "01_schema.sql"));
+                ScriptUtils.executeSqlScript(connection, sqlFile("agreement", "02_seed.sql"));
                 return fixture;
             } catch (RuntimeException | SQLException failure) {
                 if (created) {
@@ -1110,7 +1110,7 @@ class M4ContractIntegrationTest {
 
         private static FileSystemResource sqlFile(String module, String filename) {
             for (Path dir = Path.of("").toAbsolutePath(); dir != null; dir = dir.getParent()) {
-                Path path = dir.resolve("database/" + module).resolve(filename);
+                Path path = dir.resolve("backend/src/main/resources/db/" + module).resolve(filename);
                 if (Files.isRegularFile(path)) {
                     return new FileSystemResource(path);
                 }

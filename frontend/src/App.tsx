@@ -182,7 +182,7 @@ function ShellFrame({
     </section>
   );
 
-  // Per-portal navigation menus matching docs/business/three-portals.md & PNG mockups
+  // Per-portal navigation menus matching docs/design/three-portals.md & PNG mockups
   const elderNavItems = [
     { id: 'm1-elder-hall', label: '首页', shortLabel: '首页', icon: <Home size={20} aria-hidden="true" /> },
     { id: 'm1-elder-services', label: '找服务', shortLabel: '找服务', icon: <Search size={20} aria-hidden="true" /> },

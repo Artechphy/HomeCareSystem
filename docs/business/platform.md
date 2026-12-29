@@ -1,10 +1,10 @@
 # M1 平台框架 · 业务设计
 
-> 原始详细设计整合。规则状态见 [决策](../decisions.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
+> 原始详细设计整合。规则状态见 [决策](../decisions/README.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
 
 ## 已确认的界面与交互设计
 
-[安居照护三端 UI 设计 V1](three-portals.md) · 老人端以浅蓝为主，劳务端用湖水蓝，管理端用深海蓝。统一登录后进入角色门户，正式界面与演示控制分离。跨轨账目按来源区分完整、待核与查询失败，缺失数据不得展示为总额。
+[安居照护三端 UI 设计 V1](../design/three-portals.md) · 老人端以浅蓝为主，劳务端用湖水蓝，管理端用深海蓝。统一登录后进入角色门户，正式界面与演示控制分离。跨轨账目按来源区分完整、待核与查询失败，缺失数据不得展示为总额。
 
 ## 目标与用例
 
@@ -59,7 +59,7 @@ JWT 用于辨认身份。每次请求重新查角色和状态，敏感读与业�
 
 ## 数据模型与约束
 
-[完整 DDL](../../contracts/shared/development-kit/database/m1_platform/01_schema.sql) · [种子](../../contracts/shared/development-kit/database/m1_platform/02_seed.sql)
+[完整 DDL](../../harness/tests/contracts/database/m1_platform/01_schema.sql) · [种子](../../harness/tests/contracts/database/m1_platform/02_seed.sql)
 
 示例 U-WORKER-01 通过技能映射拥有 SVC-01、02、03。可用时间文字不作为排班证据。用户与角色组合唯一，档案固定角色常量，反向技能索引支持按服务找人。
 
@@ -72,7 +72,7 @@ erDiagram
   m1_service_item ||--o{ m1_worker_skill : requires
 ```
 
-具体字段、物理约束与索引应以 [实际 SQL](../../database/m1_platform/) 为准；原始字段字典保存在 [历史设计](../../archive/docs/baseline/development-design/m1-platform/03-data-model.md)。
+具体字段、物理约束与索引应以 [实际 SQL](../../backend/src/main/resources/db/platform/) 为准；原始字段字典保存在 [历史设计](../../archive/design/baseline/development-design/m1-platform/03-data-model.md)。
 
 ## 执行规则与依赖
 
@@ -92,7 +92,7 @@ SettlementReadService 注入 List<SettlementQueryProvider>，按 type 检查两�
 
 ElderHallView 目前依赖 db 和 actions.createReservation，WorkerDeskView 仍调用 workerCheckIn/Out，AdminConsoleView 的异常数来自演示工单。分别改用 M2 页面、M3 页面与 cases 查询。展示由插件自身请求，避免把敏感资料放进全局 MockDatabase。SettlementRecord 增补 ADJUSTED。LIVE 模式禁止 Mock 写入，离线演示显式标识。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../harness/tests/contracts/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 
@@ -106,7 +106,7 @@ ElderHallView 目前依赖 db 和 actions.createReservation，WorkerDeskView 仍
 | 11009 / 409 提案 | 缺上门资料 | 提示补齐 |
 | 10500 / 503 | 提供方不可用 | 显示不可用并重试 |
 
-通用错误遵循[共享信封](../../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。
+通用错误遵循[共享信封](../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。
 
 ## 页面与交互
 
@@ -132,4 +132,4 @@ ElderHallView 目前依赖 db 和 actions.createReservation，WorkerDeskView 仍
 
 ## 验收依据
 
-联合场景见 [验收入口](../../harness/acceptance/README.md)，模块原始测试矩阵见 [历史测试设计](../../archive/docs/baseline/development-design/m1-platform/06-test-design.md)。
+联合场景见 [验收入口](../../harness/acceptance/README.md)，模块原始测试矩阵见 [历史测试设计](../../archive/design/baseline/development-design/m1-platform/06-test-design.md)。

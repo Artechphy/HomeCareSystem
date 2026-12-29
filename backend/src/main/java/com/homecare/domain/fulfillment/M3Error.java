@@ -4,7 +4,7 @@ import com.homecare.common.api.BusinessException;
 import org.springframework.http.HttpStatus;
 
 /**
- * M3 履约模块业务错误码（13000-13999），与共享规范 contracts/shared/shared-contract.md 一致。
+ * M3 履约模块业务错误码（13000-13999），与共享规范 docs/contracts/shared/shared-contract.md 一致。
  */
 public enum M3Error {
     ORDER_NOT_FOUND(13001, HttpStatus.NOT_FOUND, "工单不存在"),

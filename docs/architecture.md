@@ -29,9 +29,9 @@ flowchart LR
 
 前端 [frontend](../frontend/) 是单一 Vite 工程，角色壳和通用 API 客户端位于 `src`，业务插件位于 `src/views/<领域>/plugin.tsx`，自动发现并按原模块 ID 和固定顺序加载；统一源码别名 `@/`。三端通过实时客户端访问业务接口，演示模式单独验证。运行状态以 /api/common/health 和 /api/common/modules 及真实请求为准。
 
-M4 按上述技术层放入 `agreement` 子包，前端进入 `src/views/agreement`，数据库仍使用 `database/m4_contract`；公共契约继续使用 `contract`，保留 `/api/m4/*` 及 `m4_contract` 运行时 ID。
+M4 按上述技术层放入 `agreement` 子包，前端进入 `src/views/agreement`，数据库仍使用 `backend/src/main/resources/db/agreement`；公共契约继续使用 `contract`，保留 `/api/m4/*` 及 `m4_contract` 运行时 ID。
 
-数据库目录按模块写入边界组织。应用共用数据库和事务管理器，模块内外键保证本地关系，跨模块仅逻辑引用与 Facade 校验。按 M1→M2→M3→M4 导入已存在 SQL，测试环境使用 Harness 单独容器，禁止连接普通业务库。
+[应用 SQL](../backend/src/main/resources/db/) 按 platform、dispatch、fulfillment、agreement 划分。目录名称不改变运行时模块 ID、表前缀或 API 路径。应用共用数据库和事务管理器，模块内外键保证本地关系，跨模块仅逻辑引用与 Facade 校验。按 M1→M2→M3→M4 导入已存在 SQL，测试环境使用 Harness 单独容器，禁止连接普通业务库。
 
 ## 公共安全与调用
 
@@ -39,4 +39,4 @@ JWT 只辨认身份；AuthInterceptor 每次加载实际账号角色、状态，
 
 同一事务内跨模块命令加入现有事务，读取独立来源 Reader 避免循环依赖。禁止直接写其他模块表、内部 HTTP、REQUIRES_NEW、异步建单、吞异常。事务、幂等及标识见 [flows](flows.md)。
 
-开发入口为 [Harness](../harness/README.md)，接入时检查模块描述、真实 Bean、SQL、角色路由和验收。技术设计依据见 [decisions](decisions.md)，现状见 [status](../harness/status.md)。
+开发入口为 [Harness](../harness/README.md)，接入时检查模块描述、真实 Bean、SQL、角色路由和验收。技术设计依据见 [decisions](decisions/README.md)，现状见 [status](../harness/status.md)。

@@ -9,7 +9,7 @@ import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.util.List;
 
-/** M4 HTTP 响应视图，字段与 contracts/shared/development-kit/openapi/home-care.json 的 M4 schema 对齐。 */
+/** M4 HTTP 响应视图，字段与 harness/tests/contracts/openapi/home-care.json 的 M4 schema 对齐。 */
 public final class M4Views {
     private M4Views() {}
 

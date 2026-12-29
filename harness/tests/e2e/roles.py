@@ -1,0 +1,75 @@
+"""Run on this worktree's isolated Harness instance after up."""
+from pathlib import Path
+import json,re,os
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[3]
+state=json.loads((root/'harness/.runtime/state.json').read_text())
+out=root/'harness/evidence/runs'/os.environ.get('UI_RUN','roles')
+out.mkdir(exist_ok=False)
+responses=[]
+with sync_playwright() as pw:
+    p=pw.chromium.launch().new_page(viewport={'width':1440,'height':960})
+    p.set_default_timeout(4500)
+    p.on('response',lambda r:responses.append([r.request.method,r.url.split('/api/')[1].split('?')[0],r.status]) if '/api/' in r.url else None)
+    p.on('pageerror',lambda e:responses.append(['error',str(e)]))
+    def snap(n):
+        p.wait_for_timeout(800)
+        if not re.search(r'服务码\s*\d+',p.locator('body').inner_text()):
+            p.screenshot(path=str(out/(n+'.png')),full_page=True)
+        (out/'requests.json').write_text(json.dumps(responses,ensure_ascii=False,indent=1))
+        print(n,re.sub(r'\d{4,}', '…',p.locator('body').inner_text()[-130:]),flush=True)
+    def click(s):
+        p.get_by_role('button',name=re.compile(s)).first.click()
+        p.wait_for_timeout(500)
+    def tab(s):
+        p.get_by_text(s,exact=True).first.click()
+        p.wait_for_timeout(500)
+    try:
+        p.goto('http://127.0.0.1:'+str(state['frontend']['port']))
+        p.wait_for_timeout(1250)
+        click('JWT 实名登录')
+        p.fill('#login-account','U-ELDER-01')
+        p.fill('#login-password',os.environ.get('HC_ACCEPTANCE_PASSWORD','HomeCare@2026'))
+        click('登录并签发 JWT')
+        click('我知道了')
+        snap('elder')
+        click('预约此服务'); click('下一步：选择上门')
+        times=p.locator('dialog input[type=time]')
+        times.first.fill('13:00');times.last.fill('15:00')
+        click('下一步：查看候选');snap('candidate')
+        click('确认提交并生成工单')
+        print('Booking dialog indicates match', '匹配成功' in p.locator('dialog[open]').inner_text())
+        click('我知道了');click('时间窗口');snap('dispatch')
+        print('M2 API requests',sum(path.startswith('m2/') for _,path,_ in responses))
+        assert 'M2 契约 Mock' in p.locator('body').inner_text()
+        click('长期合同'); snap('contracts')
+        tab('发起签约')
+        p.select_option('#m4-propose-counterparty','U-WORKER-01')
+        p.locator('input[type=date]').first.fill('2027-04-01')
+        p.locator('input[type=date]').last.fill('2027-04-30')
+        p.fill('[id$="-salary"]','2800')
+        p.select_option('[id$="-item-service-0"]','SVC-01')
+        click('预览排期'); snap('preview')
+        click('发起签约（等待'); snap('proposed'); click('我知道了')
+        click('劳务端 App'); snap('worker')
+        click('长期合同'); snap('inbox')
+        click('查看合同与周期日历'); snap('consent')
+        click('核对无误'); click('确认同意并提交'); snap('signed'); click('我知道了')
+        click('工单确认'); snap('visits')
+        click('平台后台'); snap('admin')
+        click('长期合同与周期计划'); snap('oversight')
+        tab('周期薪资与月末核算'); snap('salary')
+        p.select_option('#m4-close-contract','C1')
+        p.fill('#m4-close-month','2027-01')
+        click('核算并生成账单'); snap('early-close')
+        if p.locator('dialog[open]').count():p.keyboard.press('Escape')
+        click('复核并确认入账金额'); snap('review')
+        p.keyboard.press('Escape')
+        p.reload(); snap('reload')
+        click('平台后台'); click('长期合同与周期计划');snap('restored')
+        assert '2027-04-01' in p.locator('body').inner_text()
+        assert any(m=='POST' and path.endswith('/decision') and status==200 for m,path,status in responses)
+    except Exception:
+        snap('failure')
+        print('Browser step failed. See HTTP status log.')
+        raise
