@@ -29,15 +29,20 @@ with tempfile.TemporaryDirectory(prefix="home-care-ownership-") as directory:
     git("branch", "develop")
     check(False, "protected main")
     git("switch", "-c", "fix/m2-fixture")
-    legal = repo / "report/chapters/m2-dispatch/中文记录.md"
+    legal = repo / "harness/evidence/m2-dispatch/中文记录.md"
     legal.parent.mkdir(parents=True)
     legal.write_text("fixture\n")
-    check(True, "own module Chinese report")
+    check(True, "module Chinese evidence")
     illegal = repo / "backend/src/main/java/com/homecare/config/other.java"
     illegal.write_text("fixture\n")
     check(False, "cross-module source")
     illegal.unlink()
     legal.unlink()
+    obsolete = repo / "report/chapters/m2-dispatch/中文记录.md"
+    obsolete.parent.mkdir(parents=True)
+    obsolete.write_text("fixture")
+    check(False, "obsolete chapter directory")
+    obsolete.unlink()
     target = repo / "backend/src/main/java/com/homecare/service/dispatch/fixture.java"
     target.parent.mkdir(parents=True)
     git("mv", str(core.relative_to(repo)), str(target.relative_to(repo)))

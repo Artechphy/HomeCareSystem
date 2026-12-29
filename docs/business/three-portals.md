@@ -2,7 +2,7 @@
 
 三张 1440px 桌面首页视觉方向已确认，见 [agy 实现交接与确认稿](../../harness/tasks/T05-three-portals.md)。前端实现及交互验收待完成。
 
-2026-12-28 已确认设计，待实现。老人端采用浅蓝色，劳务端湖水蓝，管理端深海蓝。本文定义目标界面与验收依据。现有能力、缺陷和测试版本见[第一轮实测](../../harness/evidence/round1/README.md)。原 ADR 的评审状态沿用[决策记录](../decisions.md)。
+2026-12-28 已确认设计。老人端采用浅蓝色，劳务端湖水蓝，管理端深海蓝。本文定义目标界面与验收依据。实现进度与测试版本见[项目状态](../../harness/status.md)和[三端实测](../../harness/evidence/three-portals/README.md)。原 ADR 的评审状态沿用[决策记录](../decisions.md)。
 
 ## 产品骨架
 

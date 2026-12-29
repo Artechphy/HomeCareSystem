@@ -186,7 +186,7 @@ COMPLETED     --> COMPLETED       : 老人一次评价（状态不变）
 - 后端集成测试：`backend/src/test/java/com/homecare/spi/fulfillment/M3FulfillmentIntegrationTest.java`，11 个用例 `t01–t11` 对应 M3-T01～T11，使用真实 PostgreSQL 16 隔离 schema（同时导入 M1+M3 脚本）、内存替身 `ReservationFacade/ContractFacade/TimeResourceFacade` 与 `@Primary MutableClock`。
 - 运行方式：设置 `PG_HOST/PG_PORT/PG_USER/PG_PASSWORD/PG_DATABASE` 后执行 `mvn -f backend/pom.xml test -Dtest=M3FulfillmentIntegrationTest`；全量 `mvn -f backend/pom.xml test` 还会跑 M1 测试与带 M3 兜底自动配置的 `M1OfflineWiringTest`。
 - 前端：`frontend` 下 `vite build` 通过；TypeScript 严格检查通过。
-- 过程记录：`docs/report/m3-fulfillment/worklog/20261221-M3-01..04/record.md`。
+- 过程记录：`report/raw/m3-fulfillment/worklog/20261221-M3-01..04/record.md`。
 - **未验证**：真实登录后的浏览器端到端点按（M2/M4 合入前仅单测层面替身验证）、与 M2/M4 真实 Bean 的联调、缺勤扫描定时任务在长时运行下的调度验证。
 
 ---

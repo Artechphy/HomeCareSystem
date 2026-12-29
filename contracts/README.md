@@ -1,29 +1,24 @@
-# 跨模块契约层（Contracts）
+# 跨模块接口与责任
 
-本目录是四个业务模块之间**唯一允许的依赖桥梁**，用于实现「按分支开发、互不干扰、契约先行（Contract-First）」。
+查实际 HTTP 路径和参数看 [Controller](../backend/src/main/java/com/homecare/controller/)，查 Java 调用看[平台契约](../backend/src/main/java/com/homecare/contract/)和[跨模块接口](../backend/src/main/java/com/homecare/contract/visit/)。业务顺序与事务边界见[流程](../docs/flows.md)。表结构由各模块 [SQL](../database/) 维护。
 
-## 1. 核心铁律
+| 提供方 | 维护内容 | 说明 |
+|---|---|---|
+| M1 平台 | 登录身份、权限、目录和授权资料 | [平台契约](m1-platform/platform-contract.md) |
+| M2 派单 | 可用段、临时预约、双方时间锁和按次账 | [业务规则](../docs/business/dispatch.md) · ReservationFacade、TimeResourceFacade |
+| M3 履约 | 工单、履约记录和争议 | [履约契约](m3-fulfillment/fulfillment-contract.md) |
+| M4 合同 | 长期合同、排期、周期账和复核 | [合同与月薪](m4-contract/contract-payroll.md) |
 
-1. **单写多读（Single Writer, Multi Reader）**：每个契约子目录仅由其维护者分支写入；其他模块只能读取与引用，严禁越界修改。
-2. **契约先行，Mock 并行**：在 M2（2026-12-22）前冻结第一版契约（OpenAPI YAML / JSON Schema / 接口签名文档）。M3 期间若上游代码未合入 `main`，消费方必须基于本目录契约在**自己模块内**编写本地 Mock/Stub 独立开发与单测。
-3. **契约变更走对齐流程**：契约一旦在 M2 冻结，任何破坏性变更（字段改名、必填新增、状态枚举删改）必须经消费方确认，通过 `contract/align-<topic>` 分支合入 `main` 后，全员 rebase 同步。
+各模块独立写入本域数据。跨域调用使用公共接口，变更字段、枚举、状态语义前需与提供方和消费方对齐。分支和修改范围按[协作手册](../docs/git-branch-handbook.md)执行。
 
-## 2. 契约所有权与消费关系
+[共享规范](shared/shared-contract.md)记录约定。[早期开发包](shared/development-kit/README.md)用于参考与独立验证，包含参考 SQL 和替身。实际模块接通情况见[验证证据](../harness/evidence/README.md)。图表编号由[报告总账](../report/00-control/figure-table-registry.md)维护。
 
-| 契约目录 | 维护者分支 | 消费方 | 必须冻结的核心接口/数据结构 |
+## 路由、表名及错误码约定
+
+| 模块 | API 路由前缀 | 数据库表前缀 | 错误码段 |
 |---|---|---|---|
-| `contracts/shared/` | 全员对齐（`contract/align-*`） | 全部模块 | 统一 API 响应信封、错误码分段、ID/时间格式（ISO-8601）、结算记录公共规范 |
-| `contracts/m1-platform/` | `feat/m1-platform` | M2、M3、M4 | 当前登录态上下文、用户与角色（老人/劳务/平台）查询、服务项目目录、权限校验约定 |
-| `contracts/m2-dispatch/` | `feat/m2-dispatch` | M4、M3 | 共享时间窗口冲突校验、原子资源占用/释放接口（供合同与临时派单共用）、按次结算规则 |
-| `contracts/m3-fulfillment/` | `feat/m3-fulfillment` | M2、M4 | 统一服务工单创建接口（含幂等键与来源区分）、工单状态机枚举、履约结果与评价只读查询 |
-| `contracts/m4-contract/` | `feat/m4-contract` | M1、M2、M3 | 有效合同摘要查询、周期计划状态、周期薪资结算规则 |
-
-## 3. 错误码与接口路径分段（防撞车）
-
-| 模块 | API 路由前缀 | 数据库表前缀 | 错误码段 | 报告图表编号规则 |
-|---|---|---|---|---|
-| 共享底座 | `/api/common/*` | `sys_*`（由 M1 维护） | `10000 - 10999` | 统一按章节编号（`图 X-Y` / `表 X-Y`），详见 [图表编号总账](../report/00-control/figure-table-registry.md) |
-| 成员一（平台框架） | `/api/m1/*` | `m1_*` | `11000 - 11999` | 同上（旧 `m1_fig_*` 仅保留在 `report/raw/` 历史素材中） |
-| 成员二（派单与窗口） | `/api/m2/*` | `m2_*` | `12000 - 12999` | 同上（旧 `m2_fig_*` 仅保留在 `report/raw/` 历史素材中） |
-| 成员三（双方履约） | `/api/m3/*` | `m3_*` | `13000 - 13999` | 同上（旧 `m3_fig_*` 仅保留在 `report/raw/` 历史素材中） |
-| 成员四（长期合同） | `/api/m4/*` | `m4_*` | `14000 - 14999` | 同上（旧 `m4_fig_*` 仅保留在 `report/raw/` 历史素材中） |
+| 共享底座 | `/api/common/*` | `sys_*`（由 M1 维护） | `10000 - 10999` |
+| 成员一（平台框架） | `/api/m1/*` | `m1_*` | `11000 - 11999` |
+| 成员二（派单与窗口） | `/api/m2/*` | `m2_*` | `12000 - 12999` |
+| 成员三（双方履约） | `/api/m3/*` | `m3_*` | `13000 - 13999` |
+| 成员四（长期合同） | `/api/m4/*` | `m4_*` | `14000 - 14999` |

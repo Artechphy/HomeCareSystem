@@ -103,9 +103,9 @@
 
 ## 7. 验证与证据
 
-- 后端：`ScheduleExpanderTest`、`TermsValidatorTest` 共 16 例单测；`M4ContractIntegrationTest` 11 例（M4-T01–T11）在真实 PostgreSQL 16.10 隔离 schema 中导入 M1+M2+M3+M4 脚本并加载真实 M1/M2/M3 Bean，经 MockMvc 走完整 HTTP，全绿。日志见 `docs/report/m4-contract/evidence/mvn-m4-tests.txt`，首次失败与修复见 `mvn-integration-attempt1-failures.txt`。
+- 后端：`ScheduleExpanderTest`、`TermsValidatorTest` 共 16 例单测；`M4ContractIntegrationTest` 11 例（M4-T01–T11）在真实 PostgreSQL 16.10 隔离 schema 中导入 M1+M2+M3+M4 脚本并加载真实 M1/M2/M3 Bean，经 MockMvc 走完整 HTTP，全绿。日志见 `report/raw/m4-contract/evidence/mvn-m4-tests.txt`，首次失败与修复见 `mvn-integration-attempt1-failures.txt`。
 - 前端：`tsc --noEmit`（含 m4 模块严格检查）与 `vite build` 通过，见 `evidence/frontend-build.txt`。
-- 真实联调：Spring Boot 3 + PG16 + Vite 6 + Edge 无头浏览器完成老人发起（月 30 日跨 2 月，跳过 2027-02）→ 劳务二次确认签约（生成 2 条发生项、2 张 M3 工单、4 条 M2 占用）→ 管理员只读与周期薪资视图 → `close-month` 14005 冲突提示 → 复核弹窗。脚本记录与截图见 `evidence/browser-e2e.txt`、`evidence/browser-e2e-db-state.txt`、`evidence/screenshots/m4_fig_*.png`，摘要见工作记录 `docs/report/m4-contract/worklog/20261222-M4-ALL/record.md`。
+- 真实联调：Spring Boot 3 + PG16 + Vite 6 + Edge 无头浏览器完成老人发起（月 30 日跨 2 月，跳过 2027-02）→ 劳务二次确认签约（生成 2 条发生项、2 张 M3 工单、4 条 M2 占用）→ 管理员只读与周期薪资视图 → `close-month` 14005 冲突提示 → 复核弹窗。脚本记录与截图见 `evidence/browser-e2e.txt`、`evidence/browser-e2e-db-state.txt`、`evidence/screenshots/m4_fig_*.png`，摘要见工作记录 `report/raw/m4-contract/worklog/20261222-M4-ALL/record.md`。
 
 ## 8. 合并与待对齐事项
 

@@ -49,8 +49,6 @@ case "$BRANCH" in
   feat/m1-*|fix/m1-*|docs/m1-*)
     ROLE_LABEL="Member 1 (Platform Framework)"
     ALLOWED_PATTERNS=(
-      "docs/report/m1-platform/"
-      "report/chapters/m1-platform/"
       "docs/business/platform.md"
       "harness/tasks/"
       "harness/evidence/"
@@ -109,8 +107,6 @@ case "$BRANCH" in
   feat/m2-*|fix/m2-*|docs/m2-*)
     ROLE_LABEL="Member 2 (Dispatch & Time Window)"
     ALLOWED_PATTERNS=(
-      "docs/report/m2-dispatch/"
-      "report/chapters/m2-dispatch/"
       "docs/business/dispatch.md"
       "harness/tasks/"
       "harness/evidence/"
@@ -142,8 +138,6 @@ case "$BRANCH" in
   feat/m3-*|fix/m3-*|docs/m3-*)
     ROLE_LABEL="Member 3 (Fulfillment & WorkOrder)"
     ALLOWED_PATTERNS=(
-      "docs/report/m3-fulfillment/"
-      "report/chapters/m3-fulfillment/"
       "docs/business/fulfillment.md"
       "harness/tasks/"
       "harness/evidence/"
@@ -175,8 +169,6 @@ case "$BRANCH" in
   feat/m4-*|fix/m4-*|docs/m4-*)
     ROLE_LABEL="Member 4 (Long-Term Contract)"
     ALLOWED_PATTERNS=(
-      "docs/report/m4-contract/"
-      "report/chapters/m4-contract/"
       "docs/business/contract.md"
       "harness/tasks/"
       "harness/evidence/"
@@ -252,8 +244,6 @@ case "$BRANCH" in
   release/*)
     ROLE_LABEL="Release & Integration Assembly"
     ALLOWED_PATTERNS=(
-      "docs/report/shared/"
-      "report/chapters/shared/"
       "harness/evidence/"
       "harness/tasks/"
       "harness/status.md"

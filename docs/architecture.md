@@ -23,13 +23,13 @@ flowchart LR
 | M1 | sys_/m1_ 账号、档案、目录和技能 | 登录授权、用户/服务/技能摘要、按权限只读聚合 |
 | M2 | m2_ 可用段、预约、指派、时间占用、按次结算 | TimeResourceFacade、ReservationFacade、按次账 |
 | M3 | m3_ 工单、快照、履约、事件、异常、评价 | WorkOrderFacade、FulfillmentFacade |
-| M4 | m4_ 合同、变更、计划、发生项、周期结算 | ContractFacade、周期账（主干尚未实现） |
+| M4 | m4_ 合同、变更、计划、发生项、周期结算 | ContractFacade、周期账 |
 
-后端 [backend](../backend/) 是标准 Maven 单工程，`src/main/java/com/homecare` 以技术层为一级包，`controller`、`service`、`mapper`、`entity`、`domain`、`repository`、`config`、`spi` 内按 platform、dispatch、fulfillment、agreement 划分。`auth`、`common/api`、`contract` 为公共能力；启动类 `com.homecare.HomeCareApplication` 扫描 `com.homecare`，Mapper 扫描 `com.homecare.mapper` 子包。各业务领域提供 HomeCareModuleDescriptor，跨领域调用直接使用 `contract` 中的 Java Facade。实际 M2/M3 已装配真实服务，M4 缺席时来源校验失败关闭。测试替身限定于测试用途；测试源码集中在 `backend/src/test/java`。
+后端 [backend](../backend/) 是标准 Maven 单工程，`src/main/java/com/homecare` 以技术层为一级包，`controller`、`service`、`mapper`、`entity`、`domain`、`repository`、`config`、`spi` 内按 platform、dispatch、fulfillment、agreement 划分。`auth`、`common/api`、`contract` 为公共能力；启动类 `com.homecare.HomeCareApplication` 扫描 `com.homecare`，Mapper 扫描 `com.homecare.mapper` 子包。各业务领域提供 HomeCareModuleDescriptor，跨领域调用直接使用 `contract` 中的 Java Facade。装配与场景验证见 [Harness 状态](../harness/status.md)。测试替身限定于测试用途；测试源码集中在 `backend/src/test/java`。
 
-前端 [frontend](../frontend/) 是单一 Vite 工程，角色壳和通用 API 客户端位于 `src`，业务插件位于 `src/views/<领域>/plugin.tsx`，自动发现并按原模块 ID 和固定顺序加载；统一源码别名 `@/`。M1、M3 已接入真实接口，M2 和 M4 仍存在演示适配器。运行状态以 /api/common/health 和 /api/common/modules 及真实请求为准。
+前端 [frontend](../frontend/) 是单一 Vite 工程，角色壳和通用 API 客户端位于 `src`，业务插件位于 `src/views/<领域>/plugin.tsx`，自动发现并按原模块 ID 和固定顺序加载；统一源码别名 `@/`。三端通过实时客户端访问业务接口，演示模式单独验证。运行状态以 /api/common/health 和 /api/common/modules 及真实请求为准。
 
-M4 新实现按上述技术层放入 `agreement` 子包，前端进入 `src/views/agreement`，数据库仍使用 `database/m4_contract`；公共契约继续使用 `contract`，保留 `/api/m4/*` 及 `m4_contract` 运行时 ID。
+M4 按上述技术层放入 `agreement` 子包，前端进入 `src/views/agreement`，数据库仍使用 `database/m4_contract`；公共契约继续使用 `contract`，保留 `/api/m4/*` 及 `m4_contract` 运行时 ID。
 
 数据库目录按模块写入边界组织。应用共用数据库和事务管理器，模块内外键保证本地关系，跨模块仅逻辑引用与 Facade 校验。按 M1→M2→M3→M4 导入已存在 SQL，测试环境使用 Harness 单独容器，禁止连接普通业务库。
 
