@@ -140,6 +140,17 @@ public final class MergeHttpValidation {
                 check(count("select count(*) from m2_time_window_slot where visit_id=? and status='LOCKED'", assignment)==2, "E1 dual locks");
                 check(order.equals(post("/api/m2/reservations", elder, e1).path("orderId").asText()), "E1 repeat returns same order");
                 String path="/api/m3/orders/"+order;
+                // 受限上门资料：仅当次有效指派劳务当天未签退前可读，禁止非指派人/老人读取
+                var contactResp = HTTP.send(HttpRequest.newBuilder(URI.create(base + "/api/m1/orders/" + order + "/contact"))
+                        .header("Authorization", "Bearer " + w1).GET().build(), HttpResponse.BodyHandlers.ofString());
+                var contactJson = JSON.readTree(contactResp.body());
+                check(contactResp.statusCode()==200 && contactJson.path("code").asInt()==0
+                        && !contactJson.at("/data/phone").asText().isBlank()
+                        && !contactJson.at("/data/address").asText().isBlank()
+                        && contactResp.headers().firstValue("Cache-Control").orElse("").contains("no-store"),
+                        "E1 assigned worker reads restricted contact with Cache-Control: no-store");
+                call("GET", "/api/m1/orders/" + order + "/contact", w2, null, false, 403, 10003);
+                call("GET", "/api/m1/orders/" + order + "/contact", elder, null, false, 403, 10003);
                 call("POST", path+"/code", other, null, false, 403, 13002);
                 call("POST", path+"/check-out", w1, Map.of("summary","test"), false, 409, 13007);
                 if(mode.equals("E1") && "1".equals(System.getenv("HC_BROWSER"))){
@@ -152,6 +163,7 @@ public final class MergeHttpValidation {
                     post(path+"/check-in", w1, Map.of("code",code));
                     CLOCK.set(DATE, 11);
                     post(path+"/check-out", w1, Map.of("summary","acceptance"));
+                    call("GET", "/api/m1/orders/" + order + "/contact", w1, null, false, 403, 10003);
                     post(path+"/confirm", elder, null);
                     var record=post(path+"/rating", elder, Map.of("rating",5,"comment","acceptance"));
                     check(record.path("actualMinutes").asInt()==120, "E1 actual minutes 120");
@@ -164,6 +176,9 @@ public final class MergeHttpValidation {
                 check(count("select count(*) from m3_work_order where source_id=?",reservation)==1, "E1 one order after repeat request");
 
                 check(count("select count(*) from m4_period_settlement")==0 && count("select count(*) from m3_work_order where status='COMPLETED'")==1,"E1 completed without contract payroll");
+                var e1Bills = call("GET", "/api/m1/settlements", elder, null, true);
+                check(e1Bills.path("total").asInt()==1 && "ONCE_ORDER".equals(e1Bills.at("/items/0/settlementType").asText()),
+                        "E1 unified M1 settlements returns ONCE_ORDER bill");
                 System.out.println("SCENARIO E1 PASS");
                 if (mode.equals("E7") || mode.equals("all")) {
                     call("PATCH","/api/m1/users/U-ELDER-02/status",admin,Map.of("status","PAUSED"),true);
@@ -323,6 +338,11 @@ public final class MergeHttpValidation {
                 call("POST",review,e,adjust,false,403,10003);
                 call("POST",review,w,adjust,false,403,10003);
                 check(call("GET",M+"settlements?contractId="+id,outsider,null,true).path("items").isEmpty(),"outsider sees no salary");
+                // M1 两轨账单统一只读聚合与跨账号隔离校验
+                check(call("GET","/api/m1/settlements",e,null,true).path("total").asInt()==2,"E7 elder sees both ONCE_ORDER and CONTRACT_PERIOD bills");
+                check(call("GET","/api/m1/settlements",w,null,true).path("total").asInt()==2,"E7 worker sees both ONCE_ORDER and CONTRACT_PERIOD bills");
+                check(call("GET","/api/m1/settlements",admin,null,true).path("total").asInt()==2,"E7 admin sees both tracks globally");
+                check(call("GET","/api/m1/settlements",outsider,null,true).path("total").asInt()==0,"E7 outsider sees zero unified bills");
                 check(count("select count(*) from m4_adjustment")==0,"no unauthorized adjustments");
             }
             check(count("select count(*) from m4_period_settlement where amount=2800 and status='RECORDED'")==1,"recorded 2800");
