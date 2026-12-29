@@ -19,3 +19,9 @@ homecare:
   auth:
     jwt-secret: ${HOMECARE_JWT_SECRET:}
     jwt-ttl: ${HOMECARE_JWT_TTL:PT8H}
+  m2:
+    scheduler-enabled: ${HOMECARE_M2_SCHEDULER_ENABLED:false}
+  m3:
+    scheduler-enabled: ${HOMECARE_M3_SCHEDULER_ENABLED:false}
+  m4:
+    scheduler-enabled: ${HOMECARE_M4_SCHEDULER_ENABLED:false}

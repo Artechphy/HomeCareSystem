@@ -42,13 +42,22 @@ public class OnceBillingService {
         private String reviewerId;
         private String reviewNote;
         private OffsetDateTime reviewedAt;
+        private final OffsetDateTime createdAt;
 
         public OnceSettlement(String settlementId, String orderId, String assignmentId, String elderId,
                               String workerId, String periodLabel, BigDecimal quotedAmount,
                               BigDecimal amount, String status) {
+            this(settlementId, orderId, assignmentId, elderId, workerId, periodLabel, quotedAmount,
+                    amount, status, OffsetDateTime.now(ZoneOffset.ofHours(8)));
+        }
+
+        public OnceSettlement(String settlementId, String orderId, String assignmentId, String elderId,
+                              String workerId, String periodLabel, BigDecimal quotedAmount,
+                              BigDecimal amount, String status, OffsetDateTime createdAt) {
             this.settlementId = settlementId; this.orderId = orderId; this.assignmentId = assignmentId;
             this.elderId = elderId; this.workerId = workerId; this.periodLabel = periodLabel;
             this.quotedAmount = quotedAmount; this.amount = amount; this.status = status;
+            this.createdAt = createdAt == null ? OffsetDateTime.now(ZoneOffset.ofHours(8)) : createdAt;
         }
 
         /** 从数据库行还原完整对象（含复核字段）。 */
@@ -56,8 +65,19 @@ public class OnceBillingService {
                                              String elderId, String workerId, String periodLabel,
                                              BigDecimal quotedAmount, BigDecimal amount, String status,
                                              String reviewerId, String reviewNote, OffsetDateTime reviewedAt) {
+            return restore(settlementId, orderId, assignmentId, elderId, workerId, periodLabel,
+                    quotedAmount, amount, status, reviewerId, reviewNote, reviewedAt,
+                    OffsetDateTime.now(ZoneOffset.ofHours(8)));
+        }
+
+        /** 从数据库行还原完整对象（含复核字段与持久化创建时间）。 */
+        public static OnceSettlement restore(String settlementId, String orderId, String assignmentId,
+                                             String elderId, String workerId, String periodLabel,
+                                             BigDecimal quotedAmount, BigDecimal amount, String status,
+                                             String reviewerId, String reviewNote, OffsetDateTime reviewedAt,
+                                             OffsetDateTime createdAt) {
             OnceSettlement s = new OnceSettlement(settlementId, orderId, assignmentId, elderId, workerId,
-                    periodLabel, quotedAmount, amount, status);
+                    periodLabel, quotedAmount, amount, status, createdAt);
             s.reviewerId = reviewerId;
             s.reviewNote = reviewNote;
             s.reviewedAt = reviewedAt;
@@ -86,10 +106,11 @@ public class OnceBillingService {
         public String reviewerId() { return reviewerId; }
         public String reviewNote() { return reviewNote; }
         public OffsetDateTime reviewedAt() { return reviewedAt; }
+        public OffsetDateTime createdAt() { return createdAt; }
         public SettlementRecordDto toDto() {
             return new SettlementRecordDto(settlementId, SettlementType.ONCE_ORDER, orderId,
                     elderId, workerId, periodLabel, amount, SettlementStatus.valueOf(status),
-                    OffsetDateTime.now(ZoneOffset.ofHours(8)));
+                    createdAt);
         }
     }
 
