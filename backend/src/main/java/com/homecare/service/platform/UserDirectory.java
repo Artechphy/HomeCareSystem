@@ -61,6 +61,20 @@ public class UserDirectory implements UserAuthLookup {
         return findById(userId).orElseThrow(M1Error.USER_NOT_FOUND::exception);
     }
 
+    UserSummaryDto requireSummary(String userId) {
+        return summary(require(userId));
+    }
+
+    /** 仅提取受限上门联系字段（电话与住址），绝不向外暴露整份老人档案。 */
+    com.homecare.contract.visit.VisitTypes.Contact readElderContact(String elderId) {
+        UserEntity user = require(elderId);
+        requireRole(user, RoleCode.ELDER);
+        ElderProfileEntity elder = elders.selectById(user.userId);
+        String phone = user.phone == null ? "" : user.phone.trim();
+        String address = (elder == null || elder.address == null) ? "" : elder.address.trim();
+        return new com.homecare.contract.visit.VisitTypes.Contact(phone, address);
+    }
+
     public PageResult<UserSummaryDto> list(RoleCode role, UserStatus status, int page, int pageSize) {
         var query = new QueryWrapper<UserEntity>()
                 .eq(role != null, "role", role)

@@ -54,6 +54,9 @@ public class WorkerSkillsService {
         if (items.size() != ids.size()) {
             throw M1Error.INVALID_SKILL.exception();
         }
+        if (items.stream().anyMatch(item -> !item.isActive())) {
+            throw M1Error.SERVICE_INACTIVE.exception();
+        }
         workerProfiles.ensureExists(workerId);
         skills.deleteByWorker(workerId);
         if (!ids.isEmpty()) {

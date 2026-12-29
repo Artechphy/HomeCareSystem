@@ -392,7 +392,7 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
             e.periodLabel = s.periodLabel();
             e.amount = s.amount();
             e.status = s.status();
-            e.createdAt = OffsetDateTime.now(SHANGHAI);
+            e.createdAt = s.createdAt();
             e.quotedAmount = s.quotedAmount();
             settlementMapper.insert(e);
         } else {
@@ -410,6 +410,6 @@ public class JdbcM2Store implements TimeResourceStore, DispatchStore, BillingSto
     private static OnceSettlement toSettlement(OnceSettlementEntity e) {
         return OnceSettlement.restore(e.settlementId, e.orderId, e.assignmentId, e.elderId,
                 e.workerId, e.periodLabel, e.quotedAmount, e.amount, e.status,
-                e.reviewerId, e.reviewNote, e.reviewedAt);
+                e.reviewerId, e.reviewNote, e.reviewedAt, e.createdAt);
     }
 }
