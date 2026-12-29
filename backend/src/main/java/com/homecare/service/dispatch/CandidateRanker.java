@@ -55,6 +55,7 @@ public class CandidateRanker {
         for (String workerId : candidates) {
             if (returned.contains(workerId)) continue;
             if (!timeResource.canCover(workerId, window)) continue;
+            if (timeResource.hasOverlap(workerId, window)) continue;
             long load = loadMinutes(workerId, window.serviceDate());
             History h = fulfillment.history(elderId, workerId);
             double R = h.reviews() > 0 ? h.averageStars() / 5.0 : 0.8;

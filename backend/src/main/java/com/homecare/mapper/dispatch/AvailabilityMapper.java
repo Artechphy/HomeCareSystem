@@ -21,6 +21,9 @@ public interface AvailabilityMapper extends BaseMapper<AvailabilityEntity> {
     List<AvailabilityEntity> selectByWorkerAndDate(@Param("workerId") String workerId,
                                                     @Param("date") LocalDate date);
 
+    @Select("SELECT * FROM m2_availability WHERE availability_id = #{id} FOR UPDATE")
+    AvailabilityEntity lockById(@Param("id") String availabilityId);
+
     /** gist 排他：同劳务同日区间重叠即冲突（左闭右开），返回冲突条数。 */
     @Select("""
             SELECT count(*) FROM m2_availability

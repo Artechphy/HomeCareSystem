@@ -25,6 +25,7 @@ public class QuoteService {
     public Quote quote(Window window, Map<String, Integer> minuteByService) {
         if (minuteByService == null || minuteByService.isEmpty()) throw new M2Exception(12001);
         int totalMinutes = 0;
+        BigDecimal rawTotal = BigDecimal.ZERO;
         List<ServiceLine> lines = new ArrayList<>();
         for (Map.Entry<String, Integer> e : minuteByService.entrySet()) {
             int minutes = e.getValue();
@@ -32,15 +33,15 @@ public class QuoteService {
             ServiceItemDto svc = platform.findServiceById(e.getKey())
                     .orElseThrow(() -> new M2Exception(12001));
             if (!svc.isActive()) throw new M2Exception(12001);
-            BigDecimal amount = svc.hourlyRate().multiply(BigDecimal.valueOf(minutes))
-                    .divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP);
+            BigDecimal rawLine = svc.hourlyRate().multiply(BigDecimal.valueOf(minutes));
+            rawTotal = rawTotal.add(rawLine);
+            BigDecimal amount = rawLine.divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP);
             lines.add(new ServiceLine(e.getKey(), minutes, svc.hourlyRate(), amount));
             totalMinutes += minutes;
         }
         int windowMinutes = (int) java.time.Duration.between(window.startTime(), window.endTime()).toMinutes();
         if (totalMinutes != windowMinutes) throw new M2Exception(12001);
-        BigDecimal total = lines.stream().map(ServiceLine::amount)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal total = rawTotal.divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP);
         return new Quote(lines, totalMinutes, total);
     }
 }
