@@ -1,0 +1,15 @@
+BEGIN;
+SET LOCAL TIME ZONE 'Asia/Shanghai';
+INSERT INTO m4_service_contract VALUES ('C1','U-ELDER-01','U-WORKER-01','U-ELDER-01','Q3','ACTIVE','2027-01-01','2027-01-31',NULL,'2026-12-09');
+INSERT INTO m4_recurring_plan VALUES ('P1','C1',1,'WEEKLY',NULL,'09:00','11:00','2027-01-01','2027-02-01','EFFECTIVE',2800);
+INSERT INTO m4_recurring_plan_weekday VALUES ('P1',1);
+INSERT INTO m4_contract_service VALUES ('P1','SVC-01',80),('P1','SVC-02',40);
+INSERT INTO m4_change VALUES ('H1','C1','P1','SIGN','2027-01-01','U-ELDER-01','签约','ACCEPTED','2026-12-09');
+INSERT INTO m4_confirmation VALUES ('H1','U-ELDER-01',true,'2026-12-09'),('H1','U-WORKER-01',true,'2026-12-10');
+INSERT INTO m4_occurrence VALUES
+('V1','C1','P1','2027-01-04','SCHEDULED','O2'),('V2','C1','P1','2027-01-11','SCHEDULED','O3'),
+('V3','C1','P1','2027-01-18','SCHEDULED','O4'),('V4','C1','P1','2027-01-25','SCHEDULED','O5');
+-- 月初计划额，不是已确认收入。
+INSERT INTO m4_period_settlement VALUES
+('C1','U-ELDER-01','U-WORKER-01','B2','2027-01 合同月薪',2800,'PENDING','2027-01-01',2800,'2027-01-01','2027-02-01','[]');
+COMMIT;

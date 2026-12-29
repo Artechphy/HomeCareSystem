@@ -1,4 +1,4 @@
-package com.homecare.core.auth;
+package com.homecare.auth;
 
 public enum UserStatus {
     ACTIVE, PAUSED

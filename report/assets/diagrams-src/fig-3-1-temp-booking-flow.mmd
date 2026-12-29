@@ -1,0 +1,25 @@
+flowchart TD
+    subgraph Elder["老人 ELDER"]
+        E1["浏览 M1 上架目录并组合服务"] --> E2["设定日期、窗口与各项分钟数"]
+        E2 --> E3["查看报价预览并提交预约 (requestId)"]
+    end
+
+    subgraph Dispatch["M2 派单与时间资源"]
+        D1["校验时长和=窗口 & 老人无既有锁"]
+        D2["取 M1 技能交集 + 合并可用段硬过滤"]
+        D3["按 50R + 30F + 20L 确定性降序排序"]
+        D4{"存在下一顺位候选?"}
+        D5["建保存点: 写 ACTIVE 指派 + 锁双方时间窗"]
+        D6["保留预约置为 NO_CANDIDATE\n(严禁擅自平移时间)"]
+        D7["回填 order_id, 预约置为 MATCHED"]
+    end
+
+    subgraph Fulfill["M3 统一履约"]
+        F1["反查指派与双锁\n同事务创建 PENDING_VISIT 工单"]
+    end
+
+    E3 --> D1 --> D2 --> D3 --> D4
+    D4 -->|"否"| D6
+    D4 -->|"是"| D5
+    D5 -->|"并发冲突 23P01 回滚保存点"| D4
+    D5 --> F1 --> D7

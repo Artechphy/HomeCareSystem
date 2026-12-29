@@ -1,0 +1,419 @@
+{
+  "maven_tests": {
+    "com.homecare.spi.platform.M1OfflineWiringTest": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "com.homecare.spi.platform.M1PlatformIntegrationTest": [
+      7,
+      0,
+      0,
+      0
+    ],
+    "com.homecare.auth.JwtTokenServiceTest": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "com.homecare.spi.fulfillment.M3FulfillmentIntegrationTest": [
+      11,
+      0,
+      0,
+      0
+    ]
+  },
+  "runtime_dependencies": {
+    "HikariCP-5.0.1.jar": "26d492397e6775b4296737a8919bf04047afe5827fdd2c08b4557595436b3a2b",
+    "checker-qual-3.31.0.jar": "1cef5f476d22c6fb45387ddd8404f5e821cbd66487be1bdf8ee64871e63451b9",
+    "classmate-1.6.0.jar": "d2fcbd956837a57a1c600dda118d5634136cbd673f30852251e4f0de28fd4ebf",
+    "hibernate-validator-8.0.1.Final.jar": "8c1244a498231091fe723d9666a93444ee9f93607245c6b29829dc5fe57a335c",
+    "jackson-annotations-2.15.4.jar": "f204ebbd552614a22b8531ffe350d47f8fd42c45bb60517c07974dc27a5a1dd3",
+    "jackson-core-2.15.4.jar": "8dc9210dd285db366f45f518dd1e6a9ccfeb0f1a8e184a899fe96d29edf1fd94",
+    "jackson-databind-2.15.4.jar": "0f99ff7719eef3ee85608b3dee6ecf3c698003fe9d6e34eabbfabccdc9b5ac2c",
+    "jackson-datatype-jdk8-2.15.4.jar": "3efb9d55b62f50e64b11fe00625800285fef8781736b80bd206677fb56040aac",
+    "jackson-datatype-jsr310-2.15.4.jar": "472498cbba2726012ff82f86fc8feef9593663bda1a695a17db804a63fa733ff",
+    "jackson-module-parameter-names-2.15.4.jar": "a620ee11f89deae6e2ce6cd5a64d9f2d1480bf08b45ec2f0730bddf9177f37fc",
+    "jakarta.annotation-api-2.1.1.jar": "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe",
+    "jakarta.validation-api-3.0.2.jar": "291c25e6910cc6a7ebd96d4c6baebf6d7c37676c5482c2d96146e901b62c1fc9",
+    "jboss-logging-3.5.3.Final.jar": "7b119460de174195aca412dfed52ca0bbef0ece26c2d74301b6172cfadf4ff59",
+    "jsqlparser-4.9.jar": "54bd92662fbc084f4fc6d46728d066841cac3a8a2fae4a82925c9caeac19f754",
+    "jul-to-slf4j-2.0.13.jar": "fa5ed8f23df2158d0d4d5c82f85cae289d36cc3cd7b7497deff5a37b0b7d7878",
+    "log4j-api-2.21.1.jar": "1db48e180881bef1deb502022006a025a248d8f6a26186789b0c7ce487c602d6",
+    "log4j-to-slf4j-2.21.1.jar": "de143c565ba78b0f2c0be58f132c7aec75e6e1a10845ebda5a4f17c2a35d9990",
+    "logback-classic-1.4.14.jar": "8e832f7263ca606ae36dabb2d8b24c2f43d82cf634e81dad9d1640fa6ee3c596",
+    "logback-core-1.4.14.jar": "f8c2f05f42530b1852739507c1792f0080167850ed8f396444c6913d6617a293",
+    "micrometer-commons-1.12.5.jar": "d5510ea0442638cf09a6b00363ebd73d85e1a408bb3515eb942001d58334dbcb",
+    "micrometer-observation-1.12.5.jar": "888a8dcd3d631257e0c41952f1f5e79f0e77b604c7bee036c098a00eb0d5fab6",
+    "mybatis-3.5.16.jar": "1814d02fccd8dbeadf628cbac8962b1edaab9bfa67e8585c6a3663c48bd8953d",
+    "mybatis-plus-3.5.6.jar": "9f55a3997656c671bbd52cd5d500f7a8a0aa873299c65008e8b5d7ae0d5a4d70",
+    "mybatis-plus-annotation-3.5.6.jar": "3d4566be1ba1eb3bbed0ae55a312c95d38fe0f89520ebda6c16f679759d19ee5",
+    "mybatis-plus-core-3.5.6.jar": "4d5be3f33014f0f2f9445fd7bf11ef302e271e5523b248f907728b652b66bb45",
+    "mybatis-plus-extension-3.5.6.jar": "0a0f747c8499b79b168f5b95535098c5b36286735206813838add98c1f54a872",
+    "mybatis-plus-spring-boot-autoconfigure-3.5.6.jar": "c14c024dfc1c9e77d832646149e1f393223543f59aa89f958ad1a3249b2d8504",
+    "mybatis-plus-spring-boot3-starter-3.5.6.jar": "2583b448b93bdeb6ee9c5829ee4ee60623ffbf53ef34fa674fd8d77a5275343e",
+    "mybatis-spring-3.0.3.jar": "05d660d7d3f156dd957b182a49f5e53f29ac7a4179cf6caaa4ba3f6e76a2e97b",
+    "postgresql-42.6.2.jar": "82629754f309c0b571d1d40ba74fb053855f863752a46ca307c7b3e5860c4b2e",
+    "slf4j-api-2.0.13.jar": "e7c2a48e8515ba1f49fa637d57b4e2f590b3f5bd97407ac699c3aa5efb1204a9",
+    "snakeyaml-2.2.jar": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b",
+    "spring-aop-6.1.6.jar": "32ec3db2653d84e5adbb4aa932c8f825d684d6f588b90a4b8674df419e2375c2",
+    "spring-beans-6.1.6.jar": "c3040d1418ef964eb78a39204e04b6685bc840bd010818200f286159be983f30",
+    "spring-boot-3.2.5.jar": "f0149646b350f16911b4525e0c2031abfd43da4b21ebedfe0d94e53aa21f9a7e",
+    "spring-boot-autoconfigure-3.2.5.jar": "f2c280b60a726e9b9231cf8c80bb0878c8912a946ccf6d5f8804e30a0de741ac",
+    "spring-boot-jarmode-layertools-3.2.5.jar": "d0e458689395e4679cda483f49bc6fbbfbcfee9a117a21cc92b3c74c6eb5635c",
+    "spring-context-6.1.6.jar": "452f82d693ada09ebd54666de9c1ad561cb77a1e9574e2076637c08d0b1393ce",
+    "spring-core-6.1.6.jar": "caf51f3d51c5d95e931f411027688f1dde3986d5f2aad67ff1096ddddac36ac5",
+    "spring-expression-6.1.6.jar": "6e53929ab7abda1a43b7d81cefcc441d187eb41aab493d2f61cc6161512c2d97",
+    "spring-jcl-6.1.6.jar": "bfbd972fbd94dfb40cc2b19de21b769e8157497cf55555523a0e01b468b8e9b8",
+    "spring-jdbc-6.1.6.jar": "4f575ff3515214853590f07ccbdac48947a4bd1246596017fb048ab77d0290ae",
+    "spring-security-crypto-6.2.4.jar": "5a36c1f29d11f0b9ce4b7c54886bd909499eadb0b19be507b6b3992830af23b6",
+    "spring-tx-6.1.6.jar": "dc76ab1629b986555fc83a0f83803aa591b91af46e9d187ac9eb999a99898b8f",
+    "spring-web-6.1.6.jar": "0f33f5530ef848063958b4b437e3df3119c04a92aea58f9e37fc46948cbbde8e",
+    "spring-webmvc-6.1.6.jar": "22f21b895c1d85d54d2357498b7aa2ea4e0e05646a360b98a1b67515f17666a9",
+    "tomcat-embed-core-10.1.20.jar": "d4b04888ede3a3232dc1798f3ae2ed7265f9b0dcf631b4bf16f50b7ed90ba361",
+    "tomcat-embed-el-10.1.20.jar": "cac3dd6fa016dd85f5751438274c2f35955ce3024fec59d6d2fb0fe7c847c2d2",
+    "tomcat-embed-websocket-10.1.20.jar": "e2ec1b5f17c8ae01dcf9b487221f50217c9a03293c0fa98eecdcecd702b4617a"
+  },
+  "compiled_application_types": 205,
+  "m2_domain_assertions": 25,
+  "scenarios": {
+    "E1": {
+      "assertions": 19,
+      "http_requests": 17,
+      "same_normalized_trace": true,
+      "observations": [
+        "PASS single ReservationFacade [m2ReservationFacade]",
+        "PASS real M2 ReservationFacade",
+        "PASS single TimeResourceFacade [timeResourceService]",
+        "PASS real M2 TimeResourceFacade",
+        "PASS single WorkOrderFacade [orderCommandService]",
+        "PASS real M3 WorkOrderFacade",
+        "PASS single FulfillmentFacade [fulfillmentQueryService]",
+        "PASS real M3 FulfillmentFacade",
+        "PASS absent M4 source rejected",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "GET /api/common/modules HTTP 200 code=0",
+        "PASS LIVE module m1_platform",
+        "PASS LIVE module m2_dispatch",
+        "PASS LIVE module m3_fulfillment",
+        "POST /api/m2/availability HTTP 201 code=0",
+        "POST /api/m2/reservations HTTP 201 code=0",
+        "PASS E1 matched",
+        "PASS E1 assignmentId equals visitId",
+        "PASS E1 dual locks",
+        "POST /api/m2/reservations HTTP 201 code=0",
+        "PASS E1 repeat returns same order",
+        "POST /api/m3/orders/ORDER_1/code HTTP 403 code=13002",
+        "POST /api/m3/orders/ORDER_1/check-out HTTP 409 code=13007",
+        "POST /api/m3/orders/ORDER_1/code HTTP 200 code=0",
+        "POST /api/m3/orders/ORDER_1/check-in HTTP 403 code=13002",
+        "POST /api/m3/orders/ORDER_1/check-in HTTP 200 code=0",
+        "POST /api/m3/orders/ORDER_1/check-out HTTP 200 code=0",
+        "POST /api/m3/orders/ORDER_1/confirm HTTP 200 code=0",
+        "POST /api/m3/orders/ORDER_1/rating HTTP 200 code=0",
+        "PASS E1 actual minutes 120",
+        "PASS E1 one settlement 86.67 after repeat scan",
+        "PASS E1 one order after repeat request",
+        "SCENARIO E1 PASS"
+      ]
+    },
+    "E4": {
+      "assertions": 19,
+      "http_requests": 12,
+      "same_normalized_trace": true,
+      "observations": [
+        "PASS single ReservationFacade [m2ReservationFacade]",
+        "PASS real M2 ReservationFacade",
+        "PASS single TimeResourceFacade [timeResourceService]",
+        "PASS real M2 TimeResourceFacade",
+        "PASS single WorkOrderFacade [orderCommandService]",
+        "PASS real M3 WorkOrderFacade",
+        "PASS single FulfillmentFacade [fulfillmentQueryService]",
+        "PASS real M3 FulfillmentFacade",
+        "PASS absent M4 source rejected",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "GET /api/common/modules HTTP 200 code=0",
+        "PASS LIVE module m1_platform",
+        "PASS LIVE module m2_dispatch",
+        "PASS LIVE module m3_fulfillment",
+        "POST /api/m2/availability HTTP 201 code=0",
+        "POST /api/m2/availability HTTP 201 code=0",
+        "POST /api/m2/reservations HTTP 201 code=0",
+        "POST /api/m3/orders/ORDER_1/code HTTP 200 code=0",
+        "POST /api/m2/assignments/A-00000002/return HTTP 200 code=0",
+        "PASS E4 new assignment",
+        "PASS E4 two locks released",
+        "PASS E4 old assignment returned",
+        "PASS E4 replacement has two locks",
+        "PASS E4 replacement worker differs",
+        "POST /api/m3/orders/ORDER_1/check-in HTTP 409 code=13007",
+        "PASS E4 old order cancelled",
+        "PASS E4 exactly one valid order",
+        "SCENARIO E4 PASS"
+      ]
+    },
+    "E7": {
+      "assertions": 22,
+      "http_requests": 20,
+      "same_normalized_trace": true,
+      "observations": [
+        "PASS single ReservationFacade [m2ReservationFacade]",
+        "PASS real M2 ReservationFacade",
+        "PASS single TimeResourceFacade [timeResourceService]",
+        "PASS real M2 TimeResourceFacade",
+        "PASS single WorkOrderFacade [orderCommandService]",
+        "PASS real M3 WorkOrderFacade",
+        "PASS single FulfillmentFacade [fulfillmentQueryService]",
+        "PASS real M3 FulfillmentFacade",
+        "PASS absent M4 source rejected",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "POST /api/common/auth/login HTTP 200 code=0",
+        "GET /api/common/modules HTTP 200 code=0",
+        "PASS LIVE module m1_platform",
+        "PASS LIVE module m2_dispatch",
+        "PASS LIVE module m3_fulfillment",
+        "POST /api/m2/availability HTTP 201 code=0",
+        "POST /api/m2/reservations HTTP 201 code=0",
+        "PASS E1 matched",
+        "PASS E1 assignmentId equals visitId",
+        "PASS E1 dual locks",
+        "POST /api/m2/reservations HTTP 201 code=0",
+        "PASS E1 repeat returns same order",
+        "POST /api/m3/orders/ORDER_1/code HTTP 403 code=13002",
+        "POST /api/m3/orders/ORDER_1/check-out HTTP 409 code=13007",
+        "POST /api/m3/orders/ORDER_1/code HTTP 200 code=0",
+        "POST /api/m3/orders/ORDER_1/check-in HTTP 403 code=13002",
+        "POST /api/m3/orders/ORDER_1/check-in HTTP 200 code=0",
+        "POST /api/m3/orders/ORDER_1/check-out HTTP 200 code=0",
+        "POST /api/m3/orders/ORDER_1/confirm HTTP 200 code=0",
+        "POST /api/m3/orders/ORDER_1/rating HTTP 200 code=0",
+        "PASS E1 actual minutes 120",
+        "PASS E1 one settlement 86.67 after repeat scan",
+        "PASS E1 one order after repeat request",
+        "SCENARIO E1 PASS",
+        "PATCH /api/m1/users/U-ELDER-02/status HTTP 200 code=0",
+        "POST /api/m2/reservations HTTP 403 code=10005",
+        "PASS E7 suspended account creates no reservation",
+        "PASS E7 unauthorized requests did not alter E1 record",
+        "POST /api/m2/settlements/B-00000003/review HTTP 403 code=10003",
+        "PASS E7 ordinary user cannot review",
+        "SCENARIO E7 PARTIAL"
+      ]
+    },
+    "before_verify": {
+      "E1": "passed",
+      "E2": "blocked",
+      "E3": "blocked",
+      "E4": "passed",
+      "E5": "blocked",
+      "E6": "blocked",
+      "E7": "partial"
+    },
+    "after_verify": {
+      "E1": "passed",
+      "E2": "blocked",
+      "E3": "blocked",
+      "E4": "passed",
+      "E5": "blocked",
+      "E6": "blocked",
+      "E7": "partial"
+    }
+  },
+  "browser_pages": {
+    "home": true,
+    "login": true,
+    "orders": true,
+    "detail": true,
+    "worker": true,
+    "admin": true
+  },
+  "browser_errors": [],
+  "browser_requests": [
+    {
+      "method": "GET",
+      "path": "/api/client.ts",
+      "status": 200,
+      "before_count": 2,
+      "after_count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/common/auth/me",
+      "status": 200,
+      "before_count": 2,
+      "after_count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/common/health",
+      "status": 200,
+      "before_count": 4,
+      "after_count": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/common/modules",
+      "status": 200,
+      "before_count": 4,
+      "after_count": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/m1/services?page=1&pageSize=100",
+      "status": 200,
+      "before_count": 7,
+      "after_count": 7
+    },
+    {
+      "method": "GET",
+      "path": "/api/m1/users?page=1&pageSize=100",
+      "status": 200,
+      "before_count": 1,
+      "after_count": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/m3/orders/O1/record",
+      "status": 200,
+      "before_count": 1,
+      "after_count": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/m3/orders/O5",
+      "status": 200,
+      "before_count": 2,
+      "after_count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/m3/orders/O5/events",
+      "status": 200,
+      "before_count": 2,
+      "after_count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/m3/orders/O5/record",
+      "status": 200,
+      "before_count": 2,
+      "after_count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/m3/orders?page=1&pageSize=100",
+      "status": 200,
+      "before_count": 2,
+      "after_count": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/common/auth/login",
+      "status": 200,
+      "before_count": 5,
+      "after_count": 5
+    }
+  ],
+  "screenshots": {
+    "home": {
+      "pixel_equal": true,
+      "size_before": [
+        1440,
+        995
+      ],
+      "size_after": [
+        1440,
+        995
+      ],
+      "difference_bbox": null
+    },
+    "login": {
+      "pixel_equal": true,
+      "size_before": [
+        1440,
+        995
+      ],
+      "size_after": [
+        1440,
+        995
+      ],
+      "difference_bbox": null
+    },
+    "orders": {
+      "pixel_equal": true,
+      "size_before": [
+        1440,
+        995
+      ],
+      "size_after": [
+        1440,
+        995
+      ],
+      "difference_bbox": null
+    },
+    "detail": {
+      "pixel_equal": true,
+      "size_before": [
+        1440,
+        995
+      ],
+      "size_after": [
+        1440,
+        995
+      ],
+      "difference_bbox": null
+    },
+    "worker": {
+      "pixel_equal": true,
+      "size_before": [
+        1440,
+        995
+      ],
+      "size_after": [
+        1440,
+        995
+      ],
+      "difference_bbox": null
+    },
+    "admin": {
+      "pixel_equal": false,
+      "size_before": [
+        1440,
+        2561
+      ],
+      "size_after": [
+        1440,
+        2561
+      ],
+      "difference_bbox": [
+        930,
+        1314,
+        1377,
+        1344
+      ]
+    }
+  },
+  "offline": {
+    "normalized_page_text_equal": true,
+    "registered_modes": {
+      "m1_platform": "LIVE",
+      "m2_dispatch": "MOCK_ADAPTER",
+      "m3_fulfillment": "LIVE",
+      "m4_contract": "MOCK_ADAPTER"
+    },
+    "observation": "Only instructions naming plugin file paths changed; static production build served without backend."
+  }
+}

@@ -2,6 +2,10 @@
 
 > 原始详细设计整合。规则状态见 [决策](../decisions.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
 
+## 已确认的界面与交互设计（待实现）
+
+[安居照护三端 UI 设计 V1](three-portals.md) · 场景 25。相邻任务在日历中提示衔接风险。沿用左闭右开的时间窗口，11:00 结束与 11:00 开始可相邻，不强制增加通勤缓冲，不虚构路程。
+
 ## 目标与用例
 
 临时需求必须在老人指定的完整窗口内落地。先识别不可派原因，再排序，冲突时不可擅自平移窗口。
@@ -90,7 +94,7 @@ ReservationController → DispatchService → AvailabilityMapper / AssignmentMap
 
 每分钟扫描未终结指派，按 Key 读取 M3.evidence。COMPLETED 且无异常，按 Σ(约定分钟 × 预约时薪) / 60 最后 HALF_UP 至分。R1 为 86.67 元。曾有异常或 TERMINATED 建 PENDING，平台逐单确认金额与原因，同额 RECORDED、改额 ADJUSTED，禁止再次调整已结记录。取消不结算。按工单、指派分别唯一，状态回写和结算同事务，故障下次重试。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/modules/m2_dispatch/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 

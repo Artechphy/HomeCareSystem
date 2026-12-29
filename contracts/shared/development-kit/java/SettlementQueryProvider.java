@@ -1,8 +1,8 @@
-package com.homecare.core.contract.visit;
+package com.homecare.contract.visit;
 
 import java.util.*;
-import com.homecare.core.contract.visit.VisitTypes.*;
-import com.homecare.core.contract.*;
+import com.homecare.contract.visit.VisitTypes.*;
+import com.homecare.contract.*;
 
 public interface SettlementQueryProvider {
     SettlementRecordDto.SettlementType type();

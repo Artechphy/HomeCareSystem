@@ -1,0 +1,165 @@
+erDiagram
+    m1_user {
+        varchar_32 user_id PK
+        varchar_8 role "ELDER|WORKER|ADMIN"
+        varchar_64 name
+        varchar_32 phone UK
+        varchar_8 status "ACTIVE|PAUSED"
+    }
+    sys_user_credential {
+        varchar_32 user_id PK,FK
+        varchar_100 password_hash
+        timestamptz updated_at
+    }
+    m1_elder_profile {
+        varchar_32 user_id PK,FK
+        varchar_8 user_role "ELDER"
+        smallint age
+        varchar_255 address
+        text emergency_note
+    }
+    m1_worker_profile {
+        varchar_32 user_id PK,FK
+        varchar_8 user_role "WORKER"
+        numeric_3_2 rating
+        int completed_orders
+        text available_summary
+    }
+    m1_service_item {
+        varchar_32 service_id PK
+        varchar_32 category
+        varchar_64 name
+        int default_duration_min
+        numeric_10_2 hourly_rate
+        boolean is_active
+        text description
+    }
+    m1_worker_skill {
+        varchar_32 worker_id PK,FK
+        varchar_32 service_id PK,FK
+    }
+    m2_availability {
+        varchar_32 availability_id PK
+        varchar_32 worker_id
+        date service_date
+        time start_time
+        time end_time "GiST排他"
+    }
+    m2_reservation {
+        varchar_32 reservation_id PK
+        varchar_32 elder_id UK
+        varchar_32 request_id UK
+        varchar_32 status
+        date service_date
+        time start_time
+        time end_time
+        timestamptz created_at
+    }
+    m2_reservation_service {
+        varchar_32 reservation_id PK,FK
+        varchar_32 service_id PK
+        int minutes
+        numeric_10_2 hourly_rate
+    }
+    m2_assignment {
+        varchar_32 assignment_id PK
+        varchar_32 reservation_id FK
+        varchar_32 worker_id UK
+        numeric_6_3 score
+        text reason
+        varchar_32 status "部分唯一"
+        varchar_32 order_id UK
+        timestamptz created_at
+        timestamptz ended_at
+    }
+    m2_time_window_slot {
+        varchar_32 slot_id PK
+        varchar_32 owner_id "GiST排他"
+        varchar_32 owner_role
+        varchar_32 source_type
+        varchar_32 source_id
+        varchar_32 visit_id
+        varchar_32 status "LOCKED|RELEASED"
+        date service_date
+        time start_time
+        time end_time
+    }
+    m2_once_settlement {
+        varchar_32 settlement_id PK
+        varchar_32 order_id UK
+        varchar_32 assignment_id FK,UK
+        varchar_32 elder_id
+        varchar_32 worker_id
+        numeric_10_2 quoted_amount
+        numeric_10_2 amount
+        varchar_32 status
+    }
+    m3_work_order {
+        varchar_32 order_id PK
+        varchar_32 source_type
+        varchar_32 source_id
+        varchar_32 visit_id
+        varchar_32 plan_id
+        varchar_80 idempotency_key UK
+        char_64 payload_hash
+        varchar_32 status
+        text code_digest
+        timestamptz code_expires_at
+        int failed_attempts
+        date service_date
+        time start_time
+        time end_time
+    }
+    m3_work_order_service {
+        varchar_32 order_id PK,FK
+        varchar_32 service_id PK
+        int minutes
+        text service_name
+    }
+    m3_fulfillment_record {
+        varchar_32 record_id PK
+        varchar_32 order_id FK,UK
+        timestamptz checkin_at
+        timestamptz checkout_at
+        int actual_minutes
+        text summary
+        timestamptz confirmed_at
+    }
+    m3_transition {
+        varchar_32 event_id PK
+        varchar_32 order_id FK
+        varchar_32 from_status
+        varchar_32 to_status
+        varchar_32 actor_id
+        text reason
+        timestamptz created_at
+    }
+    m3_exception {
+        varchar_32 case_id PK
+        varchar_32 order_id FK
+        varchar_32 kind
+        varchar_32 reported_by
+        text reason
+        varchar_32 decision "部分唯一未决"
+        varchar_32 reviewer_id
+    }
+    m3_rating {
+        varchar_32 order_id PK,FK
+        smallint rating "1..5"
+        text comment
+        timestamptz created_at
+    }
+
+    m1_user ||--|| sys_user_credential : FK
+    m1_user ||--o| m1_elder_profile : FK
+    m1_user ||--o| m1_worker_profile : FK
+    m1_worker_profile ||--o{ m1_worker_skill : FK
+    m1_service_item ||--o{ m1_worker_skill : FK
+    m2_reservation ||--|{ m2_reservation_service : FK
+    m2_reservation ||--o{ m2_assignment : FK
+    m2_assignment ||--o| m2_once_settlement : FK
+    m3_work_order ||--|{ m3_work_order_service : FK
+    m3_work_order ||--|| m3_fulfillment_record : FK
+    m3_work_order ||--|{ m3_transition : FK
+    m3_work_order ||--o{ m3_exception : FK
+    m3_work_order ||--o| m3_rating : FK

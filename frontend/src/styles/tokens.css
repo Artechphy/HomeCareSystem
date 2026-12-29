@@ -1,0 +1,231 @@
+:root {
+  /* ===== Shared Semantic & Neutral Tokens ===== */
+  --bg-canvas: #f2f5f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f7;
+  --bg-elevated: #fafcff;
+
+  --ink-primary: #153b58;
+  --ink-secondary: #4a6275;
+  --ink-muted: #5d7384;
+
+  --border-subtle: #dfe9f2;
+  --border-strong: #b6c8d8;
+
+  /* Default Brand (overridden per portal via data-portal) */
+  --brand-primary: #185e99;
+  --brand-primary-deep: #124b7c;
+  --brand-primary-hover: #134e80;
+  --brand-navy: #203c53;
+  --brand-soft: #e6f2fc;
+  --brand-border: #b3d4f0;
+
+  /* ===== Elder Portal Palette (浅蓝 #D9EEFF / 雾蓝白 #F5FAFF / 深蓝 #153B58 / 暖杏 #F5C88B) ===== */
+  --elder-bg: #f5faff;
+  --elder-hero-bg: #d9eeff;
+  --elder-hero-bg-end: #eaf5ff;
+  --elder-ink: #153b58;
+  --elder-ink-muted: #466680;
+  --elder-primary: #185e99;
+  --elder-primary-hover: #124c7d;
+  --elder-apricot: #f5c88b;
+  --elder-apricot-soft: #fdf2e0;
+  --elder-border: #dcebf7;
+
+  /* ===== Worker Portal Palette (湖水蓝 #226B83 / 雾灰蓝 #F2F5F8) ===== */
+  --worker-bg: #f2f5f8;
+  --worker-primary: #1f7083;
+  --worker-primary-deep: #175968;
+  --worker-primary-soft: #e6f4f5;
+  --worker-hero-bg: #eef9f9;
+  --worker-hero-border: #cfe7e8;
+  --worker-ink: #15333d;
+  --worker-ink-muted: #4f6a74;
+
+  /* ===== Admin Portal Palette (深海蓝 #203C53 / 雾灰蓝 #F2F5F8) ===== */
+  --admin-sidebar-bg: #203c53;
+  --admin-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --admin-sidebar-active: #1b75f0;
+  --admin-bg: #f2f5f8;
+  --admin-ink: #152b3c;
+  --admin-ink-muted: #556b7d;
+  --admin-primary: #1b75f0;
+  --admin-primary-hover: #1461cc;
+
+  /* ===== Cross-Portal Status & Dual-Track Semantic Tokens ===== */
+  --track-temp: #c05621;
+  --track-temp-soft: #fff4ea;
+  --track-temp-border: #f5c194;
+
+  --track-contract: #185e99;
+  --track-contract-soft: #e9f3fc;
+  --track-contract-border: #a7cdf0;
+
+  --status-ok: #137a5d;
+  --status-ok-soft: #e8f8f2;
+  --status-ok-border: #8adcc0;
+
+  --status-warn: #b26510;
+  --status-warn-soft: #fff5e3;
+  --status-warn-border: #f5c97a;
+
+  --status-danger: #b74336;
+  --status-danger-soft: #fdeeed;
+  --status-danger-border: #eab1aa;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 10px rgba(21, 59, 88, 0.05);
+  --shadow-md: 0 12px 30px rgba(21, 59, 88, 0.11);
+
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Portal-adaptive typography defaults */
+  --portal-body-size: 16px;
+  --portal-line-height: 1.6;
+  font-size: 16px;
+}
+
+/* Portal-specific root themes */
+:root[data-portal="ELDER"] {
+  --bg-canvas: var(--elder-bg);
+  --ink-primary: var(--elder-ink);
+  --ink-secondary: var(--elder-ink-muted);
+  --border-subtle: var(--elder-border);
+  --brand-primary: var(--elder-primary);
+  --brand-primary-deep: var(--elder-primary-hover);
+  --brand-primary-hover: var(--elder-primary-hover);
+  --brand-soft: #e6f3ff;
+  --brand-border: #add2f2;
+  --portal-body-size: 18px;
+  --portal-line-height: 1.7;
+}
+
+:root[data-portal="WORKER"] {
+  --bg-canvas: var(--worker-bg);
+  --ink-primary: var(--worker-ink);
+  --ink-secondary: var(--worker-ink-muted);
+  --brand-primary: var(--worker-primary);
+  --brand-primary-deep: var(--worker-primary-deep);
+  --brand-primary-hover: var(--worker-primary-deep);
+  --brand-soft: var(--worker-primary-soft);
+  --brand-border: #a7d4db;
+  --portal-body-size: 16px;
+  --portal-line-height: 1.6;
+}
+
+:root[data-portal="ADMIN"] {
+  --bg-canvas: var(--admin-bg);
+  --ink-primary: var(--admin-ink);
+  --ink-secondary: var(--admin-ink-muted);
+  --brand-primary: var(--admin-primary);
+  --brand-primary-deep: var(--admin-primary-hover);
+  --brand-primary-hover: var(--admin-primary-hover);
+  --brand-soft: #eaf2ff;
+  --brand-border: #b2cffc;
+  --portal-body-size: 15px;
+  --portal-line-height: 1.5;
+}
+
+/* ===== Accessibility Modes: standard / care-large / high-contrast ===== */
+:root[data-a11y-mode="care-large"] {
+  font-size: 19px;
+}
+
+:root[data-portal="ELDER"][data-a11y-mode="care-large"] {
+  font-size: 19.5px;
+}
+
+:root[data-a11y-mode="high-contrast"] {
+  font-size: 19px;
+  --bg-canvas: #ffffff;
+  --elder-bg: #ffffff;
+  --worker-bg: #ffffff;
+  --admin-bg: #ffffff;
+  --bg-subtle: #edf2f7;
+  --ink-primary: #000000;
+  --elder-ink: #000000;
+  --worker-ink: #000000;
+  --admin-ink: #000000;
+  --ink-secondary: #111827;
+  --ink-muted: #1f2937;
+  --border-subtle: #1e293b;
+  --border-strong: #000000;
+  --elder-border: #1e293b;
+  --brand-primary: #0a4685;
+  --brand-primary-deep: #06315e;
+  --elder-primary: #0a4685;
+  --worker-primary: #0f5262;
+  --admin-primary: #0a46b8;
+  --status-danger: #991b1b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: var(--portal-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 999;
+  background: var(--brand-primary);
+  color: #fff;
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

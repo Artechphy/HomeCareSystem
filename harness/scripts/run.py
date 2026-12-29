@@ -26,7 +26,7 @@ CONTAINER = f"home-care-harness-{OWNER}"
 USER = "hc_harness"
 MODULES = ("m1_platform", "m2_dispatch", "m3_fulfillment", "m4_contract")
 SCENARIOS = tuple(f"E{i}" for i in range(1, 8))
-SHELL = ROOT / "frontend/shell"
+SHELL = ROOT / "frontend"
 
 
 class Blocked(Exception):
@@ -159,9 +159,11 @@ def schema_files():
         yield seed
 
 
-def import_seed(state, database):
+def import_seed(state, database, *, actors_only=False):
     own_container(state)
     for path in schema_files():
+        if actors_only and path.name == "02_seed.sql" and path.parent.name != "m1_platform":
+            continue
         with path.open("rb") as source:
             result = subprocess.run(["docker", "exec", "-i", state["container"], "psql", "-U", USER,
                                      "-d", database, "-v", "ON_ERROR_STOP=1"],
@@ -186,11 +188,11 @@ def seed(state):
     save_state(state)
 
 
-def fresh_db(state):
+def fresh_db(state, *, actors_only=False):
     ensure_db(state)
     database = "hcmerge_" + secrets.token_hex(6)
     output(["docker", "exec", state["container"], "createdb", "-U", USER, database])
-    import_seed(state, database)
+    import_seed(state, database, actors_only=actors_only)
     return database
 
 
@@ -232,7 +234,7 @@ def build_backend(state, evidence, *, verify=False):
     ensure_db(state)
     database = fresh_db(state) if verify else "hcmerge"
     env = test_env(state, database)
-    logged(["mvn", "-f", "backend/core/pom.xml", "clean", "verify" if verify else "package"] +
+    logged(["mvn", "-f", "backend/pom.xml", "clean", "verify" if verify else "package"] +
            ([] if verify else ["-DskipTests"]), evidence / "maven.log", env=env)
     return env
 
@@ -290,7 +292,7 @@ def up(state, evidence):
     seed(state)
     if not managed_service(state, "backend"):
         build_backend(state, evidence, verify=False)
-        jar = next((ROOT / "backend/core/target").glob("home-care-*.jar"))
+        jar = next((ROOT / "backend/target").glob("home-care-*.jar"))
         runtime_jar = RUNTIME / "backend.jar"
         shutil.copyfile(jar, runtime_jar)
         port = free_port()
@@ -386,7 +388,7 @@ def doctor(state):
 
 def contract_check(evidence, env):
     kit = ROOT / "contracts/shared/development-kit"
-    runtime = ROOT / "backend/core/src/main/java/com/homecare/core/contract/visit"
+    runtime = ROOT / "backend/src/main/java/com/homecare/contract/visit"
     for path in sorted((kit / "java").glob("*.java")):
         normalize = lambda p: "\n".join(line.rstrip() for line in p.read_text().splitlines()).strip()
         if not (runtime / path.name).exists() or normalize(path) != normalize(runtime / path.name):
@@ -412,10 +414,15 @@ def contract_check(evidence, env):
 
 def check(state, evidence):
     env = build_backend(state, evidence, verify=True)
+    # Execute the actual module constraints against an independent seeded database.
+    database = fresh_db(state)
+    for path in sorted((ROOT / "database").glob("*/03_verify_constraints.sql")):
+        sql(state, database, path.read_text())
+        print("Verified", path.relative_to(ROOT))
     install_frontend(evidence, build=True)
     contract_check(evidence, env)
-    # Copy historical pure-Java runner to evidence so original logs stay untouched.
-    tests = ROOT / "report/chapters/m2-dispatch/tests"
+    # Copy pure-Java runner to evidence so original logs stay untouched.
+    tests = ROOT / "tests/m2_dispatch"
     if tests.exists():
         copy = evidence / "m2-domain"
         copy.mkdir()
@@ -430,40 +437,36 @@ def check(state, evidence):
 def verify(state, evidence, requested, results):
     targets = SCENARIOS if requested == "all" else (requested,)
     for scenario in targets:
-        if scenario in {"E2", "E3", "E5", "E6"}:
-            results[scenario] = {"status": "blocked", "reason": "M4 full contract runner not implemented"}
-        else:
-            results[scenario] = {"status": "unverified", "reason": "not yet executed"}
-    supported = [s for s in targets if s in {"E1", "E4", "E7"}]
-    if not supported:
-        return
+        results[scenario] = {"status": "unverified", "reason": "not yet executed"}
     env = build_backend(state, evidence, verify=False)
-    jar = next((ROOT / "backend/core/target").glob("home-care-*.jar"))
+    jar = next((ROOT / "backend/target").glob("home-care-*.jar"))
     build = evidence / "http-runner"
     build.mkdir()
     with zipfile.ZipFile(jar) as archive:
         for entry in archive.namelist():
             if entry.startswith("BOOT-INF/lib/") and entry.endswith(".jar"):
                 archive.extract(entry, build)
-    classpath = f"{ROOT / 'backend/core/target/classes'}:{build / 'BOOT-INF/lib/*'}"
+    classpath = f"{ROOT / 'backend/target/classes'}:{build / 'BOOT-INF/lib/*'}"
     logged(["javac", "-cp", classpath, "-d", str(build), "tests/e2e/MergeHttpValidation.java"],
            evidence / "http-compile.log", env=env)
-    for scenario in supported:
+    for scenario in targets:
         try:
-            database = fresh_db(state)
+            database = fresh_db(state, actors_only=True)
             env = test_env(state, database)
             # This is the repository's synthetic demo password, not a personal credential.
             env["HC_ACCEPTANCE_PASSWORD"] = os.environ.get("HC_ACCEPTANCE_PASSWORD", "HomeCare@2026")
+            env["HC_PROOF"] = str(evidence)
             logfile = evidence / f"{scenario}.log"
             logged(["java", "-cp", f"{build}:{classpath}", "integration.MergeHttpValidation", scenario],
                    logfile, env=env)
-            marker = f"SCENARIO {scenario} " + ("PARTIAL" if scenario == "E7" else "PASS")
+            partial = scenario == "E5" and "SCENARIO E5 PARTIAL" in logfile.read_text()
+            marker = f"SCENARIO {scenario} " + ("PARTIAL" if partial else "PASS")
             if marker not in logfile.read_text():
                 raise Failed(f"{scenario} did not emit its completion marker.")
-            results[scenario] = {"status": "partial" if scenario == "E7" else "passed",
-                                 "reason": "real HTTP + PG16; M4 portion blocked" if scenario == "E7"
-                                           else "real HTTP + PG16 assertions",
+            results[scenario] = {"status": "passed", "reason": "real HTTP + PG16 assertions",
                                  "evidence": logfile.name}
+            if partial:
+                results[scenario].update(status="partial", reason="accepted leave retained but date rescheduled; policy review needed")
         except (Failed, Blocked) as exc:
             results[scenario] = {"status": "failed" if isinstance(exc, Failed) else "blocked", "reason": str(exc)}
     shutil.rmtree(build)

@@ -1,4 +1,4 @@
-package com.homecare.core.contract.visit;
+package com.homecare.contract.visit;
 
 import java.time.*;
 import java.util.*;

@@ -1,4 +1,4 @@
-package com.homecare.core.contract;
+package com.homecare.contract;
 
 import java.math.BigDecimal;
 

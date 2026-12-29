@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph FE["前端三角色交互壳 (React 19 + Vite 6)"]
+        Shell["三角色壳 (ELDER / WORKER / ADMIN) + 适老化设计令牌"]
+        P1["M1 平台插件 (实装)"]
+        P2["M2 派单插件 (演示占位)"]
+        P3["M3 履约插件 (实装)"]
+        P4["M4 合同插件 (演示占位)"]
+        Shell --> P1 & P2 & P3 & P4
+    end
+
+    subgraph API["公共接入与鉴权层 (Spring MVC)"]
+        Auth["JWT 解析 + AuthInterceptor 实时权限/归属校验"]
+        Env["统一 API 信封 (code/message/data/traceId) + 错误码分段"]
+        Auth --> Env
+    end
+
+    subgraph MOD["后端模块化单体核心域 (com.homecare)"]
+        M1["M1 platform\n账号/档案/目录/技能/只读聚合"]
+        M2["M2 dispatch\n可用段/预约/派单/双锁/按次账"]
+        M3["M3 fulfillment\n统一工单/服务码/履约/异常/评价"]
+        M4["M4 agreement (设计态)\n长期合同/全期排班/月薪复核"]
+        Contract["com.homecare.contract\nJava Facade 公共契约"]
+    end
+
+    subgraph DB["单一 PostgreSQL 16 (按模块隔离写权限)"]
+        DB1[("sys_* / m1_* (6表)")]
+        DB2[("m2_* (6表, btree_gist)")]
+        DB3[("m3_* (6表)")]
+        DB4[("m4_* (9表, 设计态)")]
+    end
+
+    P1 & P2 & P3 & P4 --> Auth
+    Env --> M1 & M2 & M3 & M4
+    M2 & M4 -->|"Facade 同事务调用"| Contract
+    Contract --> M1 & M3
+    M4 -->|"双锁占用"| M2
+    M3 -. "独立只读 Reader 反查来源与双锁" .-> M2 & M4
+    M1 --> DB1
+    M2 --> DB2
+    M3 --> DB3
+    M4 --> DB4

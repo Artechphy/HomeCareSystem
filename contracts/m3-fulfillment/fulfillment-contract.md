@@ -16,7 +16,7 @@
 
 ## 2. 跨模块 Java 门面（供 M2 / M4 进程内调用）
 
-接口源码位于 `backend/modules/m3_fulfillment/src/main/java/com/homecare/core/contract/visit/`（与 M2 分支 `core/contract/visit` 同名同内容，合并时去重保留一份，见该目录 `PACKAGE-NOTE.txt`）。
+接口源码位于 `backend/src/main/java/com/homecare/contract/visit/`，统一保留一份公共契约。
 
 ### 2.1 `WorkOrderFacade`（由 `OrderCommandService` 实现）
 
@@ -164,7 +164,7 @@ COMPLETED     --> COMPLETED       : 老人一次评价（状态不变）
 | `homecare.m3.scheduler-enabled` | `false` | 是否启用缺勤扫描定时任务 |
 | `homecare.m3.absent-sweep-ms` / `absent-sweep-initial-ms` | `60000` | 扫描周期 / 首次延迟（毫秒） |
 
-- 模块描述：`com.homecare.m3.M3ModuleDescriptor`（`@Component`），`/api/common/modules` 可见 `m3_fulfillment` 为 `LIVE`。
+- 模块描述：`com.homecare.spi.fulfillment.M3ModuleDescriptor`（`@Component`），`/api/common/modules` 可见 `m3_fulfillment` 为 `LIVE`。
 - 自动配置：`resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 注册 `M3UpstreamAutoConfiguration`。
 - SQL 不在应用启动时自动执行，需按 `database/m3_fulfillment/` 顺序导入。
 
@@ -172,7 +172,7 @@ COMPLETED     --> COMPLETED       : 老人一次评价（状态不变）
 
 ## 7. 前端插件
 
-- 路径：`frontend/modules/m3_fulfillment/{plugin.tsx, FulfillmentView.tsx, m3Api.ts}`；`plugin.tsx` 默认导出 `ModulePlugin`，`id='m3_fulfillment'`、`mode='LIVE'`，壳工程通过 `import.meta.glob` 自动替换内置 `MOCK_ADAPTER`，未改动 `frontend/shell/`。
+- 路径：`frontend/src/views/fulfillment/{plugin.tsx, FulfillmentView.tsx, m3Api.ts}`；`plugin.tsx` 默认导出 `ModulePlugin`，`id='m3_fulfillment'`、`mode='LIVE'`，壳工程通过 `import.meta.glob` 自动替换内置 `MOCK_ADAPTER`。
 - 路由：`m3-fulfillment-view`（`allowedRoles: ELDER/WORKER/ADMIN`，`portal: 'SHARED'`，`order: 30`），按当前登录角色在同一页面切换三端工作面：
   - 老人端：待上门签发/刷新服务码（6 位大字 + 倒计时）、待确认核对凭证并确认完成、完成后 1–5 星评价一次、登记异议/异常、异常处理中与历史流水；
   - 劳务端：待上门输入 6 位码签到、服务中到达约定结束时间后填写说明签退、登记异常、历史记录；
@@ -183,9 +183,9 @@ COMPLETED     --> COMPLETED       : 老人一次评价（状态不变）
 
 ## 8. 验证与证据
 
-- 后端集成测试：`backend/modules/m3_fulfillment/src/test/java/com/homecare/m3/M3FulfillmentIntegrationTest.java`，11 个用例 `t01–t11` 对应 M3-T01～T11，使用真实 PostgreSQL 16 隔离 schema（同时导入 M1+M3 脚本）、内存替身 `ReservationFacade/ContractFacade/TimeResourceFacade` 与 `@Primary MutableClock`。
-- 运行方式：设置 `PG_HOST/PG_PORT/PG_USER/PG_PASSWORD/PG_DATABASE` 后执行 `mvn -f backend/core/pom.xml test -Dtest=M3FulfillmentIntegrationTest`；全量 `mvn -f backend/core/pom.xml test` 还会跑 M1 测试与带 M3 兜底自动配置的 `M1OfflineWiringTest`。
-- 前端：`frontend/shell` 下 `vite build` 通过；TypeScript 严格检查通过。
+- 后端集成测试：`backend/src/test/java/com/homecare/spi/fulfillment/M3FulfillmentIntegrationTest.java`，11 个用例 `t01–t11` 对应 M3-T01～T11，使用真实 PostgreSQL 16 隔离 schema（同时导入 M1+M3 脚本）、内存替身 `ReservationFacade/ContractFacade/TimeResourceFacade` 与 `@Primary MutableClock`。
+- 运行方式：设置 `PG_HOST/PG_PORT/PG_USER/PG_PASSWORD/PG_DATABASE` 后执行 `mvn -f backend/pom.xml test -Dtest=M3FulfillmentIntegrationTest`；全量 `mvn -f backend/pom.xml test` 还会跑 M1 测试与带 M3 兜底自动配置的 `M1OfflineWiringTest`。
+- 前端：`frontend` 下 `vite build` 通过；TypeScript 严格检查通过。
 - 过程记录：`docs/report/m3-fulfillment/worklog/20261221-M3-01..04/record.md`。
 - **未验证**：真实登录后的浏览器端到端点按（M2/M4 合入前仅单测层面替身验证）、与 M2/M4 真实 Bean 的联调、缺勤扫描定时任务在长时运行下的调度验证。
 
@@ -193,7 +193,7 @@ COMPLETED     --> COMPLETED       : 老人一次评价（状态不变）
 
 ## 9. 合并与待对齐事项
 
-1. `com.homecare.core.contract.visit` 包当前暂放在 M3 模块源码树内（`PACKAGE-NOTE.txt` 已说明）：`develop` 尚未包含该包，M2 分支 `core/contract/visit` 有同名文件。合入 `develop` 时由契约对齐流程保留一份到 `backend/core`，删除模块内副本；M3 实现仅依赖接口签名，无需改业务代码。
+1. 公共契约已随主干迁移统一到 `com.homecare.contract.visit`，M3 继续依赖接口签名。
 2. `M3Configuration` 标注 `@EnableScheduling`，是缺勤扫描的调度基础；如平台希望统一调度配置，可在对齐时迁至 core。
 3. 服务码密钥、缺勤扫描开关与周期需写入部署说明。
 4. 前端 `badgeCount` 沿用壳工程 Mock 数据口径（角标仅作提示），页面真实数据以 `/api/m3` 为准。

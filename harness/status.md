@@ -10,7 +10,7 @@
 | M4 合同、全期排班及月薪 | ADR-006 Proposed，负责人确定全排及异常月不自动扣款 | main 只有占位，参考包 SQL、替身非生产实现 | E2/E3/E5/E6 阻塞 | 未签认；M4 后端、真实插件、SQL待实现；成员本机独有工作未检查 |
 | 权限隔离 | 三角色、资源归属 | 已有 M1/M3 测试 | 非合同 E7 历史部分覆盖 | 合同及全部敏感数据隔离待验 |
 
-历史证据见 [迁移联调](../report/chapters/shared/worklog/20261222-SHARED-MERGE/record.md)、[M2 域测试](../report/chapters/m2-dispatch/tests/VERIFICATION.md)、[开发包历史实测](../archive/docs/baseline/development-design/05-verification.md)。
+历史证据见 [迁移联调](../report/raw/shared/worklog/20261222-SHARED-MERGE/record.md)、[M2 域测试](../report/raw/m2-dispatch/tests/VERIFICATION.md)、[开发包历史实测](../archive/docs/baseline/development-design/05-verification.md)。
 
 候选差异需保留：Boot 3.2.5 与 ADR-001 版本约束不同；M2 真实 UI 尚未接入、M1 两轨账聚合及受限上门资料属原详细设计缺口；时间冲突竞争、持久派单分项、退单边界需要实际核验。不能把 Mo​​ck 页面或 M3 历史合同种子视为 M4 已实现。
 
@@ -19,3 +19,15 @@
 ## 本轮 Harness 复核（2026-12-22）
 
 见 [重构实测记录](evidence/refactor-20261222.md)：干净提交 064025f 的 check 通过、577c7d5 的 verify all 实际 E1/E4 通过、E7 部分覆盖、四个合同相关场景阻塞。独立 E4 演练通过。仅本地文档与测试工具更新，业务源码和 SQL 未修改；成员验收状态仍未签认。
+
+## 统一工程结构（2026-12-22）
+
+在独立任务分支完成前后端物理统一，基线 `c54dd69`、最终代码 `6320b7a`。前后 Maven 21 项测试、TypeScript 构建、M2 独立 25 断言、E1/E4 真实场景均一致；E7 部分覆盖保持，E2/E3/E5/E6 仍缺 M4。运行时注册清单、浏览器和离线插件模式差分见 [架构重构证据](evidence/physical-unification/README.md)。成员验收仍按原任务执行。
+
+## 2026-12-28 四模块第一轮
+
+[独立候选实测](evidence/round1/README.md)覆盖 E1–E7，4 通过、2 失败、1 部分通过。上方缺少 M4 的结论属历史。未签认，待第二轮对齐。
+
+## 2026-12-29 三端首页实现（T05）
+
+已完成老人端首页、劳务端今日工作、管理端工作概览及去手机外框的响应式壳层，接通真实 M1–M4 接口（含真实 M2 预约与劳务可用时段发布），并修复管理端刷新误入老人端问题。实测（43 项浏览器检查、320–1440px 响应式及 `check` + `E1/E2/E6/E7`）见[三端首页实测证据](evidence/three-portals/README.md)。M2 个人按次账单、受限上门社区资料与社区筛选维度仍待后端补齐；成员签认未完成。

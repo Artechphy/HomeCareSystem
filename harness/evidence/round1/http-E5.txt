@@ -1,0 +1,72 @@
+PASS single ReservationFacade [m2ReservationFacade]
+PASS real M2 ReservationFacade
+PASS single TimeResourceFacade [timeResourceService]
+PASS real M2 TimeResourceFacade
+PASS single WorkOrderFacade [orderCommandService]
+PASS real M3 WorkOrderFacade
+PASS single FulfillmentFacade [fulfillmentQueryService]
+PASS real M3 FulfillmentFacade
+PASS absent M4 source rejected
+POST /api/common/auth/login HTTP 200 code=0 traceId=55125d7530c8490d9efad30099108137
+POST /api/common/auth/login HTTP 200 code=0 traceId=d9567b4ee82a4db38c74cc930dd4629a
+POST /api/common/auth/login HTTP 200 code=0 traceId=b7ffe8d8c57e48088470e12f54329988
+POST /api/common/auth/login HTTP 200 code=0 traceId=12f3b653856e4e4095559d68702bedfa
+POST /api/common/auth/login HTTP 200 code=0 traceId=38a40dcc580d4779ac1c840121d6be89
+GET /api/common/modules HTTP 200 code=0 traceId=21dfcfc4d19e42638fc95355549c81f5
+PASS LIVE module m1_platform
+PASS LIVE module m2_dispatch
+PASS LIVE module m3_fulfillment
+PASS LIVE module m4_contract
+PASS real M4 facade
+POST /api/m2/availability HTTP 201 code=0 traceId=5ac60d1a26294e7da9ccda41ca1067dd
+POST /api/m2/availability HTTP 201 code=0 traceId=57cf0428263f4108a6d3ed9e589e3087
+POST /api/m2/availability HTTP 201 code=0 traceId=fc7ef3eb437341529f34895096712039
+POST /api/m2/availability HTTP 201 code=0 traceId=a0951e4558404a86892e8f89a52c8338
+POST /api/m4/contracts HTTP 200 code=0 traceId=4eebb2794fa549118d4eb811df9f62e4
+contract=C1e6285239e644f0c active occurrences=0 locks=0 orders=0
+PASS contract counts
+POST /api/m4/changes/H0a978ef0adfc44fd/decision HTTP 200 code=0 traceId=913dd78ad9a84af78066d40da90b6c12
+PASS signed
+contract=C1e6285239e644f0c active occurrences=4 locks=8 orders=4
+PASS contract counts
+PASS exactly two votes
+POST /api/m4/changes/H0a978ef0adfc44fd/decision HTTP 200 code=0 traceId=8c14ddfca42340a3b7a435af2155bb7e
+PASS signed
+contract=C1e6285239e644f0c active occurrences=4 locks=8 orders=4
+PASS contract counts
+PASS exactly two votes
+POST /api/m3/orders/O12aacf158a7744ac9d72/code HTTP 200 code=0 traceId=31bdeab85a3c4697b118531562416576
+POST /api/m3/orders/O12aacf158a7744ac9d72/check-in HTTP 200 code=0 traceId=a37689966b944bf6b30115708e64e1a4
+POST /api/m3/orders/O12aacf158a7744ac9d72/check-out HTTP 200 code=0 traceId=d5930993cda54237b3bb52fb4e19d98f
+POST /api/m3/orders/O12aacf158a7744ac9d72/confirm HTTP 200 code=0 traceId=7b576f5ac52c45a1b91a6d0b2f958a6e
+POST /api/m4/contracts/C1e6285239e644f0c/changes HTTP 200 code=0 traceId=8782dab760dd40b8960e8c9c21d1ad89
+POST /api/m4/changes/H1fac7edc36564d13/decision HTTP 200 code=0 traceId=e704ff50ee1b4b8f94b155d98b0b3ea7
+PASS PAUSE
+POST /api/m4/contracts/C1e6285239e644f0c/changes HTTP 200 code=0 traceId=e73b6f915376491381954e7f5cf041f6
+POST /api/m4/changes/H4519c1800a66429d/decision HTTP 200 code=0 traceId=47ecf02a5a134207a3fff005494ce855
+PASS RESUME
+POST /api/m4/contracts HTTP 200 code=0 traceId=2189457210f04260b7645981cd3c2662
+POST /api/m4/changes/H2ff0850b390e430b/decision HTTP 200 code=0 traceId=79345958c0ad4aa0a25db04c9324c5fd
+PASS three future orders after resume
+POST /api/m4/contracts/C1e6285239e644f0c/changes HTTP 200 code=0 traceId=6d3a770da0c2433c9aaf8e2b89b5b4a0
+POST /api/m4/changes/H07d625eca6b24721/decision HTTP 409 code=14003 traceId=a523875078734136a5f1c04d4011df30
+PASS amend rollback preserves original orders and locks
+POST /api/m4/changes/H07d625eca6b24721/decision HTTP 200 code=0 traceId=2446622a427b4d6d9ce46676e0760da7
+POST /api/m4/contracts/C1e6285239e644f0c/changes HTTP 200 code=0 traceId=c23220f6516444f88d263c89ab0d1f6c
+POST /api/m4/changes/H603de3955f7d423b/decision HTTP 200 code=0 traceId=926466120aa149e0bb18aeeebcdb0f97
+PASS old order cancelled and both locks released
+PASS old order cancelled and both locks released
+PASS old order cancelled and both locks released
+PASS future orders moved
+PASS past record intact
+contract=C1e6285239e644f0c active occurrences=4 locks=8 orders=4
+PASS contract counts
+POST /api/m4/contracts/C1e6285239e644f0c/changes HTTP 200 code=0 traceId=79695785e9e147d988116a33109bfcda
+POST /api/m4/changes/Hda7aa4dc1e0045c1/decision HTTP 200 code=0 traceId=3775247c48304656937dff972f597dd6
+contract=C1e6285239e644f0c active occurrences=3 locks=6 orders=3
+PASS contract counts
+POST /api/m4/contracts/C1e6285239e644f0c/changes HTTP 200 code=0 traceId=80e47970085f4431923c24c7190fa9d4
+POST /api/m4/changes/H8c6c00849c9e4a85/decision HTTP 200 code=0 traceId=1499f98c78aa49009a90897d52c94e6c
+PASS accepted leave history retained
+OBSERVATION: active orders on accepted leave date after amend=1
+SCENARIO E5 PARTIAL

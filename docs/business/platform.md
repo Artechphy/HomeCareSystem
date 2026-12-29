@@ -2,6 +2,10 @@
 
 > 原始详细设计整合。规则状态见 [决策](../decisions.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
 
+## 已确认的界面与交互设计（待实现）
+
+[安居照护三端 UI 设计 V1](three-portals.md) · 老人端以浅蓝为主，劳务端用湖水蓝，管理端用深海蓝。统一登录后进入角色门户，正式界面与演示控制分离。跨轨账目按来源区分完整、待核与查询失败，缺失数据不得展示为总额。
+
 ## 目标与用例
 
 老人需要直接找到上门服务，劳务需要看到当天任务，管理员需要核查资源与账目。平台统一身份、入口和目录，派单、履约、合同条款由各业务模块裁定。
@@ -88,7 +92,7 @@ SettlementReadService 注入 List<SettlementQueryProvider>，按 type 检查两�
 
 ElderHallView 目前依赖 db 和 actions.createReservation，WorkerDeskView 仍调用 workerCheckIn/Out，AdminConsoleView 的异常数来自演示工单。分别改用 M2 页面、M3 页面与 cases 查询。展示由插件自身请求，避免把敏感资料放进全局 MockDatabase。SettlementRecord 增补 ADJUSTED。LIVE 模式禁止 Mock 写入，离线演示显式标识。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/modules/m1_platform/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 

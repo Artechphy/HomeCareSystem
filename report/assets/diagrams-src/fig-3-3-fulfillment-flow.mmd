@@ -1,0 +1,14 @@
+flowchart TD
+    Start(["统一工单 PENDING_VISIT\n(来自临时预约或长期合同)"]) --> E1["老人窗内 [开始前15分,结束) 申请 6 位服务码\n(HMAC 落库, 10 分钟有效)"]
+    E1 --> W1["被指派劳务 [开始,结束) 现场输入服务码"]
+    W1 --> Check{"校验身份/归属/时间/摘要"}
+    Check -->|"错误 (<5次)"| Fail1["失败计数独立提交+1, 返回 13004"] --> W1
+    Check -->|"错误满 5 次或过期"| Fail2["当前码失效, 请老人重新取码"] --> E1
+    Check -->|"通过"| S1["清空 code_digest, 写 checkin_at\n状态转 IN_SERVICE"]
+    S1 --> W2["达到约定结束时刻, 劳务填写总结并签退\n计算 actual_minutes"]
+    W2 --> Dev{"存在迟到/超时等偏差?"}
+    Dev -->|"是"| Ex["先记真实时刻, 转入 EXCEPTION"]
+    Dev -->|"否"| Confirm["状态转 PENDING_CONFIRM"]
+    Confirm --> E2{"老人核对履约实况"}
+    E2 -->|"提出异议"| Ex
+    E2 -->|"确认完工"| Done["状态转 COMPLETED\n开放 1–5 星唯一评价 & 供 M2/M4 结算"]

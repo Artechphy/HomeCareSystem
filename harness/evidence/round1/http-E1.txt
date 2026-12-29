@@ -1,0 +1,42 @@
+PASS single ReservationFacade [m2ReservationFacade]
+PASS real M2 ReservationFacade
+PASS single TimeResourceFacade [timeResourceService]
+PASS real M2 TimeResourceFacade
+PASS single WorkOrderFacade [orderCommandService]
+PASS real M3 WorkOrderFacade
+PASS single FulfillmentFacade [fulfillmentQueryService]
+PASS real M3 FulfillmentFacade
+PASS absent M4 source rejected
+POST /api/common/auth/login HTTP 200 code=0 traceId=e726e2069b1d43459f2d50f972619504
+POST /api/common/auth/login HTTP 200 code=0 traceId=9113c7e58c284cf2b8a237a3d3539a21
+POST /api/common/auth/login HTTP 200 code=0 traceId=d5830d60c2a3487fb064015ea460c97b
+POST /api/common/auth/login HTTP 200 code=0 traceId=ddc62a56dfdc41ddaaefff0da4a66848
+POST /api/common/auth/login HTTP 200 code=0 traceId=037bd57dbf3b4afbaa73b274bfef89b8
+GET /api/common/modules HTTP 200 code=0 traceId=a1570e520bf9420d87b590faa3a40d15
+PASS LIVE module m1_platform
+PASS LIVE module m2_dispatch
+PASS LIVE module m3_fulfillment
+PASS LIVE module m4_contract
+PASS real M4 facade
+POST /api/m2/availability HTTP 201 code=0 traceId=9dd35c76d8f1451ba93c8dc9aebcf17d
+POST /api/m2/reservations/preview HTTP 200 code=0 traceId=62c77fe8b75642e3a312853a1671c5e2
+PASS E1 preview without lock
+POST /api/m2/reservations HTTP 201 code=0 traceId=c80d4825ace14d3abeee519f4255ade4
+PASS E1 matched
+PASS E1 assignmentId equals visitId
+PASS E1 dual locks
+POST /api/m2/reservations HTTP 201 code=0 traceId=7f3c98756e7a43fcbbb6b198a1113b73
+PASS E1 repeat returns same order
+POST /api/m3/orders/O9d8b23421f734ea188c5/code HTTP 403 code=13002 traceId=dbd2b7ee2a1b4ff98aa8a958017abdce
+POST /api/m3/orders/O9d8b23421f734ea188c5/check-out HTTP 409 code=13007 traceId=78a493eee4314f3fab645fd265b90966
+POST /api/m3/orders/O9d8b23421f734ea188c5/code HTTP 200 code=0 traceId=5652efa9c5d5499dbf5b5f082ddd0885
+POST /api/m3/orders/O9d8b23421f734ea188c5/check-in HTTP 403 code=13002 traceId=0d6ab453419d40d08e15219cbec776b9
+POST /api/m3/orders/O9d8b23421f734ea188c5/check-in HTTP 200 code=0 traceId=d17b1d18f4e44cff9194ad42b8538c95
+POST /api/m3/orders/O9d8b23421f734ea188c5/check-out HTTP 200 code=0 traceId=26b1ad64ab624807a8b4ccf338dd9cfa
+POST /api/m3/orders/O9d8b23421f734ea188c5/confirm HTTP 200 code=0 traceId=579fd36dab5a4072960cb42d992a3ebf
+POST /api/m3/orders/O9d8b23421f734ea188c5/rating HTTP 200 code=0 traceId=c340214193df4f92b0e8c7d3e6bc2d08
+PASS E1 actual minutes 120
+PASS E1 one settlement 86.67 after repeat scan
+PASS E1 one order after repeat request
+PASS E1 completed without contract payroll
+SCENARIO E1 PASS

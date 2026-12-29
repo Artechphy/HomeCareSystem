@@ -1,0 +1,18 @@
+flowchart TB
+    Req["前端请求 (Bearer JWT)"] --> Parse["JWT 解析主体 userId"]
+    Parse -->|"无效/过期 -> 401 回登录"| Reject401["拒绝并清空会话"]
+    Parse -->|"有效"| DBCheck["AuthInterceptor 实时查库\n校验 role + status=ACTIVE"]
+    DBCheck -->|"角色不符/PAUSED -> 403"| Reject403["拒绝并清除前端敏感缓存"]
+    DBCheck -->|"通过"| Owner["资源归属过滤\nELDER仅本人 / WORKER仅本人 / ADMIN监管不代签"]
+    Owner --> Biz["业务执行层"]
+
+    subgraph Checkin["现场核验与隐私最小化机制"]
+        CodeGen["老人窗内签发 6 位随机码\n(开始前15分~结束, 10分有效)"]
+        HMAC["服务端独立密钥计算 HMAC\n仅落库 code_digest"]
+        Verify["劳务现场核码\n错误5次先提交计数后失效"]
+        Clean["签到成功或离态\nDB约束强制清空 code_digest"]
+        CodeGen --> HMAC --> Verify --> Clean
+    end
+
+    Biz --> Checkin
+    Cred[("sys_user_credential\n口令哈希物理隔离")] -. "仅登录认证可读" .-> Parse

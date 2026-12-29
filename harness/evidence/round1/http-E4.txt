@@ -1,0 +1,54 @@
+PASS single ReservationFacade [m2ReservationFacade]
+PASS real M2 ReservationFacade
+PASS single TimeResourceFacade [timeResourceService]
+PASS real M2 TimeResourceFacade
+PASS single WorkOrderFacade [orderCommandService]
+PASS real M3 WorkOrderFacade
+PASS single FulfillmentFacade [fulfillmentQueryService]
+PASS real M3 FulfillmentFacade
+PASS absent M4 source rejected
+POST /api/common/auth/login HTTP 200 code=0 traceId=362f05efae844d33a4b3577898c81532
+POST /api/common/auth/login HTTP 200 code=0 traceId=58fb7e851e3a47ad9e25f6e6eb6fe02c
+POST /api/common/auth/login HTTP 200 code=0 traceId=a6a3d1fba09c459fb30273651753d6e4
+POST /api/common/auth/login HTTP 200 code=0 traceId=ac7229a9790341df81478b1f4603ea10
+POST /api/common/auth/login HTTP 200 code=0 traceId=aa7adda8ce9c4242bdc0c5b9114906ce
+GET /api/common/modules HTTP 200 code=0 traceId=225559c39491459d8ffd4bad66e74a21
+PASS LIVE module m1_platform
+PASS LIVE module m2_dispatch
+PASS LIVE module m3_fulfillment
+PASS LIVE module m4_contract
+PASS real M4 facade
+POST /api/m2/availability HTTP 201 code=0 traceId=ad9db52c14fd438a88926bbe72c93608
+POST /api/m2/availability HTTP 201 code=0 traceId=d80b1e066d19424c8683b85fe6b5c54a
+POST /api/m2/reservations HTTP 201 code=0 traceId=769450506bad4bc5b075eaf68e36204c
+POST /api/m3/orders/O759483c38fbd46cba06d/code HTTP 200 code=0 traceId=d5d9bd62dc4a4eee8f5f1a34c8900196
+POST /api/m2/assignments/A-00000002/return HTTP 200 code=0 traceId=c343f06dd85b486783d1514ddbd477b9
+PASS E4 new assignment
+PASS E4 two locks released
+PASS E4 old assignment returned
+PASS E4 replacement has two locks
+PASS E4 replacement worker differs
+POST /api/m3/orders/O759483c38fbd46cba06d/check-in HTTP 409 code=13007 traceId=99e8da8472594d658e3b4bf762ae54e9
+PASS E4 old order cancelled
+PASS E4 exactly one valid order
+POST /api/m3/orders/O1adc160ec24f4ff08984/code HTTP 200 code=0 traceId=15e90dcc302f4225b8b271c1541e1049
+POST /api/m3/orders/O1adc160ec24f4ff08984/check-in HTTP 200 code=0 traceId=feb42a1acb554fe99ce7804ee459bcfb
+com.homecare.domain.dispatch.M2Exception: 12007
+POST /api/m2/assignments/A-00000003/return HTTP 500 code=10500 traceId=e0dfceb0b1a142a98df7b4c838053742
+PASS in service cannot return
+POST /api/m2/availability HTTP 201 code=0 traceId=cac72ccc6a514a1297c83a1085ad8a29
+POST /api/m2/reservations HTTP 201 code=0 traceId=711476cbeb7748329489029de624234a
+POST /api/m2/assignments/A-00000005/return HTTP 200 code=0 traceId=b6afcaad38d14a018d5f819ff85cfe50
+solo return: HTTP data.status="ACTIVE" assignment=null NO_CANDIDATE rows=1
+PASS no replacement leaves no locks
+POST /api/m2/availability HTTP 201 code=0 traceId=e7a00c75cabe4697b266e4a4bee93d30
+POST /api/m2/availability HTTP 201 code=0 traceId=62c627a4b6574ce28d0c19d7705f7dc4
+POST /api/m2/reservations HTTP 201 code=0 traceId=d0ce91be1e9c4cd8ad6e5ea51e14ae01
+POST /api/m3/orders/O78efc512c88844eea067/code HTTP 200 code=0 traceId=350e360163c54005b024a0eb1e0f5d7e
+POST /api/m2/assignments/A-00000007/return HTTP 409 code=13007 traceId=6606aa52e960478d855e3090ad8902b3
+POST /api/m3/orders/O78efc512c88844eea067/check-in HTTP 200 code=0 traceId=af25f86b8ce147259f960765916b741a
+return race: checkin=0 return=13007 active=1 locks=2
+PASS one active visit with two locks
+PASS serialized return and check-in
+late return: 500/10500
+Exception in thread "main" java.lang.AssertionError: late return must be 409/12007

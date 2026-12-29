@@ -2,6 +2,10 @@
 
 > 原始详细设计整合。规则状态见 [决策](../decisions.md)，实际完成情况见 [状态](../../harness/status.md)。具体接口以工程 Controller、Java 契约为准，详细设计中的规划接口见历史设计。
 
+## 已确认的界面与交互设计（待实现）
+
+[安居照护三端 UI 设计 V1](three-portals.md) · 场景 26。无法出示或核验服务码时，提供异常登记、人工核实和处理进度入口。核实过程保留事实与处理记录，禁止直接签到、代签到或补造履约时长。
+
 ## 目标与用例
 
 两条来源需要统一的上门凭证。签到只证明持码到达，服务内容、实际时间和老人最终确认分别留证。
@@ -111,7 +115,7 @@ ExceptionService 对同单最多一条未决异常。异常期间禁止继续普
 
 FulfillmentQueryService 实现 FulfillmentFacade。按 key 回传工单、实际时刻、所有异常类别和评分。contractEvidence 按约定服务日期落入 [from,to) 取数，缺失由 M4 对照计划识别。history 只计算 COMPLETED，评价均值按该劳务所有有效评分，熟悉度按双方共同完单数。无评分返回 reviews=0。
 
-接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/modules/m3_fulfillment/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
+接口语义由 [共享契约](../../contracts/shared/development-kit/openapi/home-care.json) 与 [模块源码](../../backend/src/main/java/com/homecare/) 交叉确认；接口表为原设计参考，实际接口以源码为准。
 
 ## 错误与恢复
 

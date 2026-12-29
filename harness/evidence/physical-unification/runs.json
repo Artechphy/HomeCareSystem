@@ -1,0 +1,179 @@
+{
+  "before_doctor": {
+    "run": "20261222T121653Z-327964-doctor",
+    "time_utc": "20261222T121653Z",
+    "git": "c54dd69548d1c6122acd2412d82a9fcd42a42c7e",
+    "dirty": false,
+    "command": "doctor",
+    "platform": "darwin",
+    "results": {
+      "doctor": {
+        "status": "passed"
+      }
+    }
+  },
+  "before_check": {
+    "run": "20261222T121701Z-03c92a-check",
+    "time_utc": "20261222T121701Z",
+    "git": "c54dd69548d1c6122acd2412d82a9fcd42a42c7e",
+    "dirty": false,
+    "command": "check",
+    "platform": "darwin",
+    "results": {
+      "check": {
+        "status": "passed"
+      }
+    }
+  },
+  "before_verify": {
+    "run": "20261222T121734Z-8f0075-verify-all",
+    "time_utc": "20261222T121734Z",
+    "git": "c54dd69548d1c6122acd2412d82a9fcd42a42c7e",
+    "dirty": false,
+    "command": "verify-all",
+    "platform": "darwin",
+    "results": {
+      "E1": {
+        "status": "passed",
+        "reason": "real HTTP + PG16 assertions",
+        "evidence": "E1.log"
+      },
+      "E2": {
+        "status": "blocked",
+        "reason": "M4 full contract runner not implemented"
+      },
+      "E3": {
+        "status": "blocked",
+        "reason": "M4 full contract runner not implemented"
+      },
+      "E4": {
+        "status": "passed",
+        "reason": "real HTTP + PG16 assertions",
+        "evidence": "E4.log"
+      },
+      "E5": {
+        "status": "blocked",
+        "reason": "M4 full contract runner not implemented"
+      },
+      "E6": {
+        "status": "blocked",
+        "reason": "M4 full contract runner not implemented"
+      },
+      "E7": {
+        "status": "partial",
+        "reason": "real HTTP + PG16; M4 portion blocked",
+        "evidence": "E7.log"
+      }
+    }
+  },
+  "before_up": {
+    "run": "20261222T121810Z-5542c0-up",
+    "time_utc": "20261222T121810Z",
+    "git": "c54dd69548d1c6122acd2412d82a9fcd42a42c7e",
+    "dirty": false,
+    "command": "up",
+    "platform": "darwin",
+    "results": {
+      "up": {
+        "status": "passed"
+      }
+    }
+  },
+  "after_doctor": {
+    "run": "20261222T122601Z-e38e13-doctor",
+    "time_utc": "20261222T122601Z",
+    "git": "ab4a2830ae861fd23f5de5069f6fe057a195cb22",
+    "dirty": false,
+    "command": "doctor",
+    "platform": "darwin",
+    "results": {
+      "doctor": {
+        "status": "passed"
+      }
+    }
+  },
+  "after_check": {
+    "run": "20261222T122737Z-2f879b-check",
+    "time_utc": "20261222T122737Z",
+    "git": "6320b7abd6a2750d151db9cc08b968b6ca266bc0",
+    "dirty": false,
+    "command": "check",
+    "platform": "darwin",
+    "results": {
+      "check": {
+        "status": "passed"
+      }
+    }
+  },
+  "after_verify": {
+    "run": "20261222T122814Z-6acf06-verify-all",
+    "time_utc": "20261222T122814Z",
+    "git": "6320b7abd6a2750d151db9cc08b968b6ca266bc0",
+    "dirty": false,
+    "command": "verify-all",
+    "platform": "darwin",
+    "results": {
+      "E1": {
+        "status": "passed",
+        "reason": "real HTTP + PG16 assertions",
+        "evidence": "E1.log"
+      },
+      "E2": {
+        "status": "blocked",
+        "reason": "M4 full contract runner not implemented"
+      },
+      "E3": {
+        "status": "blocked",
+        "reason": "M4 full contract runner not implemented"
+      },
+      "E4": {
+        "status": "passed",
+        "reason": "real HTTP + PG16 assertions",
+        "evidence": "E4.log"
+      },
+      "E5": {
+        "status": "blocked",
+        "reason": "M4 full contract runner not implemented"
+      },
+      "E6": {
+        "status": "blocked",
+        "reason": "M4 full contract runner not implemented"
+      },
+      "E7": {
+        "status": "partial",
+        "reason": "real HTTP + PG16; M4 portion blocked",
+        "evidence": "E7.log"
+      }
+    }
+  },
+  "after_up": {
+    "run": "20261222T122832Z-baf652-up",
+    "time_utc": "20261222T122832Z",
+    "git": "6320b7abd6a2750d151db9cc08b968b6ca266bc0",
+    "dirty": false,
+    "command": "up",
+    "platform": "darwin",
+    "results": {
+      "up": {
+        "status": "passed"
+      }
+    }
+  },
+  "runtime_diff": {
+    "run": "20261222T122921Z-21361c-architecture-runtime-diff",
+    "before": {
+      "ROUTE": 45,
+      "BEAN": 65,
+      "MAPPER": 18,
+      "STATEMENT": 254
+    },
+    "after": {
+      "ROUTE": 45,
+      "BEAN": 65,
+      "MAPPER": 18,
+      "STATEMENT": 254
+    },
+    "removed": [],
+    "added": []
+  }
+}

@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix="home-care-ownership-") as directory:
     git("init", "-b", "main")
     git("config", "user.name", "Harness fixture")
     git("config", "user.email", "fixture@example.invalid")
-    core = repo / "backend/core/fixture.java"
+    core = repo / "backend/src/main/java/com/homecare/config/fixture.java"
     core.parent.mkdir(parents=True)
     core.write_text("fixture\n")
     git("add", ".")
@@ -33,16 +33,32 @@ with tempfile.TemporaryDirectory(prefix="home-care-ownership-") as directory:
     legal.parent.mkdir(parents=True)
     legal.write_text("fixture\n")
     check(True, "own module Chinese report")
-    illegal = repo / "backend/core/other.java"
+    illegal = repo / "backend/src/main/java/com/homecare/config/other.java"
     illegal.write_text("fixture\n")
     check(False, "cross-module source")
     illegal.unlink()
     legal.unlink()
-    target = repo / "backend/modules/m2_dispatch/fixture.java"
+    target = repo / "backend/src/main/java/com/homecare/service/dispatch/fixture.java"
     target.parent.mkdir(parents=True)
     git("mv", str(core.relative_to(repo)), str(target.relative_to(repo)))
     check(False, "rename across ownership boundary")
     git("reset", "--hard", "HEAD")  # only synthetic repo
+    git("switch", "-c", "fix/m1-fixture")
+    platform = repo / "backend/src/main/java/com/homecare/service/platform/Own.java"
+    platform.parent.mkdir(parents=True)
+    platform.write_text("fixture\n")
+    check(True, "platform own service")
+    foreign = repo / "backend/src/main/java/com/homecare/config/dispatch/Other.java"
+    foreign.parent.mkdir(parents=True)
+    foreign.write_text("fixture\n")
+    check(False, "platform cannot edit dispatch configuration")
+    foreign.unlink()
+    platform.unlink()
+    foreign_ui = repo / "frontend/src/views/fulfillment/Other.tsx"
+    foreign_ui.parent.mkdir(parents=True)
+    foreign_ui.write_text("fixture\n")
+    check(False, "platform cannot edit fulfillment view")
+    foreign_ui.unlink()
     git("switch", "-c", "contract/align-fixture")
     path = repo / "harness/tasks/fixture.md"
     path.parent.mkdir(parents=True)

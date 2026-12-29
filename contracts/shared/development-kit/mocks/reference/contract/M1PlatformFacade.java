@@ -1,6 +1,6 @@
-package com.homecare.core.contract;
+package com.homecare.contract;
 
-import com.homecare.core.auth.RoleCode;
+import com.homecare.auth.RoleCode;
 import java.util.List;
 import java.util.Optional;
 

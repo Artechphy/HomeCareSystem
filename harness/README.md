@@ -1,6 +1,6 @@
 # Home-Care Harness
 
-本入口使用 Python 标准库、Docker PG16、Maven、pnpm 及已有 Java 验收程序。业务规则从 [业务文档](../docs/business/) 和 [验收](acceptance/README.md) 查阅，当前状态和任务见 [status](status.md)、[tasks](tasks/README.md)。
+本入口使用 Python 标准库、Docker PG16、Maven、pnpm 及已有 Java 验收程序。当前工程根为 `backend/`（pom.xml）与 `frontend/`（package.json）；Maven 测试位于 `backend/src/test/java`，M2 独立领域验证位于 `tests/m2_dispatch/`。业务规则从 [业务文档](../docs/business/) 和 [验收](acceptance/README.md) 查阅，当前状态和任务见 [status](status.md)、[tasks](tasks/README.md)。
 
 | 命令 | 含义 |
 |---|---|
