@@ -8,3 +8,4 @@ Harness 将每次命令的时间、受测 commit、状态、覆盖范围和脱�
 - [2026-12-28 四模块第一轮验收](round1/README.md) — E1–E7 独立 PG16 实测与首轮浏览器证据。
 - [2026-12-29 三端首页实现与实测（T05）](three-portals/README.md) — 1440×960 三端对照、同单真实联调、响应式断点与接口缺口记录。
 - [2026-12-29 本地合并复测](merge-review/README.md) — 工程检查与全量 HTTP 结果。
+- [2026-12-29 Phase 1 后端一致性修复实测](p0-consistency/README.md) — M2/M4 P0+P1 修复，E1–E7 全通过实测。
