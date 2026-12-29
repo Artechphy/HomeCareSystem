@@ -1,0 +1,145 @@
+erDiagram
+    m1_user {
+        varchar user_id PK
+        varchar role UK
+        varchar phone UK
+    }
+    sys_user_credential {
+        varchar user_id PK,FK
+    }
+    m1_elder_profile {
+        varchar user_id PK,FK
+        varchar user_role FK
+    }
+    m1_worker_profile {
+        varchar user_id PK,FK
+        varchar user_role FK
+    }
+    m1_service_item {
+        varchar service_id PK
+    }
+    m1_worker_skill {
+        varchar worker_id PK,FK
+        varchar service_id PK,FK
+    }
+    m2_availability {
+        varchar availability_id PK
+        varchar worker_id "逻辑引用"
+    }
+    m2_reservation {
+        varchar reservation_id PK
+        varchar elder_id UK
+        varchar request_id UK
+    }
+    m2_reservation_service {
+        varchar reservation_id PK,FK
+        varchar service_id PK
+    }
+    m2_assignment {
+        varchar assignment_id PK
+        varchar reservation_id FK
+        varchar worker_id UK
+        varchar order_id UK
+    }
+    m2_time_window_slot {
+        varchar slot_id PK
+        varchar owner_id
+        varchar source_type UK
+        varchar visit_id UK
+        varchar owner_role UK
+    }
+    m2_once_settlement {
+        varchar settlement_id PK
+        varchar assignment_id FK,UK
+        varchar order_id UK
+    }
+    m3_work_order {
+        varchar order_id PK
+        varchar idempotency_key UK
+        varchar source_type UK
+        varchar visit_id UK
+    }
+    m3_work_order_service {
+        varchar order_id PK,FK
+        varchar service_id PK
+    }
+    m3_fulfillment_record {
+        varchar record_id PK
+        varchar order_id FK,UK
+    }
+    m3_transition {
+        varchar event_id PK
+        varchar order_id FK
+    }
+    m3_exception {
+        varchar case_id PK
+        varchar order_id FK
+    }
+    m3_rating {
+        varchar order_id PK,FK
+    }
+    m4_service_contract {
+        varchar contract_id PK
+        varchar renewed_from FK
+    }
+    m4_recurring_plan {
+        varchar plan_id PK
+        varchar contract_id FK
+        int version_no UK
+    }
+    m4_recurring_plan_weekday {
+        varchar plan_id PK,FK
+        int weekday PK
+    }
+    m4_contract_service {
+        varchar plan_id PK,FK
+        varchar service_id PK
+    }
+    m4_change {
+        varchar change_id PK
+        varchar contract_id FK
+        varchar plan_id FK
+    }
+    m4_confirmation {
+        varchar change_id PK,FK
+        varchar actor_id PK
+    }
+    m4_occurrence {
+        varchar visit_id PK
+        varchar contract_id FK
+        varchar plan_id FK
+        varchar order_id UK
+    }
+    m4_period_settlement {
+        varchar settlement_id PK
+        varchar contract_id FK
+    }
+    m4_adjustment {
+        varchar adjustment_id PK
+        varchar settlement_id FK
+    }
+
+    m1_user ||--|| sys_user_credential : FK
+    m1_user ||--o| m1_elder_profile : "复合FK"
+    m1_user ||--o| m1_worker_profile : "复合FK"
+    m1_worker_profile ||--o{ m1_worker_skill : FK
+    m1_service_item ||--o{ m1_worker_skill : FK
+
+    m2_reservation ||--|{ m2_reservation_service : FK
+    m2_reservation ||--o{ m2_assignment : FK
+    m2_assignment ||--o| m2_once_settlement : FK
+
+    m3_work_order ||--|{ m3_work_order_service : FK
+    m3_work_order ||--|| m3_fulfillment_record : FK
+    m3_work_order ||--|{ m3_transition : FK
+    m3_work_order ||--o{ m3_exception : FK
+    m3_work_order ||--o| m3_rating : FK
+
+    m4_service_contract ||--|{ m4_recurring_plan : FK
+    m4_recurring_plan ||--o{ m4_recurring_plan_weekday : FK
+    m4_recurring_plan ||--|{ m4_contract_service : FK
+    m4_service_contract ||--o{ m4_change : FK
+    m4_change ||--|{ m4_confirmation : FK
+    m4_recurring_plan ||--o{ m4_occurrence : FK
+    m4_service_contract ||--o{ m4_period_settlement : FK
+    m4_period_settlement ||--o{ m4_adjustment : FK

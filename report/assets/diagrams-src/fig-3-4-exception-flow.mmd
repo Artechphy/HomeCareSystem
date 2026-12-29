@@ -1,0 +1,18 @@
+flowchart TD
+    subgraph ReturnFlow["分支 A: 开工前退单与自动重派 (E4)"]
+        R1["劳务提交退单理由 (PENDING_VISIT)"] --> R2["按 预约→指派→工单 顺序加行锁"]
+        R2 --> R3{"M3 取消旧工单是否成功?"}
+        R3 -->|"已签到拒绝"| R4["整笔回滚, 引导转履约异常"]
+        R3 -->|"取消成功 (旧码失效)"| R5["双锁置 RELEASED, 原指派置 RETURNED"]
+        R5 --> R6["排除该劳务重新匹配候选"]
+        R6 -->|"有候选"| R7["生成新指派 + 新双锁 + 新工单"]
+        R6 -->|"无候选"| R8["预约置 NO_CANDIDATE 通知老人"]
+    end
+
+    subgraph ExceptionFlow["分支 B: 履约异常与平台裁决 (E6)"]
+        X1["迟到/缺勤/超时/异议立案\n创建唯一未决 m3_exception"] --> X2["工单转 EXCEPTION\n禁止继续普通打卡"]
+        X2 --> X3["管理员核查签到/签退与状态审计时间线"]
+        X3 --> X4{"裁决类型 (严禁代老人确认)"}
+        X4 -->|"TO_CONFIRM (须凭证齐全)"| X5["退回 PENDING_CONFIRM\n交由老人最终确认"]
+        X4 -->|"TERMINATE (凭证缺失/无法继续)"| X6["工单置 TERMINATED\n保留异常史供结算人工复核"]
+    end

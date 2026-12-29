@@ -13,7 +13,7 @@
 | 当前实现、验证与任务 | [状态](harness/status.md) · [任务](harness/tasks/README.md) |
 | 启动、检查、验收 | [Harness](harness/README.md) · [联合验收](harness/acceptance/README.md) |
 | Agent 协作 | [AGENTS.md](AGENTS.md) · [分支规则](docs/git-branch-handbook.md) |
-| 课程报告与历史 | [报告要求](report/requirements.md) · [归档索引](archive/README.md) |
+| 课程报告与历史 | [报告装配中心](report/README.md) · [报告要求](report/requirements.md) · [归档索引](archive/README.md) |
 
 ## 工程目录
 

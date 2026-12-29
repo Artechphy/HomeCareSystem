@@ -10,7 +10,7 @@
 | M4 合同、全期排班及月薪 | ADR-006 Proposed，负责人确定全排及异常月不自动扣款 | main 只有占位，参考包 SQL、替身非生产实现 | E2/E3/E5/E6 阻塞 | 未签认；M4 后端、真实插件、SQL待实现；成员本机独有工作未检查 |
 | 权限隔离 | 三角色、资源归属 | 已有 M1/M3 测试 | 非合同 E7 历史部分覆盖 | 合同及全部敏感数据隔离待验 |
 
-历史证据见 [迁移联调](../report/chapters/shared/worklog/20261222-SHARED-MERGE/record.md)、[M2 域测试](../report/chapters/m2-dispatch/tests/VERIFICATION.md)、[开发包历史实测](../archive/docs/baseline/development-design/05-verification.md)。
+历史证据见 [迁移联调](../report/raw/shared/worklog/20261222-SHARED-MERGE/record.md)、[M2 域测试](../report/raw/m2-dispatch/tests/VERIFICATION.md)、[开发包历史实测](../archive/docs/baseline/development-design/05-verification.md)。
 
 候选差异需保留：Boot 3.2.5 与 ADR-001 版本约束不同；M2 真实 UI 尚未接入、M1 两轨账聚合及受限上门资料属原详细设计缺口；时间冲突竞争、持久派单分项、退单边界需要实际核验。不能把 Mo​​ck 页面或 M3 历史合同种子视为 M4 已实现。
 

@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph Client["客户端浏览器"]
+        Browser["React 19.1 + TypeScript 5.8\nVite 6.3 单一工程 (frontend/)"]
+    end
+
+    subgraph Backend["Spring Boot 3.2.5 / JDK 21 单一 Maven 工程 (backend/)"]
+        Controller["controller/{platform,dispatch,fulfillment,agreement}"]
+        Service["service/*\n@Transactional(rollbackFor=Exception.class)"]
+        Domain["domain/* + spi/* + contract/*"]
+        Mapper["MyBatis-Plus 3.5.6\nmapper/* + entity/*"]
+        Controller --> Service --> Domain --> Mapper
+    end
+
+    subgraph Data["Docker 容器化数据库"]
+        PG[("PostgreSQL 16\nAsia/Shanghai\nbtree_gist + 部分唯一索引")]
+    end
+
+    subgraph Ops["质量与验证底座 (harness/)"]
+        Harness["./harness/run doctor|up|seed|check|verify"]
+        Checks["Maven 21测 + M2 25断言 + E1/E4实库联调"]
+        Harness --> Checks
+    end
+
+    Browser -->|"HTTP JSON /api/*"| Controller
+    Mapper -->|"JDBC 同源单事务"| PG
+    Harness -. "隔离测试容器与端口" .-> Backend & PG

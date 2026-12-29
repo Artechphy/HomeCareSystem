@@ -17,4 +17,4 @@
 
 最终按原要求准备实验报告、项目报告、源码压缩包、数据库完整 SQL 文件；图表章节编号、标题说明及自动目录。不要编造教师评分、工时、成员反馈或签认。
 
-[历史章节及验证素材](chapters/) 完整保留原报告分片与失败/复测记录；[历史报告指南](../archive/skills/home-care-report/report-map.md) 提供更细章节映射。新的证据来自 [Harness](../harness/evidence/README.md)。正式报告整理时按需读取原始材料和业务文档，与实际状态核对，图源与截图区别说明。
+[新报告装配中心](README.md) 按《系统分析大作业项目报告.docx》9 章目录统一组织正文、总控表与图表资产；[历史分模块素材池](raw/) 完整保留原报告分片与失败/复测记录；[历史报告指南](../archive/skills/home-care-report/report-map.md) 提供更细章节映射。新的证据来自 [Harness](../harness/evidence/README.md)。正式报告整理时按需读取原始材料和业务文档，与实际状态核对，图源与截图区别说明。

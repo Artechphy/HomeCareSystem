@@ -1,0 +1,29 @@
+flowchart LR
+    Elder(["老人 ELDER"])
+    Worker(["劳务人员 WORKER"])
+    Admin(["平台管理员 ADMIN"])
+
+    subgraph Sys["Home-Care 居家养老服务管理系统"]
+        UC01(["UC-01 登录鉴权与档案管理"])
+        UC02(["UC-02 服务目录浏览与技能维护"])
+        UC03(["UC-03 上门资料受限查询与两轨对账"])
+        UC04(["UC-04 发布与撤回可用时段"])
+        UC05(["UC-05 临时组合预约与智能派单"])
+        UC06(["UC-06 开工前退单重派与预约取消"])
+        UC07(["UC-07 现场服务码签到与完工签退"])
+        UC08(["UC-08 完工确认与服务评价"])
+        UC09(["UC-09 履约异常上报与平台裁决"])
+        UC10(["UC-10 长期合同提议与双签全排"])
+        UC11(["UC-11 合同变更重排与月薪复核"])
+        UCO(["内部: 统一工单创建与双锁占用"])
+    end
+
+    Elder --> UC01 & UC02 & UC03 & UC05 & UC06 & UC07 & UC08 & UC09 & UC10 & UC11
+    Worker --> UC01 & UC02 & UC03 & UC04 & UC06 & UC07 & UC09 & UC10 & UC11
+    Admin --> UC01 & UC02 & UC03 & UC09 & UC11
+
+    UC05 -. "<<include>>" .-> UCO
+    UC10 -. "<<include>>" .-> UCO
+    UC06 -. "<<extend>>" .-> UC05
+    UC09 -. "<<extend>>" .-> UC07
+    UC08 -. "<<include>>" .-> UC07

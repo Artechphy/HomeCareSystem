@@ -7,7 +7,7 @@
 | docs/baseline/overall-architecture.md | [原文件](docs/baseline/overall-architecture.md)，[产品](../docs/product.md)、[架构](../docs/architecture.md) |
 | docs/baseline/development-design/01–05、各模块 00–07 | [完整旧设计包](docs/baseline/development-design/README.md)，现在由 [业务](../docs/business/)、[流程](../docs/flows.md)、[验收](../harness/acceptance/README.md)、[状态与任务](../harness/status.md) 维护 |
 | docs/critical-path.md | [旧排期](docs/critical-path.md)，当前任务由 [Harness](../harness/tasks/README.md) 管理 |
-| docs/report/ | [report/chapters/](../report/chapters/) 保留实际历史素材、截图、测试与工作日志（相同层级结构） |
+| docs/report/ | [report/raw/](../report/raw/) 保留实际历史素材、截图、测试与工作日志（新报告正文见 [report/README.md](../report/README.md)） |
 | .agent/skills/home-care-report/ | [原工具与模板](skills/home-care-report/)；[当前统一项目入口](../.agents/skills/home-care-report/SKILL.md)，旧入口保留兼容链接 |
 | docs/git-branch-handbook.md | 原主干迁移基线 38cf515 的 Git 历史；现行规则见 [手册](../docs/git-branch-handbook.md) |
 | docs/adr/、contracts/ | 原位置保留，历史 ADR 状态不变；[决策索引](../docs/decisions.md) |
