@@ -10,3 +10,4 @@ Harness 将每次命令的时间、受测 commit、状态、覆盖范围和脱�
 - [2026-12-29 本地合并复测](merge-review/README.md) — 工程检查与全量 HTTP 结果。
 - [2026-12-29 Phase 1 后端一致性修复实测](p0-consistency/README.md) — M2/M4 P0+P1 修复，E1–E7 全通过实测。
 - [2026-12-29 Phase 2 M1 跨模块只读桥接实测](m1-bridges/README.md) — 受限上门资料、两轨统一账单、OpenAPI 59/59 覆盖实测。
+- [2026-12-29 Phase 3 前端业务闭环与体验修复实测](frontend-closure/README.md) — M2 真实插件、三端闭环与交互修复、15 项 Phase 3 浏览器闭环与 43 项 T05 回归实测。

@@ -3,6 +3,7 @@ import type {
   PermissionCode,
   RoleCode,
   ServiceItem,
+  SettlementRecord,
   User,
 } from '../types/domain';
 
@@ -37,6 +38,16 @@ export class ApiClientError extends Error {
 
 const TOKEN_STORAGE_KEY = 'home_care_m1_jwt_token_v1';
 
+type ApiErrorListener = (error: ApiClientError) => void;
+const apiErrorListeners = new Set<ApiErrorListener>();
+
+export function registerApiErrorHandler(listener: ApiErrorListener): () => void {
+  apiErrorListeners.add(listener);
+  return () => {
+    apiErrorListeners.delete(listener);
+  };
+}
+
 export function getAuthToken(): string | null {
   try {
     return window.sessionStorage.getItem(TOKEN_STORAGE_KEY);
@@ -64,6 +75,7 @@ export async function apiRequest<T>(
     body?: unknown;
     token?: string | null;
     skipAuth?: boolean;
+    cache?: RequestCache;
   } = {}
 ): Promise<{ data: T; traceId: string; message: string }> {
   const headers: Record<string, string> = {
@@ -72,16 +84,19 @@ export async function apiRequest<T>(
   if (options.body !== undefined) {
     headers['Content-Type'] = 'application/json';
   }
+  let sentAuthToken = false;
   if (!options.skipAuth) {
     const authToken = options.token !== undefined ? options.token : getAuthToken();
     if (authToken) {
       headers.Authorization = `Bearer ${authToken}`;
+      sentAuthToken = true;
     }
   }
 
   const res = await fetch(path, {
     method: options.method ?? 'GET',
     headers,
+    cache: options.cache,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
   });
 
@@ -93,12 +108,21 @@ export async function apiRequest<T>(
   }
 
   if (!res.ok || !payload || payload.code !== 0) {
-    throw new ApiClientError(
+    const err = new ApiClientError(
       res.status,
       payload?.code ?? res.status,
       payload?.message ?? `HTTP ${res.status} 请求失败`,
       payload?.traceId ?? res.headers.get('X-Trace-Id') ?? undefined
     );
+    if (!options.skipAuth && sentAuthToken && (err.httpStatus === 401 || err.httpStatus === 403)) {
+      if (err.httpStatus === 401) {
+        setAuthToken(null);
+      }
+      for (const listener of apiErrorListeners) {
+        listener(err);
+      }
+    }
+    throw err;
   }
 
   return {
@@ -155,6 +179,11 @@ export const m1Api = {
   },
   createService: (input: Omit<ServiceItem, 'serviceId' | 'isActive'>) =>
     apiRequest<ServiceItem>('/api/m1/services', { method: 'POST', body: input }),
+  updateService: (serviceId: string, input: Omit<ServiceItem, 'serviceId' | 'isActive'>) =>
+    apiRequest<ServiceItem>(`/api/m1/services/${encodeURIComponent(serviceId)}`, {
+      method: 'PUT',
+      body: input,
+    }),
   updateServiceStatus: (serviceId: string, isActive: boolean) =>
     apiRequest<ServiceItem>(`/api/m1/services/${encodeURIComponent(serviceId)}/status`, {
       method: 'PATCH',
@@ -166,5 +195,27 @@ export const m1Api = {
       method: 'PATCH',
       body: { status },
     }),
+  fetchWorkerSkills: (workerId: string) =>
+    apiRequest<{ workerId: string; serviceIds: string[]; serviceItems: ServiceItem[] }>(
+      `/api/m1/workers/${encodeURIComponent(workerId)}/skills`
+    ),
+  replaceWorkerSkills: (workerId: string, serviceIds: string[]) =>
+    apiRequest<{ workerId: string; serviceIds: string[]; serviceItems: ServiceItem[] }>(
+      `/api/m1/workers/${encodeURIComponent(workerId)}/skills`,
+      { method: 'PUT', body: { serviceIds } }
+    ),
+  fetchVisitContact: (orderId: string) =>
+    apiRequest<{ phone: string; address: string }>(
+      `/api/m1/orders/${encodeURIComponent(orderId)}/contact`,
+      { cache: 'no-store' }
+    ),
+  fetchUnifiedSettlements: (params?: { status?: string; page?: number; pageSize?: number }) => {
+    const query = new URLSearchParams({
+      page: String(params?.page ?? 1),
+      pageSize: String(params?.pageSize ?? 100),
+    });
+    if (params?.status) query.set('status', params.status);
+    return apiRequest<PageResult<SettlementRecord>>(`/api/m1/settlements?${query.toString()}`);
+  },
   fetchAdminOverview: () => apiRequest<Record<string, unknown>>('/api/m1/admin/overview'),
 };

@@ -46,7 +46,8 @@ function loadInitialDb(): MockDatabase {
 interface MockShellProviderProps {
   children: ReactNode;
   activeRoute: string;
-  onNavigate: (routeId: string) => void;
+  routeParams?: Record<string, string>;
+  onNavigate: (routeId: string, params?: Record<string, string>) => void;
   onNotify: (msg: string, tone?: 'info' | 'success' | 'error') => void;
   onSessionUserResolved?: (user: User) => void;
   a11yMode: 'standard' | 'care-large' | 'high-contrast';
@@ -66,6 +67,7 @@ const ShellContext = createContext<InternalStoreValue | null>(null);
 export function MockShellProvider({
   children,
   activeRoute,
+  routeParams,
   onNavigate,
   onNotify,
   onSessionUserResolved,
@@ -90,11 +92,15 @@ export function MockShellProvider({
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      if (backend.mode === 'LIVE_API') {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      }
     } catch {
       // Ignore storage quota errors in restricted browsers
     }
-  }, [db]);
+  }, [backend.mode, db]);
 
   const syncLiveCatalogAndUsers = useCallback(async (role: RoleCode, user: User, epoch: number) => {
     const [svcRes, demoRes] = await Promise.all([
@@ -1051,6 +1057,7 @@ export function MockShellProvider({
       backend,
       hasPermission,
       navigate: onNavigate,
+      routeParams,
       notify: onNotify,
       actions: {
         previewMatch,
@@ -1099,6 +1106,7 @@ export function MockShellProvider({
       raiseException,
       refreshFromBackend,
       resetDemoData,
+      routeParams,
       setA11yMode,
       workerCheckIn,
       workerCheckOut,

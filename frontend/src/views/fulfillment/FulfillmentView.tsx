@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -12,6 +12,7 @@ import {
   Star,
 } from 'lucide-react';
 import { ApiClientError } from '@/api/client';
+import { m2Api } from '@/api/m2Api';
 import { ModalDialog } from '@/components/ModalDialog';
 import type { ShellRuntimeContext } from '@/types/domain';
 import {
@@ -83,10 +84,18 @@ export function FulfillmentView({ ctx }: { ctx: ShellRuntimeContext }) {
   const [statusFilter, setStatusFilter] = useState<OrderStatus | ''>('');
   const [dateFilter, setDateFilter] = useState('');
   const [sourceFilter, setSourceFilter] = useState<VisitSource | ''>('');
-  const [detailOrderId, setDetailOrderId] = useState<string | null>(null);
+  const [detailOrderId, setDetailOrderId] = useState<string | null>(ctx.routeParams?.orderId ?? null);
   const [resolveCase, setResolveCase] = useState<CaseView | null>(null);
+  const reqSeqRef = useRef(0);
+
+  useEffect(() => {
+    if (ctx.routeParams?.orderId) {
+      setDetailOrderId(ctx.routeParams.orderId);
+    }
+  }, [ctx.routeParams?.orderId]);
 
   const reload = useCallback(async () => {
+    const seq = ++reqSeqRef.current;
     setLoading(true);
     try {
       const orderRes = await m3Api.listOrders({
@@ -95,16 +104,21 @@ export function FulfillmentView({ ctx }: { ctx: ShellRuntimeContext }) {
         sourceType: sourceFilter,
         pageSize: 100,
       });
+      if (reqSeqRef.current !== seq) return;
       setOrders(orderRes.data.items);
       if (isAdmin) {
         const caseRes = await m3Api.listExceptions({ pageSize: 100 });
+        if (reqSeqRef.current !== seq) return;
         setCases(caseRes.data.items);
       }
       setLoadError('');
     } catch (error) {
+      if (reqSeqRef.current !== seq) return;
       setLoadError(describeError(error));
     } finally {
-      setLoading(false);
+      if (reqSeqRef.current === seq) {
+        setLoading(false);
+      }
     }
   }, [dateFilter, isAdmin, sourceFilter, statusFilter]);
 
@@ -457,7 +471,16 @@ function ElderPanel({
           notify={notify}
           onClose={() => setRatingOrder(null)}
           onDone={() => {
+            const ratedId = ratingOrder.orderId;
             setRatingOrder(null);
+            setRecords((prev) => {
+              const next = { ...prev };
+              delete next[ratedId];
+              return next;
+            });
+            void m3Api.getRecord(ratedId).then((res) => {
+              setRecords((prev) => ({ ...prev, [ratedId]: res.data }));
+            }).catch(() => {});
             void reload();
           }}
         />
@@ -494,6 +517,29 @@ function WorkerPanel({
   const [checkInOrder, setCheckInOrder] = useState<VisitView | null>(null);
   const [checkOutOrder, setCheckOutOrder] = useState<VisitView | null>(null);
   const [reportOrder, setReportOrder] = useState<VisitView | null>(null);
+  const [returnOrder, setReturnOrder] = useState<VisitView | null>(null);
+  const [returnReason, setReturnReason] = useState('');
+  const [returnBusy, setReturnBusy] = useState(false);
+
+  const submitReturn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!returnOrder || !returnReason.trim()) return;
+    setReturnBusy(true);
+    try {
+      await m2Api.returnAssignment(returnOrder.visitId, returnReason.trim());
+      notify(`已退单（指派 ${returnOrder.visitId}），旧工单已取消并释放占用。`, 'success');
+      setReturnOrder(null);
+      setReturnReason('');
+      await reload();
+    } catch (error) {
+      notify(`退单失败：${describeError(error)}`, 'error');
+      if (error instanceof ApiClientError && error.httpStatus === 409) {
+        await reload();
+      }
+    } finally {
+      setReturnBusy(false);
+    }
+  };
 
   const pendingVisit = orders.filter((order) => order.status === 'PENDING_VISIT');
   const inService = orders.filter((order) => order.status === 'IN_SERVICE');
@@ -533,6 +579,18 @@ function WorkerPanel({
                 <button type="button" className="btn btn-sm" onClick={() => setReportOrder(order)}>
                   <AlertTriangle size={15} aria-hidden="true" /> 登记异常
                 </button>
+                {order.sourceType === 'RESERVATION' && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-danger"
+                    onClick={() => {
+                      setReturnOrder(order);
+                      setReturnReason('');
+                    }}
+                  >
+                    退单重派
+                  </button>
+                )}
               </div>
             </div>
           ))}
@@ -661,6 +719,38 @@ function WorkerPanel({
           }}
         />
       )}
+      <ModalDialog
+        open={Boolean(returnOrder)}
+        title={`临时单退单重派：${returnOrder?.orderId ?? ''}`}
+        onClose={() => setReturnOrder(null)}
+      >
+        {returnOrder && (
+          <form className="form-grid" onSubmit={(e) => void submitReturn(e)}>
+            <div className="callout warn" style={{ marginBottom: 0 }}>
+              仅待上门临时单可退单；已签到后系统将拒绝退单（12007）。退单后原工单作废、占用释放，同一预约不再派回给您。
+            </div>
+            <div className="field">
+              <label htmlFor="m3-worker-return-reason">退单原因（必填）</label>
+              <textarea
+                id="m3-worker-return-reason"
+                rows={3}
+                required
+                placeholder="请说明退单原因"
+                value={returnReason}
+                onChange={(e) => setReturnReason(e.target.value)}
+              />
+            </div>
+            <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end' }}>
+              <button type="button" className="btn" onClick={() => setReturnOrder(null)}>
+                取消
+              </button>
+              <button type="submit" className="btn btn-danger" disabled={returnBusy}>
+                {returnBusy ? '提交中...' : '确认退单'}
+              </button>
+            </div>
+          </form>
+        )}
+      </ModalDialog>
     </div>
   );
 }

@@ -144,7 +144,7 @@ export interface FulfillmentRecord {
   resolutionNote?: string;
 }
 
-/** 8. 结算记录（M2 按次 / M4 周期，归属待 ADR-002 最终冻结） */
+/** 8. 结算记录（M2 按次 / M4 周期，M1 统一只读聚合） */
 export interface SettlementRecord {
   settlementId: string;
   settlementType: 'ONCE_ORDER' | 'CONTRACT_PERIOD';
@@ -153,7 +153,7 @@ export interface SettlementRecord {
   workerId: string;
   periodLabel: string;
   amount: number;
-  status: 'PENDING' | 'RECORDED';
+  status: 'PENDING' | 'RECORDED' | 'ADJUSTED';
   createdAt: string;
 }
 
@@ -213,7 +213,8 @@ export interface ShellRuntimeContext {
   db: MockDatabase;
   backend: BackendRuntimeMeta;
   hasPermission: (perm: PermissionCode) => boolean;
-  navigate: (routeId: string) => void;
+  navigate: (routeId: string, params?: Record<string, string>) => void;
+  routeParams?: Record<string, string>;
   notify: (msg: string, tone?: 'info' | 'success' | 'error') => void;
   actions: {
     previewMatch: (

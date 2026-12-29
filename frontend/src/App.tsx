@@ -16,6 +16,7 @@ import {
   Info,
   Layers,
   Lock,
+  LogOut,
   Menu,
   RefreshCw,
   RotateCcw,
@@ -27,6 +28,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
+import { registerApiErrorHandler } from './api/client';
 import { BrandLogo } from './components/BrandLogo';
 import { ModalDialog } from './components/ModalDialog';
 import { MockShellProvider, useShell } from './mock/mockStore';
@@ -101,8 +103,18 @@ function ShellFrame({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [loginAccount, setLoginAccount] = useState('U-ELDER-01');
-  const [loginPassword, setLoginPassword] = useState('HomeCare@2026');
+  const [loginPassword, setLoginPassword] = useState('');
   const [loginBusy, setLoginBusy] = useState(false);
+
+  // Global 401 handler: clear auth token (already done in client.ts) and prompt login
+  useEffect(() => {
+    return registerApiErrorHandler((err) => {
+      if (err.httpStatus === 401) {
+        setLoginOpen(true);
+        ctx.notify('登录状态已失效，请重新登录。', 'error');
+      }
+    });
+  }, [ctx]);
 
   // Close mobile drawer when route or user changes
   useEffect(() => {
@@ -136,6 +148,7 @@ function ShellFrame({
     const res = await ctx.actions.loginWithPassword(loginAccount, loginPassword);
     setLoginBusy(false);
     if (res.ok) {
+      setLoginPassword('');
       setLoginOpen(false);
       setDemoOpen(false);
       const targetUser = ctx.db.users.find(
@@ -146,6 +159,14 @@ function ShellFrame({
       }
     }
     ctx.notify(res.message, res.ok ? 'success' : 'error');
+  };
+
+  const handleLogout = async () => {
+    await ctx.actions.logoutSession();
+    setLoginPassword('');
+    setDemoOpen(false);
+    setLoginOpen(true);
+    ctx.notify('已安全退出当前会话，请重新登录。', 'info');
   };
 
   const renderUnauthorized = () => (
@@ -677,6 +698,14 @@ function ShellFrame({
               <button
                 type="button"
                 className="demo-chip"
+                onClick={() => void handleLogout()}
+              >
+                <LogOut size={14} aria-hidden="true" />
+                退出登录
+              </button>
+              <button
+                type="button"
+                className="demo-chip"
                 onClick={() => {
                   ctx.navigate('m1-data-model');
                   setDemoOpen(false);
@@ -824,13 +853,15 @@ export function App() {
     const fromHash = readHashRoute();
     return fromHash && allRouteSpecs.some((r) => r.id === fromHash) ? fromHash : 'm1-elder-hall';
   });
+  const [routeParams, setRouteParams] = useState<Record<string, string> | undefined>(undefined);
   const [a11yMode, setA11yMode] = useState<A11yMode>('standard');
   const [modalAlert, setModalAlert] = useState<{
     text: string;
     tone: 'info' | 'success' | 'error';
   } | null>(null);
 
-  const navigate = useCallback((routeId: string) => {
+  const navigate = useCallback((routeId: string, params?: Record<string, string>) => {
+    setRouteParams(params);
     setActiveRouteState(routeId);
     writeHashRoute(routeId);
   }, []);
@@ -875,6 +906,7 @@ export function App() {
   return (
     <MockShellProvider
       activeRoute={activeRoute}
+      routeParams={routeParams}
       onNavigate={navigate}
       onNotify={notify}
       onSessionUserResolved={handleSessionUserResolved}

@@ -53,6 +53,7 @@ export interface M2AssignmentDto {
   workerId: string;
   reservationId: string;
   score: number | null;
+  reason?: string | null;
   status: string;
   orderId: string | null;
   endReason: string | null;

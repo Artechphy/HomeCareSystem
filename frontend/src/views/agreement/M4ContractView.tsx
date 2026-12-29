@@ -66,7 +66,19 @@ export function M4ContractView({ ctx }: { ctx: ShellRuntimeContext }) {
     return base;
   }, [isAdmin, partyRole]);
 
-  const [tab, setTab] = useState<TabKey>('contracts');
+  const [tab, setTab] = useState<TabKey>(() =>
+    ctx.routeParams?.tab === 'payroll' ? 'payroll' : 'contracts'
+  );
+
+  useEffect(() => {
+    if (ctx.routeParams?.tab === 'payroll') {
+      setTab('payroll');
+    } else if (ctx.routeParams?.tab === 'propose' && partyRole) {
+      setTab('propose');
+    } else if (ctx.routeParams?.tab === 'contracts') {
+      setTab('contracts');
+    }
+  }, [ctx.routeParams?.tab, partyRole]);
 
   // 基础数据
   const [services, setServices] = useState<ServiceOption[]>([]);
