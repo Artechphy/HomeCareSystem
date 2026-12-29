@@ -1,10 +1,10 @@
 # 5 数据建模
 
-> 版本说明：本章保留 2026-12-22 工程基线的原稿。四模块集成后的差异见[改稿清单](../gap-and-consistency.md)。
+> 版本说明：本章已按 2026-12-29 四模块完整集成主干（提交 `002bbc2`）逐表核对 `backend/src/main/resources/db/{platform,dispatch,fulfillment,agreement}/01_schema.sql` 全部 27 张生产表。
 
-系统采用模块化单体与单一 PostgreSQL 16 数据库（时区固定为 `Asia/Shanghai`），按“单写手、多读手”原则划分数据写入所有权：M1 平台底座独占 `m1_*` 与 `sys_*`（6 张表）、M2 派单与时间资源独占 `m2_*`（6 张表）、M3 统一履约独占 `m3_*`（6 张表）、M4 长期合同与月薪独占 `m4_*`（9 张设计参考表）。模块内部通过物理外键与数据库级约束保证强一致性，跨模块仅采用逻辑标识引用并在同一 Spring 事务内通过 Java Facade 核验，避免多分支 DDL 耦合。
+系统采用模块化单体与单一 PostgreSQL 16 数据库（时区固定为 `Asia/Shanghai`），按“单写手、多读手”原则划分数据写入所有权：M1 平台底座独占 `m1_*` 与 `sys_*`（6 张表）、M2 派单与时间资源独占 `m2_*`（6 张表）、M3 统一履约独占 `m3_*`（6 张表）、M4 长期合同与月薪独占 `m4_*`（9 张表）。模块内部通过物理外键与数据库级约束保证强一致性，跨模块仅采用逻辑标识引用并在同一 Spring 事务内通过 Java Facade 核验，避免多分支 DDL 耦合。
 
-> **真值依据**：M1–M3 共 18 张表严格对应 `backend/src/main/resources/db/platform/01_schema.sql`、`backend/src/main/resources/db/dispatch/01_schema.sql`、`backend/src/main/resources/db/fulfillment/01_schema.sql`；M4 共 9 张表对应 `harness/tests/contracts/database/m4_contract/01_schema.sql`（当前主干尚未实现，标注为设计态）。
+> **真值依据**：M1–M4 共 27 张生产表严格对应 `backend/src/main/resources/db/platform/01_schema.sql`、`backend/src/main/resources/db/dispatch/01_schema.sql`、`backend/src/main/resources/db/fulfillment/01_schema.sql` 与 `backend/src/main/resources/db/agreement/01_schema.sql`，并经 Harness 隔离 PG16 逐模块与整包导入验证通过。
 
 ## 5.1 上下文数据模型
 
@@ -13,7 +13,7 @@
 - **M1 平台底座域**：`用户账号`（`m1_user`）通过角色特化关联唯一`认证凭证`（`sys_user_credential`）以及各自专属的`老人档案`（`m1_elder_profile`）或`劳务档案`（`m1_worker_profile`）；`劳务档案`与`服务项目`（`m1_service_item`）之间为多对多技能关联。
 - **M2 派单与时间资源域**：劳务发布多条`可用时段`（`m2_availability`）；老人发起`临时预约`（`m2_reservation`），可包含多个服务项，并经智能派单生成一次或多次`指派记录`（`m2_assignment`，退单重派时独立留痕）；`时间窗口占用`（`m2_time_window_slot`）作为全域共享排他资源，同时服务于临时预约与长期合同两条业务轨；临时完工后生成唯一`按次结算`（`m2_once_settlement`）。
 - **M3 统一履约域**：临时预约与长期合同的每次上门均汇入统一的`履约工单`（`m3_work_order`），每张工单关联多项`工单服务快照`（`m3_work_order_service`）、唯一`履约实况`（`m3_fulfillment_record`）、多条不可变`状态迁移审计`（`m3_transition`）、零或多条`异常记录`（`m3_exception`）以及完工后最多一条`服务评价`（`m3_rating`）。
-- **M4 长期合同与月薪域（设计态）**：`服务合同`（`m4_service_contract`）包含多个不可变版本的`周期排班计划`（`m4_recurring_plan`），经由`合同变更请求`（`m4_change`）与双方`确认记录`（`m4_confirmation`）驱动生效，按全期展开为多条`计划上门发生项`（`m4_occurrence`），并按自然月生成`周期薪资结算`（`m4_period_settlement`）及`薪资复核台账`（`m4_adjustment`）。
+- **M4 长期合同与月薪域**：`服务合同`（`m4_service_contract`）包含多个不可变版本的`周期排班计划`（`m4_recurring_plan`），经由`合同变更请求`（`m4_change`）与双方`确认记录`（`m4_confirmation`）驱动生效，按全期展开为多条`计划上门发生项`（`m4_occurrence`），并按自然月生成`周期薪资结算`（`m4_period_settlement`）及`薪资复核台账`（`m4_adjustment`）。
 
 ![图 5-1 系统上下文数据模型（概念 ER 图）](../assets/diagrams-img/fig-5-1-context-erd.png)
 
@@ -49,7 +49,7 @@
 
 ## 5.4 实体定义表格
 
-系统 27 张数据表的详细字段类型、键约束与业务含义按所属写入模块分别列于表 5-1 至表 5-4。其中表 5-1 至表 5-3 为当前主干已在 PostgreSQL 16 建表并验证的 18 张生产表，表 5-4 为 M4 长期合同域的 9 张设计参考表。
+系统 27 张数据表的详细字段类型、键约束与业务含义按所属写入模块分别列于表 5-1 至表 5-4。全部 27 张表均已在 PostgreSQL 16 建表并通过四模块独立约束脚本与整包 SQL 导入验证。
 
 **表 5-1 M1 平台底座域实体定义表（6 表，已实现）**
 
@@ -84,16 +84,16 @@
 | `m3_exception` | `case_id varchar(32)`, `order_id varchar(32)`, `kind varchar(32)`, `reported_by varchar(32)`, `reason text`, `decision varchar(32)`, `reviewer_id`, `review_note`, `reviewed_at` | PK: `case_id`；FK: `order_id -> m3_work_order`；部分唯一索引 `uk_m3_open_case` | `kind IN (LATE, ABSENT, MISSED, OVERTIME, INCOMPLETE, DISPUTE)`；裁决四字段同空或同非空 | 履约异常事实与平台裁决轨迹 |
 | `m3_rating` | `order_id varchar(32)`, `rating smallint`, `comment text`, `created_at timestamptz` | PK/FK: `order_id -> m3_work_order` | `rating BETWEEN 1 AND 5` | 工单完成并确认后每单唯一的服务评价 |
 
-**表 5-4 M4 长期合同与月薪域实体定义表（9 表，设计态参考）**
+**表 5-4 M4 长期合同与月薪域实体定义表（9 表，已实现）**
 
 | 实体 / 表名 | 关键字段与数据类型 | 主键 / 外键与索引 | 核心检查与唯一约束 | 业务含义 |
 | :--- | :--- | :--- | :--- | :--- |
-| `m4_service_contract` | `contract_id`, `elder_id`, `worker_id`, `initiator_id`, `request_id`, `status`, `start_date`, `end_date`, `renewed_from` | PK: `contract_id`；自引用 FK: `renewed_from`；索引 `ix_m4_parties` | `elder_id <> worker_id`；`end_date >= start_date`；`UNIQUE(initiator_id, request_id)` | 固定双方的有限期长期服务合同主表 |
-| `m4_recurring_plan` | `plan_id`, `contract_id`, `version_no`, `frequency(WEEKLY/MONTHLY)`, `month_day`, `start_time/end_time`, `effective_from/to`, `status`, `monthly_salary numeric(10,2)` | PK: `plan_id`；FK: `contract_id -> m4_service_contract` | `UNIQUE(contract_id, version_no)`；`EXCLUDE USING gist` 保证生效版本区间不重叠 | 不可变合同条款与周期排班版本表 |
+| `m4_service_contract` | `contract_id`, `elder_id`, `worker_id`, `initiator_id`, `request_id`, `status`, `start_date`, `end_date`, `renewed_from`, `created_at timestamptz` | PK: `contract_id`；自引用 FK: `renewed_from`；索引 `ix_m4_parties` | `elder_id <> worker_id`；`initiator_id IN (elder_id, worker_id)`；`end_date >= start_date`；`UNIQUE(initiator_id, request_id)` | 固定双方的有限期长期服务合同主表 |
+| `m4_recurring_plan` | `plan_id`, `contract_id`, `version_no`, `frequency(WEEKLY/MONTHLY)`, `month_day`, `start_time/end_time`, `effective_from/to`, `status`, `monthly_salary numeric(10,2)` | PK: `plan_id`；FK: `contract_id -> m4_service_contract` | `UNIQUE(contract_id, version_no)`；`UNIQUE(contract_id, plan_id)`；`EXCLUDE USING gist` 保证生效版本区间不重叠 | 不可变合同条款与周期排班版本表 |
 | `m4_recurring_plan_weekday` | `plan_id varchar(32)`, `weekday int` | 复合 PK: `(plan_id, weekday)`；FK: `plan_id -> m4_recurring_plan` | `weekday BETWEEN 1 AND 7`（ISO 星期） | 周频合同约定的上门星期集合 |
 | `m4_contract_service` | `plan_id varchar(32)`, `service_id varchar(32)`, `minutes int` | 复合 PK: `(plan_id, service_id)`；FK: `plan_id -> m4_recurring_plan` | `minutes BETWEEN 1 AND 1439` | 按合同版本约定的组合服务时长 |
-| `m4_change` | `change_id`, `contract_id`, `plan_id`, `kind(SIGN/AMEND/PAUSE/RESUME/LEAVE/TERMINATE)`, `effective_date`, `proposer_id`, `reason`, `status` | PK: `change_id`；复合 FK: `(contract_id, plan_id)`；部分唯一索引 `uk_m4_pending` | 同一合同最多一条 `PENDING` 变更 | 签约、改约、请假、暂停、解除等双方协商请求 |
+| `m4_change` | `change_id`, `contract_id`, `plan_id`, `kind(SIGN/AMEND/PAUSE/RESUME/LEAVE/TERMINATE)`, `effective_date`, `proposer_id`, `reason`, `status`, `created_at timestamptz` | PK: `change_id`；复合 FK: `(contract_id, plan_id)`；部分唯一索引 `uk_m4_pending` | 同一合同最多一条 `PENDING` 变更 | 签约、改约、请假、暂停、解除等双方协商请求 |
 | `m4_confirmation` | `change_id varchar(32)`, `actor_id varchar(32)`, `approved boolean`, `created_at timestamptz` | 复合 PK: `(change_id, actor_id)`；FK: `change_id -> m4_change` | 不可覆盖的参与方表决记录 | 老人与劳务对变更请求的双方确认凭据 |
 | `m4_occurrence` | `visit_id`, `contract_id`, `plan_id`, `service_date`, `status(SCHEDULED/CANCELLED/FINISHED)`, `order_id` | PK: `visit_id`；复合 FK: `(contract_id, plan_id)`；部分唯一索引 `uk_m4_live_day` | `UNIQUE(plan_id, service_date)`；`UNIQUE(order_id)` | 合同全期展开后每次上门的稳定发生项 |
-| `m4_period_settlement` | `settlement_id`, `contract_id`, `elder_id/worker_id`, `period_label`, `base_amount/amount numeric(10,2)`, `status`, `period_start/end`, `differences jsonb` | PK: `settlement_id`；FK: `contract_id -> m4_service_contract` | `UNIQUE(contract_id, period_start, period_end)`；自然月整月校验；非 `ADJUSTED` 保持 `amount = base_amount` | 长期合同按自然月记录的固定薪资与履约差异表 |
+| `m4_period_settlement` | `settlement_id`, `contract_id`, `elder_id/worker_id`, `period_label`, `base_amount/amount numeric(10,2)`, `status`, `created_at timestamptz`, `period_start/end`, `differences jsonb` | PK: `settlement_id`；FK: `contract_id -> m4_service_contract` | `UNIQUE(contract_id, period_start, period_end)`；自然月整月校验；`jsonb_typeof(differences)='array'`；非 `ADJUSTED` 保持 `amount = base_amount` | 长期合同按自然月记录的固定薪资与履约差异表 |
 | `m4_adjustment` | `adjustment_id`, `settlement_id`, `reviewer_id`, `reason text`, `old_amount/new_amount numeric(10,2)`, `created_at timestamptz` | PK: `adjustment_id`；FK: `settlement_id -> m4_period_settlement` | `length(trim(reason)) > 0`；金额非负 | 异常月薪资人工复核台账（确认原额亦留痕） |
