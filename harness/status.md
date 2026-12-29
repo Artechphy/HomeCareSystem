@@ -1,6 +1,6 @@
 # 项目状态 · 2026-12-29
 
-本地分支 `fix/integration-frontend-closure`（基于已合入 Phase 1 & Phase 2 的 `main`）已完成 Phase 3 前端业务闭环与体验修复：注册真实 M2 插件、接入两轨统一账单与按需受限上门资料、补齐取消/退单/技能/服务编辑与跨模块深链；Phase 3 浏览器闭环（15/15）、T05 三端回归（43/43）、工程检查（Maven 50 项 + Vite 构建）与 E1–E7 全量验收全部通过。成员尚未签认，本分支尚未合入 `main`。
+主干 `main`（提交 `002bbc2`，已同步 `origin/main`）已合入 Phase 1–3 全部前后端实现与修复；当前分支 `contract/align-verify-and-report` 已完成 Phase 4（Harness 检验补强、ADR 评审索引与四成员签认清单、九章课程报告校准及 `report/dist/` 三件套重生）。增强后的 `./harness/run check`（含 OpenAPI 59/59 自动覆盖与真实分支所有权校验）与 `./harness/run verify all`（E1–E7 7/7）全部通过；四模块成员独立验收与 ADR 定稿仍待本人签认（见[成员签认清单](acceptance/member-signoff.md)）。
 
 | 场景 | 最近结果 | 影响与跟进 |
 |---|---|---|
@@ -10,11 +10,11 @@
 | E5 合同改约 | 通过 | 已确认并实现请假跨改约默认保留，同步修复重叠挪时差集预检及改约后月薪活发生项核对 |
 | E6 争议处理、E7 权限隔离 | 通过 | 已接入两轨统一账单 `GET /api/m1/settlements`、受限上门资料按需弹窗（关闭清除）、异常仲裁证据前置核查与管理员禁自停用 |
 
-[Phase 3 实测证据](evidence/frontend-closure/README.md)、[Phase 2 实测证据](evidence/m1-bridges/README.md)与[Phase 1 实测证据](evidence/p0-consistency/README.md)记录近期版本与断言。[合并复测](evidence/merge-review/README.md)与[第一轮证据](evidence/round1/README.md)保留修复前对照记录。
+近期实测证据：[Phase 4 治理与报告校准](evidence/phase4-align/README.md) · [Phase 3 前端闭环](evidence/frontend-closure/README.md) · [Phase 2 M1 只读桥接](evidence/m1-bridges/README.md) · [Phase 1 一致性修复](evidence/p0-consistency/README.md) · [三端首页（T05）](evidence/three-portals/README.md)。[合并复测](evidence/merge-review/README.md)与[第一轮证据](evidence/round1/README.md)保留修复前对照记录。
 
-[三端首页实测](evidence/three-portals/README.md)与[Phase 3 前端闭环实测](evidence/frontend-closure/README.md)已覆盖三端首页、M2 真实插件、两轨账单、受限上门资料、退单/取消/技能与管理闭环。后续 Phase 4 将补齐 Harness 自动化防线（OpenAPI 覆盖与分支检查）、ADR/成员签认清单及课程报告交付包更新；业务规则与待评审事项见[决策](../docs/decisions/README.md)，任务清单见[任务](tasks/README.md)。
+课程报告九章正文与图表总账已完成四模块版本校准（见[课程报告索引](../report/README.md)与[改稿清单](../report/gap-and-consistency.md)）。剩余人工事项为四模块成员本人签认及 `ADR-001`（`3.2.5` 微调）/`ADR-003`–`006` 评审定稿，见[决策索引](../docs/decisions/README.md)与[成员签认清单](acceptance/member-signoff.md)。
 
 ## 历史基线
 
 - [初次迁移](../archive/reports/modules/shared/worklog/20261222-SHARED-MERGE/record.md)、[M2 领域验证](../archive/reports/modules/m2-dispatch/tests/VERIFICATION.md)、[Harness 重构](evidence/refactor-20261222.md)
-- [物理统一](evidence/physical-unification/README.md)及[旧报告](../report/README.md)基于 M4 集成前版本，不能用于判断当前模块是否存在。
+- [物理统一](evidence/physical-unification/README.md)及[旧偏差清单](../archive/reports/20261222/gap-and-consistency.md)保留为集成前对照记录。
