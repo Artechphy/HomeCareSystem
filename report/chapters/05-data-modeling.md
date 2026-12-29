@@ -1,5 +1,7 @@
 # 5 数据建模
 
+> 版本说明：本章保留 2026-12-22 工程基线的原稿。四模块集成后的差异见[改稿清单](../00-control/gap-and-consistency.md)。
+
 系统采用模块化单体与单一 PostgreSQL 16 数据库（时区固定为 `Asia/Shanghai`），按“单写手、多读手”原则划分数据写入所有权：M1 平台底座独占 `m1_*` 与 `sys_*`（6 张表）、M2 派单与时间资源独占 `m2_*`（6 张表）、M3 统一履约独占 `m3_*`（6 张表）、M4 长期合同与月薪独占 `m4_*`（9 张设计参考表）。模块内部通过物理外键与数据库级约束保证强一致性，跨模块仅采用逻辑标识引用并在同一 Spring 事务内通过 Java Facade 核验，避免多分支 DDL 耦合。
 
 > **真值依据**：M1–M3 共 18 张表严格对应 `database/m1_platform/01_schema.sql`、`database/m2_dispatch/01_schema.sql`、`database/m3_fulfillment/01_schema.sql`；M4 共 9 张表对应 `contracts/shared/development-kit/database/m4_contract/01_schema.sql`（当前主干尚未实现，标注为设计态）。
