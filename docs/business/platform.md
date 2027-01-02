@@ -78,7 +78,7 @@ erDiagram
 
 ## 对照 26b07bf
 
-前 19 个 HTTP 操作已有实现，最后两个为新增提案。保留 AuthInterceptor、AuthContext、平台 Facade 和 SPI。权限码沿用 PermissionCode，身份和用户状态由 UserAuthLookup 重新加载。读自己的资料与角色授权分开检查，所有资源 ID 都要再查归属。新增复核写入由 M2/M4 使用 @RequireRole(ADMIN) 与 @RequireActiveUser，不把 shared:settlement:read 当写权限。
+全部 21 个平台 HTTP 操作（含受限上门资料与两轨统一只读账单）均已实现。保留 AuthInterceptor、AuthContext、平台 Facade 和 SPI。权限码沿用 PermissionCode，身份和用户状态由 UserAuthLookup 重新加载。读自己的资料与角色授权分开检查，所有资源 ID 都要再查归属。复核写入由 M2/M4 使用 @RequireRole(ADMIN) 与 @RequireActiveUser，不把 shared:settlement:read 当写权限。
 
 ### 上门资料
 
@@ -103,7 +103,7 @@ ElderHallView 目前依赖 db 和 actions.createReservation，WorkerDeskView 仍
 | 11003 / 409 | 重复账号 | 提示修正 |
 | 11008 / 400 | 管理员自停 | 禁止操作 |
 | 11005–11007 / 400 | 服务下架、角色错误、技能无效 | 重新选择 |
-| 11009 / 409 提案 | 缺上门资料 | 提示补齐 |
+| 11009 / 409 | 缺上门资料 | 提示补齐 |
 | 10500 / 503 | 提供方不可用 | 显示不可用并重试 |
 
 通用错误遵循[共享信封](../contracts/shared/shared-contract.md)。401 清理登录态，403 清除敏感缓存，未知写入结果先查原资源和业务键。

@@ -28,8 +28,16 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 TZ = ZoneInfo("Asia/Shanghai")
 NOW = datetime.now(TZ)
 TODAY = NOW.strftime("%Y-%m-%d")
-TOMORROW = (NOW + timedelta(days=1)).strftime("%Y-%m-%d")
-DAY_AFTER = (NOW + timedelta(days=2)).strftime("%Y-%m-%d")
+
+# Avoid colliding with seed contract C1 Mondays (2027-01-04/11/18/25 09:00-11:00)
+def next_non_monday(base_dt, min_offset_days: int) -> str:
+    d = base_dt + timedelta(days=min_offset_days)
+    while d.weekday() == 0:
+        d += timedelta(days=1)
+    return d.strftime("%Y-%m-%d")
+
+TOMORROW = next_non_monday(NOW, 1)
+DAY_AFTER = next_non_monday(datetime.strptime(TOMORROW, "%Y-%m-%d").replace(tzinfo=TZ), 1)
 
 start_dt = NOW
 if start_dt.hour >= 20:

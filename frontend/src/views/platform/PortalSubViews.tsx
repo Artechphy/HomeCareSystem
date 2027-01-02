@@ -281,7 +281,7 @@ export function ElderServicesView({ ctx }: { ctx: ShellRuntimeContext }) {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.45fr) minmax(300px, 1fr)', gap: '1.25rem', alignItems: 'start' }} className="elder-bento-top">
+      <div className="elder-bento-top elder-services-grid">
         <section className="card" style={{ marginBottom: 0 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1rem' }} role="group" aria-label="服务分类筛选">
             {categories.map((cat) => (

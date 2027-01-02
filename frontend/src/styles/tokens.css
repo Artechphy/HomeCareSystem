@@ -132,14 +132,17 @@
 /* ===== Accessibility Modes: standard / care-large / high-contrast ===== */
 :root[data-a11y-mode="care-large"] {
   font-size: 19px;
+  --portal-body-size: 19px;
 }
 
 :root[data-portal="ELDER"][data-a11y-mode="care-large"] {
   font-size: 19.5px;
+  --portal-body-size: 19.5px;
 }
 
 :root[data-a11y-mode="high-contrast"] {
   font-size: 19px;
+  --portal-body-size: 19px;
   --bg-canvas: #ffffff;
   --elder-bg: #ffffff;
   --worker-bg: #ffffff;
@@ -175,6 +178,7 @@ body {
   background: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-sans);
+  font-size: var(--portal-body-size);
   line-height: var(--portal-line-height);
   -webkit-font-smoothing: antialiased;
 }

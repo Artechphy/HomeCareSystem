@@ -217,6 +217,7 @@ function ElderPanel({
   const [records, setRecords] = useState<Record<string, RecordView>>({});
 
   const pendingVisit = orders.filter((order) => order.status === 'PENDING_VISIT');
+  const inService = orders.filter((order) => order.status === 'IN_SERVICE');
   const pendingConfirm = orders.filter((order) => order.status === 'PENDING_CONFIRM');
   const exceptionOrders = orders.filter((order) => order.status === 'EXCEPTION');
   const completedOrders = orders.filter((order) => order.status === 'COMPLETED');
@@ -273,6 +274,39 @@ function ElderPanel({
                 <button type="button" className="btn btn-primary btn-sm" onClick={() => setCodeOrder(order)}>
                   <KeyRound size={15} aria-hidden="true" /> 出示服务码
                 </button>
+                <button type="button" className="btn btn-sm" onClick={() => onDetail(order.orderId)}>
+                  <ClipboardList size={15} aria-hidden="true" /> 详情
+                </button>
+                <button type="button" className="btn btn-sm" onClick={() => setReportOrder(order)}>
+                  <AlertTriangle size={15} aria-hidden="true" /> 登记异常
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="card" style={{ marginBottom: '1rem' }}>
+        <div className="card-head">
+          <h2>
+            <Clock size={18} aria-hidden="true" /> 服务中工单（{inService.length}）
+          </h2>
+        </div>
+        {inService.length === 0 && <p className="field-hint">当前暂无正在服务中的工单。</p>}
+        <div className="grid-2">
+          {inService.map((order) => (
+            <div key={order.orderId} className="card" style={{ background: 'var(--color-bg, #f8fafc)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <strong>
+                  {order.serviceDate} {order.startTime}–{order.endTime}
+                </strong>
+                <span className={statusBadgeClass(order.status)}>{ORDER_STATUS_LABELS[order.status]}</span>
+              </div>
+              <p className="field-hint">
+                {SOURCE_LABELS[order.sourceType]} · 上门劳务 {order.workerId} 已核码签到，正在履约中
+              </p>
+              <p style={{ margin: '0.4rem 0' }}>{itemsSummary(order)}</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <button type="button" className="btn btn-sm" onClick={() => onDetail(order.orderId)}>
                   <ClipboardList size={15} aria-hidden="true" /> 详情
                 </button>
