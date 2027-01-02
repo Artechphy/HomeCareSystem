@@ -125,10 +125,13 @@ def ensure_db(state):
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
         own_container(state)
-        result = output(["docker", "exec", state["container"], "pg_isready", "-U", USER, "-d", "hcmerge"],
-                        check=False)
-        if result.returncode == 0:
-            break
+        ready = output(["docker", "exec", state["container"], "pg_isready", "-h", "127.0.0.1", "-U", USER, "-d", "hcmerge"],
+                       check=False)
+        if ready.returncode == 0:
+            probe = output(["docker", "exec", state["container"], "psql", "-h", "127.0.0.1", "-U", USER, "-d", "hcmerge",
+                            "-At", "-c", "SELECT 1;"], check=False)
+            if probe.returncode == 0 and probe.stdout.strip() == "1":
+                break
         time.sleep(0.5)
     else:
         raise Blocked("Owned PG16 container did not become ready.")
