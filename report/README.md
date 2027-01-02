@@ -20,7 +20,8 @@
 
 ## 编写与交付
 
-- [追踪矩阵](traceability-matrix.md)核对用例、数据表和验收场景。[图表总账](assets/figure-table-registry.md)登记编号，[素材库](assets/README.md)保存可编辑图源、渲染图与截图。
+- [实验报告正文](experiment-report.md) 按四节（目的、环境、内容步骤与结果分析、讨论与反思）记录四模块集成、全项目独立验收、失败复盘与 Phase A 复测证据。
+- [追踪矩阵](traceability-matrix.md)核对第 2/4/5/6 章编号（FR-M1-01~FR-M4-02、UC-01~UC-11、DFD 1.0~4.3）、数据表和验收场景。[图表总账](assets/figure-table-registry.md)登记编号，[素材库](assets/README.md)保存可编辑图源、渲染图与截图。
 - [原始材料](../archive/reports/modules/)按成员模块保留，含 [M4 测试与截图](../archive/reports/modules/m4-contract/evidence/)。旧记录里的路径和版本按当时环境理解。
 - `dist/` 是本地打包目录（Git 忽略生成物，仅保留 [dist/README.md](dist/README.md)）。提交前在同一版本生成 Word、源码包和数据库 SQL，另核对实验报告要求与[成员签认清单](../harness/acceptance/member-signoff.md)。
 
