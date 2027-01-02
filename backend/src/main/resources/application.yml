@@ -23,5 +23,6 @@ homecare:
     scheduler-enabled: ${HOMECARE_M2_SCHEDULER_ENABLED:false}
   m3:
     scheduler-enabled: ${HOMECARE_M3_SCHEDULER_ENABLED:false}
+    checkout-grace-minutes: ${HOMECARE_M3_CHECKOUT_GRACE_MINUTES:15}
   m4:
     scheduler-enabled: ${HOMECARE_M4_SCHEDULER_ENABLED:false}

@@ -107,9 +107,9 @@ OrderCommandService 实现 WorkOrderFacade。对每次请求先查幂等键，�
 
 ### 履约操作
 
-FulfillmentService 锁工单行后重读角色、归属、状态和服务器时钟。核码策略见 [ADR-004](../decisions/ADR-004-checkin-verification.md)。失败计数要独立于错误响应提交，避免异常回滚计数。签退以 floor(实际秒数/60) 写实耗，提交摘要去空白。更新状态、履约行和 m3_transition 同事务。只允许 SYSTEM 或当前真实用户作为事件操作者。TransitionHistory 展示脱敏原因，不返回服务码。
+FulfillmentService 锁工单行后重读角色、归属、状态和服务器时钟。核码策略见 [ADR-004](../decisions/ADR-004-checkin-verification.md)。失败计数要独立于错误响应提交，避免异常回滚计数。签退须到达约定结束时刻，并允许约定结束后的可配置宽限窗（`homecare.m3.checkout-grace-minutes`，默认 15 分钟）内正常签退转 `PENDING_CONFIRM`，超过宽限才登记 `OVERTIME` 异常；签退以 floor(实际秒数/60) 如实记录实耗，提交摘要去空白。更新状态、履约行和 m3_transition 同事务。只允许 SYSTEM 或当前真实用户作为事件操作者。TransitionHistory 展示脱敏原因，不返回服务码。
 
-ExceptionService 对同单最多一条未决异常。异常期间禁止继续普通签到签退，未签到且已过结束时刻由定时扫描登记 ABSENT。TO_CONFIRM 需要完整原始履约，TERMINATE 保留已有记录。迟到和超时同时发生时主类优先 OVERTIME，理由中列出两项偏差。实际记录不可被裁决覆盖。
+ExceptionService 对同单最多一条未决异常。异常期间禁止继续普通签到签退，未签到且已过结束时刻由定时扫描登记 ABSENT。TO_CONFIRM 需要完整原始履约，TERMINATE 保留已有记录并在同一事务内调用 `TimeResourceFacade.release` 释放对应双人时间锁。迟到和超时同时发生时主类优先 OVERTIME，理由中列出两项偏差。实际记录不可被裁决覆盖。
 
 ### 只读凭证
 
