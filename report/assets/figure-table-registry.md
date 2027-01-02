@@ -1,59 +1,120 @@
-# 全文图表编号总账（Figure & Table Registry）
+# 九章图表索引
 
-严格遵守《系统分析大作业项目报告.docx》注意事项第 2–6 条：图按章编号（`图 X-Y`）且标题位于**图下方**；表按章编号（`表 X-Y`）且标题位于**表上方**；每图每表均配正文说明。
+图源与渲染图均按正文顺序排列。截图保留原证据位置。
 
-## 图表总表（图）
+| 编号 | 标题 | 依据 |
+| --- | --- | --- |
+| 表1-1 | 建设目标与可观察结果 | 原生表格 |
+| 表1-2 | 三方问题陈述 | 原生表格 |
+| 图2-1 | 一次上门的五类因果关系 | [PNG](research/2-1.png) · [SVG](research/2-1.svg) |
+| 表2-1 | 从原因到改进机会 | 原生表格 |
+| 图2-2 | 参与者与业务边界 | [PNG](research/2-2.png) · [SVG](research/2-2.svg) |
+| 表2-2 | 功能需求与业务验收条件 | 原生表格 |
+| 表2-3 | 非功能需求 | 原生表格 |
+| 表3-1 | 七项业务流程 | 原生表格 |
+| 图3-1 | 服务供给与人员准备泳道图 | [PNG](research/3-1.png) · [SVG](research/3-1.svg) |
+| 图3-2 | 临时服务预约与安排泳道图 | [PNG](research/3-2.png) · [SVG](research/3-2.svg) |
+| 图3-3 | 长期合作建立泳道图 | [PNG](research/3-3.png) · [SVG](research/3-3.svg) |
+| 图3-4 | 既有服务安排变更泳道图 | [PNG](research/3-4.png) · [SVG](research/3-4.svg) |
+| 图3-5 | 上门履约与结果确认泳道图 | [PNG](research/3-5.png) · [SVG](research/3-5.svg) |
+| 图3-6 | 异常受理与争议处理泳道图 | [PNG](research/3-6.png) · [SVG](research/3-6.svg) |
+| 图3-7 | 费用核算与对账泳道图 | [PNG](research/3-7.png) · [SVG](research/3-7.svg) |
+| 表4-1 | 参与者目标及结果 | 原生表格 |
+| 图4-1 | 身份与供给用例关系 | [PNG](research/4-1.png) · [SVG](research/4-1.svg) |
+| 图4-2 | 预约与合同用例关系 | [PNG](research/4-2.png) · [SVG](research/4-2.svg) |
+| 图4-3 | 履约与争议用例关系 | [PNG](research/4-3.png) · [SVG](research/4-3.svg) |
+| 图4-4 | 费用与运营用例关系 | [PNG](research/4-4.png) · [SVG](research/4-4.svg) |
+| 表4-2 | 用例基本路径与扩展路径 | 原生表格 |
+| 图5-1 | 上门服务概念关系 | [PNG](research/5-1.png) · [SVG](research/5-1.svg) |
+| 图5-2 | 业务键与跨表关联 | [PNG](research/5-2.png) · [SVG](research/5-2.svg) |
+| 图5-3 | 身份和服务完整属性模型 | [PNG](research/5-3.png) · [SVG](research/5-3.svg) |
+| 图5-4 | 预约与资源完整属性模型 | [PNG](research/5-4.png) · [SVG](research/5-4.svg) |
+| 图5-5 | 上门与履约完整属性模型 | [PNG](research/5-5.png) · [SVG](research/5-5.svg) |
+| 图5-6 | 合同和薪资完整属性模型 | [PNG](research/5-6.png) · [SVG](research/5-6.svg) |
+| 表5-1 | 身份和服务实体定义 | 原生表格 |
+| 表5-2 | 预约与资源实体定义 | 原生表格 |
+| 表5-3 | 上门与履约实体定义 | 原生表格 |
+| 表5-4 | 合同和薪资实体定义 | 原生表格 |
+| 表5-5 | 业务规则与完整性检查 | 原生表格 |
+| 图6-1 | 系统边界的输入与输出 | [PNG](research/6-1.png) · [SVG](research/6-1.svg) |
+| 表6-1 | 上下文数据流组成 | 原生表格 |
+| 图6-2 | 两级功能分解 | [PNG](research/6-2.png) · [SVG](research/6-2.svg) |
+| 表6-2 | 事件与响应 | 原生表格 |
+| 图6-3 | 外部、时间与状态事件响应 | [PNG](research/6-3.png) · [SVG](research/6-3.svg) |
+| 图6-4 | 一级数据流总图 | [PNG](research/6-4.png) · [SVG](research/6-4.svg) |
+| 图6-5 | 维护参与者与服务信息子图 | [PNG](research/6-5.png) · [SVG](research/6-5.svg) |
+| 图6-6 | 管理服务需求与时间安排子图 | [PNG](research/6-6.png) · [SVG](research/6-6.svg) |
+| 图6-7 | 管理长期服务关系子图 | [PNG](research/6-7.png) · [SVG](research/6-7.svg) |
+| 图6-8 | 管理上门履约子图 | [PNG](research/6-8.png) · [SVG](research/6-8.svg) |
+| 图6-9 | 处理异常与争议子图 | [PNG](research/6-9.png) · [SVG](research/6-9.svg) |
+| 图6-10 | 核算服务费用子图 | [PNG](research/6-10.png) · [SVG](research/6-10.svg) |
+| 表6-3 | 子处理与存储的交换内容 | 原生表格 |
+| 表6-4 | 关键数据字典 | 原生表格 |
+| 表7-1 | 组织方式比较 | 原生表格 |
+| 图8-1 | 六组逻辑处理与四个应用模块 | [PNG](research/8-1.png) · [SVG](research/8-1.svg) |
+| 图8-2 | 运行层次与数据路径 | [PNG](research/8-2.png) · [SVG](research/8-2.svg) |
+| 表8-1 | 关键方案比较 | 原生表格 |
+| 表8-2 | 派单参数敏感性复算 | 原生表格 |
+| 图8-3 | 上门资料的访问路径 | [PNG](research/8-3.png) · [SVG](research/8-3.svg) |
+| 表8-3 | 质量约束与验证 | 原生表格 |
+| 图9-1 | 劳务工作台（修复复验） | [实测截图](../../harness/evidence/phase-a-fixes/screenshots/reverify-hc020-worker-desk.png) |
+| 图9-2 | 老人选项与预约面板（审计样本） | [实测截图](../../harness/evidence/full-acceptance-2027-01-01/screenshots/02a-elder-services-1440.png) |
+| 图9-3 | 管理端预约与调度列表（审计样本） | [实测截图](../../harness/evidence/full-acceptance-2027-01-01/screenshots/13-admin-dispatch.png) |
+| 图9-4 | 待上门与服务中任务（修复复验） | [实测截图](../../harness/evidence/phase-a-fixes/screenshots/reverify-hc004-in-service.png) |
+| 图9-5 | 固定周期和排期预览（审计样本） | [实测截图](../../harness/evidence/full-acceptance-2027-01-01/screenshots/09b-elder-m4-preview.png) |
+| 图9-6 | 平台异常处理入口（审计样本） | [实测截图](../../harness/evidence/full-acceptance-2027-01-01/screenshots/14-admin-exceptions.png) |
+| 图9-7 | 老人费用明细（审计样本） | [实测截图](../../harness/evidence/full-acceptance-2027-01-01/screenshots/04-elder-billing.png) |
+| 图9-8 | 周期薪资查询（修复复验） | [实测截图](../../harness/evidence/phase-a-fixes/screenshots/reverify-hc014-payroll-tab.png) |
+| 表9-1 | 证据分层与验证范围 | 原生表格 |
+| 表9-2 | 问题回应及证据 | 原生表格 |
 
-| 编号 | 标题（置于图下方） | 章节 | 源文件 / 图片路径 | 状态 |
-| --- | --- | --- | --- | --- |
-| 图 2-1 | 居家养老服务核心问题因果分析图 | 2.1 | `assets/diagrams-src/fig-2-1-cause-effect.mmd` → `diagrams-img/fig-2-1-cause-effect.png` | **图源与渲染图已就绪** |
-| 图 2-2 | 居家养老服务管理系统上下文图 | 2.3 | `assets/diagrams-src/fig-2-2-context.mmd` → `diagrams-img/fig-2-2-context.png` | **图源与渲染图已就绪** |
-| 图 3-1 | 临时服务预约与智能派单业务流程图 | 3.1 | `assets/diagrams-src/fig-3-1-temp-booking-flow.mmd` → `diagrams-img/fig-3-1-temp-booking-flow.png` | **图源与渲染图已就绪** |
-| 图 3-2 | 长期服务合同签订与全期排班流程图 | 3.2 | `assets/diagrams-src/fig-3-2-contract-flow.mmd` → `diagrams-img/fig-3-2-contract-flow.png` | **图源与渲染图已就绪** |
-| 图 3-3 | 统一上门履约、服务码核验与完工确认流程图 | 3.3 | `assets/diagrams-src/fig-3-3-fulfillment-flow.mmd` → `diagrams-img/fig-3-3-fulfillment-flow.png` | **图源与渲染图已就绪** |
-| 图 3-4 | 退单重派与履约异常裁决补偿流程图 | 3.4 | `assets/diagrams-src/fig-3-4-exception-flow.mmd` → `diagrams-img/fig-3-4-exception-flow.png` | **图源与渲染图已就绪** |
-| 图 4-1 | 居家养老服务管理系统总体用例图 | 4.2 | `assets/diagrams-src/fig-4-1-usecase-overview.mmd` → `diagrams-img/fig-4-1-usecase-overview.png` | **图源与渲染图已就绪** |
-| 图 5-1 | 系统上下文数据模型（概念 ER 图） | 5.1 | `assets/diagrams-src/fig-5-1-context-erd.mmd` → `diagrams-img/fig-5-1-context-erd.png` | **图源与渲染图已就绪** |
-| 图 5-2 | 基于键的数据模型（逻辑 ER 图） | 5.2 | `assets/diagrams-src/fig-5-2-key-erd.mmd` → `diagrams-img/fig-5-2-key-erd.png` | **图源与渲染图已就绪** |
-| 图 5-3 | 具备完整属性的数据模型（物理 ER 图） | 5.3 | `assets/diagrams-src/fig-5-3-full-erd.mmd` → `diagrams-img/fig-5-3-full-erd.png` | **图源与渲染图已就绪** |
-| 图 6-1 | 系统上下文数据流图（0 层 DFD） | 6.1 | `assets/diagrams-src/fig-6-1-context-dfd.mmd` → `diagrams-img/fig-6-1-context-dfd.png` | **图源与渲染图已就绪** |
-| 图 6-2 | 系统功能分解图（FDD） | 6.2 | `assets/diagrams-src/fig-6-2-fdd.mmd` → `diagrams-img/fig-6-2-fdd.png` | **图源与渲染图已就绪** |
-| 图 6-3 | 系统核心业务事件图 | 6.3 | `assets/diagrams-src/fig-6-3-event-diagram.mmd` → `diagrams-img/fig-6-3-event-diagram.png` | **图源与渲染图已就绪** |
-| 图 6-4 | 系统数据流图（1 层 DFD） | 6.4 | `assets/diagrams-src/fig-6-4-system-dfd.mmd` → `diagrams-img/fig-6-4-system-dfd.png` | **图源与渲染图已就绪** |
-| 图 8-1 | 系统应用架构图 | 8.1 | `assets/diagrams-src/fig-8-1-app-arch.mmd` → `diagrams-img/fig-8-1-app-arch.png` | **图源与渲染图已就绪** |
-| 图 8-2 | 系统技术与模块化单体部署架构图 | 8.2 | `assets/diagrams-src/fig-8-2-tech-arch.mmd` → `diagrams-img/fig-8-2-tech-arch.png` | **图源与渲染图已就绪** |
-| 图 8-3 | 系统安全与三角色权限隔离架构图 | 8.3 | `assets/diagrams-src/fig-8-3-security-arch.mmd` → `diagrams-img/fig-8-3-security-arch.png` | **图源与渲染图已就绪** |
-| 图 9-1 | 系统三角色实名登录界面 | 9.2 | `assets/screenshots/fig-9-1-login.png` | **已归集（2026-12-22 基线）** |
-| 图 9-2 | 早期老人端服务大厅与适老化关怀版对照界面 | 9.2 | `assets/screenshots/fig-9-2-elder-hall.png` | **已归集（2026-12-22 基线）** |
-| 图 9-3 | 老人端统一履约工单列表界面 | 9.2 | `assets/screenshots/fig-9-3-m3-order-list.png` | **已归集（2026-12-22 基线）** |
-| 图 9-4 | 统一工单详情与履约操作界面 | 9.2 | `assets/screenshots/fig-9-4-m3-order-detail.png` | **已归集（2026-12-22 基线）** |
-| 图 9-5 | 劳务人员履约与技能工作台历史对照界面 | 9.2 | `assets/screenshots/fig-9-5-worker-desk.png` | **已归集（2026-12-22 基线）** |
-| 图 9-6 | 平台管理后台与三方权限管控界面 | 9.2 | `assets/screenshots/fig-9-6-admin-console.png` | **已归集（2026-12-22 基线）** |
-| 图 9-7 | M2 派单算法与时间窗口约束验证结果 | 9.2 | `assets/screenshots/fig-9-7-m2-verification.png` | **已归集（M2 领域实测）** |
-| 图 9-8 | 新版老人端适老化首页（1440×960 实时联调） | 9.2 | `assets/screenshots/fig-9-8-three-portals-elder.png` | **已归集（2026-12-29 T05 实测）** |
-| 图 9-9 | 新版劳务端今日工作台（1440×960 实时联调） | 9.2 | `assets/screenshots/fig-9-9-three-portals-worker.png` | **已归集（2026-12-29 T05 实测）** |
-| 图 9-10 | 新版管理端工作概览（1440×960 实时联调） | 9.2 | `assets/screenshots/fig-9-10-three-portals-admin.png` | **已归集（2026-12-29 T05 实测）** |
-| 图 9-11 | 老人端长期服务合同详情与全期排班界面 | 9.2 | `assets/screenshots/fig-9-11-m4-contract-detail.png` | **已归集（M4 模块历史截图）** |
-| 图 9-12 | 管理端长期合同月度薪资结算与复核界面 | 9.2 | `assets/screenshots/fig-9-12-m4-admin-payroll.png` | **已归集（M4 模块历史截图）** |
+## 历史素材清单
 
-## 图表总表（表）
+以下是 3e596bd 及以前的资产，供旧版引用回查，不参与本版编号。
 
-| 编号 | 标题（置于表上方） | 章节 | 来源文件 | 状态 |
-| --- | --- | --- | --- | --- |
-| 表 1-1 | 问题陈述矩阵 | 1.2 | `chapters/01-scope.md` | **已完成** |
-| 表 2-1 | 问题、机会、目标与约束矩阵 | 2.2 | `chapters/02-problem-analysis.md` | **已完成** |
-| 表 2-2 | 系统功能与非功能需求列表 | 2.4 | `chapters/02-problem-analysis.md` | **已完成** |
-| 表 4-1 | 系统用例简介表 | 4.1 | `chapters/04-requirements-model.md` | **已完成** |
-| 表 4-2 | 用例详细描述——UC-05 临时组合服务预约与智能派单 | 4.3 | `chapters/04-requirements-model.md` | **已完成** |
-| 表 4-3 | 用例详细描述——UC-06 开工前退单重派 | 4.3 | `chapters/04-requirements-model.md` | **已完成** |
-| 表 4-4 | 用例详细描述——UC-07 现场服务码签到与完工签退 | 4.3 | `chapters/04-requirements-model.md` | **已完成** |
-| 表 4-5 | 用例详细描述——UC-09 履约异常上报与平台裁决 | 4.3 | `chapters/04-requirements-model.md` | **已完成** |
-| 表 4-6 | 用例详细描述——UC-10 长期服务合同提议与双签全排 | 4.3 | `chapters/04-requirements-model.md` | **已完成（已校准）** |
-| 表 5-1 | M1 平台底座域实体定义表（6 表，已实现） | 5.4 | `chapters/05-data-modeling.md` | **已完成** |
-| 表 5-2 | M2 派单与时间资源域实体定义表（6 表，已实现） | 5.4 | `chapters/05-data-modeling.md` | **已完成** |
-| 表 5-3 | M3 统一履约域实体定义表（6 表，已实现） | 5.4 | `chapters/05-data-modeling.md` | **已完成** |
-| 表 5-4 | M4 长期合同与月薪域实体定义表（9 表，已实现） | 5.4 | `chapters/05-data-modeling.md` | **已完成（已按真实 SQL 核对）** |
-| 表 6-1 | 系统核心数据结构定义表 | 6.5 | `chapters/06-process-modeling.md` | **已完成** |
-| 表 7-1 | 技术、经济与运行可行性评估摘要表 | 7.3 | `chapters/07-feasibility.md` | **已完成（已按四模块校准）** |
-| 表 8-1 | 关键架构决策与质量属性权衡表 | 8.4 | `chapters/08-architecture.md` | **已完成（已按四模块校准）** |
-| 表 9-1 | 功能实现进度、验证方式与未实现/待签认说明表 | 9.3 | `chapters/09-implementation.md` | **已完成（Phase 4 终审校准）** |
+- `diagrams-src/fig-2-1-cause-effect.mmd`
+- `diagrams-src/fig-2-2-context.mmd`
+- `diagrams-src/fig-3-1-temp-booking-flow.mmd`
+- `diagrams-src/fig-3-2-contract-flow.mmd`
+- `diagrams-src/fig-3-3-fulfillment-flow.mmd`
+- `diagrams-src/fig-3-4-exception-flow.mmd`
+- `diagrams-src/fig-4-1-usecase-overview.mmd`
+- `diagrams-src/fig-5-1-context-erd.mmd`
+- `diagrams-src/fig-5-2-key-erd.mmd`
+- `diagrams-src/fig-5-3-full-erd.mmd`
+- `diagrams-src/fig-6-1-context-dfd.mmd`
+- `diagrams-src/fig-6-2-fdd.mmd`
+- `diagrams-src/fig-6-3-event-diagram.mmd`
+- `diagrams-src/fig-6-4-system-dfd.mmd`
+- `diagrams-src/fig-8-1-app-arch.mmd`
+- `diagrams-src/fig-8-2-tech-arch.mmd`
+- `diagrams-src/fig-8-3-security-arch.mmd`
+- `diagrams-img/fig-2-1-cause-effect.png`
+- `diagrams-img/fig-2-2-context.png`
+- `diagrams-img/fig-3-1-temp-booking-flow.png`
+- `diagrams-img/fig-3-2-contract-flow.png`
+- `diagrams-img/fig-3-3-fulfillment-flow.png`
+- `diagrams-img/fig-3-4-exception-flow.png`
+- `diagrams-img/fig-4-1-usecase-overview.png`
+- `diagrams-img/fig-5-1-context-erd.png`
+- `diagrams-img/fig-5-2-key-erd.png`
+- `diagrams-img/fig-5-3-full-erd.png`
+- `diagrams-img/fig-6-1-context-dfd.png`
+- `diagrams-img/fig-6-2-fdd.png`
+- `diagrams-img/fig-6-3-event-diagram.png`
+- `diagrams-img/fig-6-4-system-dfd.png`
+- `diagrams-img/fig-8-1-app-arch.png`
+- `diagrams-img/fig-8-2-tech-arch.png`
+- `diagrams-img/fig-8-3-security-arch.png`
+- `screenshots/fig-9-1-login.png`
+- `screenshots/fig-9-10-three-portals-admin.png`
+- `screenshots/fig-9-11-m4-contract-detail.png`
+- `screenshots/fig-9-12-m4-admin-payroll.png`
+- `screenshots/fig-9-2-elder-hall.png`
+- `screenshots/fig-9-3-m3-order-list.png`
+- `screenshots/fig-9-4-m3-order-detail.png`
+- `screenshots/fig-9-5-worker-desk.png`
+- `screenshots/fig-9-6-admin-console.png`
+- `screenshots/fig-9-7-m2-verification.png`
+- `screenshots/fig-9-8-three-portals-elder.png`
+- `screenshots/fig-9-9-three-portals-worker.png`

@@ -1,30 +1,65 @@
-# 全链路一致性追踪矩阵（Traceability Matrix）
+# 研究问题与实现证据
+编号自本版起按第 4 章重新定义。问题原文见[第 1 章](chapters/01-scope.md)，结论与限制见[第 9 章](chapters/09-implementation.md)。每行列主要关联，交叉流程可沿下表继续查找。研究依据为独立分支 contract/align-research-20-questions 的 70513d3、67cba23，业务基线为 3e596bd。
 
-用于校验模板注意事项第 8 条（分析、设计、实现前后一致；未实现项在第 9 章如实说明）。以核心功能域为主线，串联第 2 章需求（`FR-M1-01`–`FR-M4-02`，共 10 条）、第 4 章用例（`UC-01`–`UC-11`，共 11 个）、第 5 章数据表（27 张真实生产表）、第 6 章功能分解与 1 层 DFD 处理号（`1.0`–`4.0` / `1.1`–`4.3`）及联合验收场景（依据 `harness/status.md` 与 `backend/src/main/resources/db/` 真实 SQL）。
+| 问题 | 风险 | 目标 | 需求 | 流程 | 用例 | 证据 | 判断 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Q01 | 沟通代价不明 | G1 | FR-01、FR-02、FR-03 | BP-01、BP-02 | UC-01、UC-02、UC-03、UC-04、UC-05、UC-06、UC-07、UC-08、UC-18 | 情境比较，未测节时 | 有条件 |
+| Q02 | 决定权冲突 | G1 | FR-01 | BP-01 | UC-01、UC-02、UC-03、UC-18 | E7、HC-009 | 部分 |
+| Q03 | 内容歧义 | G1 | FR-02、FR-03 | BP-01、BP-02 | UC-04、UC-05、UC-06、UC-07、UC-08 | E1、HC-011 | 部分 |
+| Q04 | 时长超额 | G1 | FR-03 | BP-02 | UC-08 | 报价规则及 E1 | 支持 |
+| Q05 | 能力与空档混淆 | G2 | FR-02、FR-04 | BP-01、BP-02 | UC-04、UC-05、UC-06、UC-07、UC-08、UC-09 | E3、HC-012 | 部分 |
+| Q06 | 选择难解释 | G2 | FR-04 | BP-02 | UC-08、UC-09 | 表8-2 合成对照 | 有条件 |
+| Q07 | 重复承诺 | G2 | FR-04、FR-06 | BP-02、BP-03 | UC-08、UC-09、UC-12、UC-13、UC-14 | E3 | 支持 |
+| Q08 | 需求丢失 | G2 | FR-05 | BP-04 | UC-09、UC-10、UC-11 | E4、HC-003 | 部分 |
+| Q09 | 连续性不足 | G3 | FR-06 | BP-03 | UC-12、UC-13、UC-14 | E2 | 支持 |
+| Q10 | 部分生效 | G3 | FR-06 | BP-03 | UC-12、UC-13、UC-14 | E3 | 支持 |
+| Q11 | 局部影响全期 | G3 | FR-07 | BP-04 | UC-15、UC-16 | E5 | 未证实 |
+| Q12 | 历史被覆盖 | G3 | FR-07、FR-11 | BP-04、BP-06 | UC-15、UC-16、UC-23、UC-24 | HC-010、013 | 部分 |
+| Q13 | 过度披露 | G4 | FR-01、FR-08 | BP-01、BP-05 | UC-01、UC-02、UC-03、UC-17、UC-18、UC-19 | E7、HC-009 | 部分 |
+| Q14 | 到场难核实 | G4 | FR-08 | BP-05 | UC-17、UC-18、UC-19 | E1、E7 | 支持 |
+| Q15 | 计划冒充实际 | G4 | FR-09 | BP-05 | UC-20 | E1、HC-002 | 部分 |
+| Q16 | 完工有争议 | G4 | FR-10、FR-11 | BP-05、BP-06 | UC-21、UC-22、UC-23、UC-24 | E6、HC-006 | 支持 |
+| Q17 | 重复计费 | G5 | FR-12 | BP-07 | UC-25、UC-26、UC-27、UC-28 | E1、E2 | 支持 |
+| Q18 | 武断扣款 | G5 | FR-11、FR-12 | BP-06、BP-07 | UC-23、UC-24、UC-25、UC-26、UC-27、UC-28 | E6 补验 | 支持 |
+| Q19 | 账目不一致 | G5 | FR-12 | BP-07 | UC-25、UC-26、UC-27、UC-28 | HC-007、014、020 | 部分 |
+| Q20 | 效果缺证据 | G1–G5 | 全部 | BP-01、BP-02、BP-03、BP-04、BP-05、BP-06、BP-07 | 全部 | 七组样本与反例 | 有条件 |
 
-场景编号用于回查[验收标准](../harness/acceptance/README.md)，不代表该需求已完整覆盖。结果见[状态](../harness/status.md)，截图与文字修订见[改稿清单](gap-and-consistency.md)。
+## 需求与模型
+处理号对应[事件表](chapters/06-process-modeling.md)。D1 平台六表，D2 资源前五表，D3 合同前七表，D4 履约除异常外五表，D5 异常，D6 按次、月账与调整。表名按[实体定义](chapters/05-data-modeling.md)排列。
 
-## 核心功能域追踪表
-
-| 模块 | 功能域（第 2/4 章） | 第 5 章数据表（真值来源） | 第 6 章 DFD 域 | 验收场景 |
+| 需求 | 说明 | 处理号 | 存储 | 用例 |
 | --- | --- | --- | --- | --- |
-| **M1 平台底座** | 账号登录、三角色鉴权（ELDER/WORKER/ADMIN）、个人档案、账号启停、服务目录、技能维护 | `m1_user`, `sys_user_credential`, `m1_elder_profile`, `m1_worker_profile`, `m1_service_item`, `m1_worker_skill`（`backend/src/main/resources/db/platform/01_schema.sql`） | `1.0` / `D1` | E1, E7 |
-| **M1 平台聚合** | 受限上门资料查询（`no-store`）、双轨账单只读聚合、运营概览 | 跨模块只读 DTO（见 `ADR-002` 与 `VisitContactFacade`） | `1.0` / `1.3` | E1, E2, E7 |
-| **M2 派单与资源** | 劳务可用段发布/撤回、老人选窗组合预约、双锁占用、R/F/L 派单评分、开工前退单重派、按次结算 | `m2_availability`, `m2_reservation`, `m2_reservation_service`, `m2_assignment`, `m2_time_window_slot`, `m2_once_settlement`（`backend/src/main/resources/db/dispatch/01_schema.sql`） | `2.0` / `D2` | E1, E3, E4 |
-| **M3 工单履约** | 跨轨幂等统一建单、服务项快照、6 位服务码签到、宽限窗签退、老人确认完工、异常申诉与平台裁决、服务评价 | `m3_work_order`, `m3_work_order_service`, `m3_fulfillment_record`, `m3_transition`, `m3_exception`, `m3_rating`（`backend/src/main/resources/db/fulfillment/01_schema.sql`） | `3.0` / `D3` | E1, E4, E6, E7 |
-| **M4 合同与月薪** | 有限期长期合同、周期排班计划、全期时间占用与批量建单、合同变更/请假/改约/解除、双方确认、月度周期结算与人工复核 | `m4_service_contract`, `m4_recurring_plan`, `m4_recurring_plan_weekday`, `m4_contract_service`, `m4_change`, `m4_confirmation`, `m4_occurrence`, `m4_period_settlement`, `m4_adjustment`（`backend/src/main/resources/db/agreement/01_schema.sql`） | `4.0` / `D4` | E2, E3, E5, E6 |
+| FR-01 | 核实身份并限制资料访问 | 1.1/1.3/4.1 | D1/D4 | UC-01、UC-02、UC-03、UC-18 |
+| FR-02 | 维护目录技能与空档 | 1.2/1.3/2.1/2.2 | D1/D2 | UC-04、UC-05、UC-06、UC-07 |
+| FR-03 | 试算时长与报价 | 2.2 | D1/D2 | UC-08 |
+| FR-04 | 过滤候选并锁定双方时间 | 2.3 | D1/D2/D4 | UC-08、UC-09 |
+| FR-05 | 保留需求并支持取消重派 | 2.3–2.5 | D2/D4 | UC-09、UC-10、UC-11 |
+| FR-06 | 双方确认全期安排 | 3.1–3.2 | D2/D3/D4 | UC-12、UC-13、UC-14 |
+| FR-07 | 保留历史并调整未来安排 | 3.3–3.4 | D2/D3/D4 | UC-15、UC-16 |
+| FR-08 | 按工单核验到场 | 4.1–4.2 | D1/D4 | UC-17、UC-18、UC-19 |
+| FR-09 | 登记实际时间与服务结果 | 4.3 | D4/D5 | UC-20 |
+| FR-10 | 确认评价或提出异议 | 4.4/5.1 | D4/D5 | UC-21、UC-22、UC-23 |
+| FR-11 | 核查争议并处理后续 | 5.1–5.3 | D2/D4/D5 | UC-23、UC-24 |
+| FR-12 | 按来源入账和复核差异 | 6.1–6.4 | D2/D3/D4/D5/D6 | UC-25、UC-26、UC-27、UC-28 |
 
-## 细粒度回查清单（与第 2 / 4 / 5 / 6 章严格一致）
+## 基线编号迁移
+左列仅用于读取 3e596bd 及更早的材料。新增的运营核对 UC-28 跨原账号管理与账目查询。
 
-| 需求号 (FR，第 2 章表 2-2) | 用例号 (UC，第 4 章表 4-1) | 业务细分操作 | DFD 处理号（第 6 章） | 关联数据表（第 5 章） | 核对入口 |
-| --- | --- | --- | --- | --- | --- |
-| `FR-M1-01` 三角色登录鉴权、个人档案维护与账号启停管理 | `UC-01` 登录鉴权与档案管理 | P1、P4 | `1.0` / `1.1` | `m1_user`, `sys_user_credential`, `m1_elder_profile`, `m1_worker_profile` | E7 |
-| `FR-M1-02` 线上服务目录浏览/维护与劳务技能多选管理 | `UC-02` 服务目录浏览与技能维护 | P2、P3 | `1.0` / `1.2` | `m1_service_item`, `m1_worker_skill` | [平台设计](../docs/business/platform.md) |
-| `FR-M1-03` 受限上门资料读取与两轨账单只读聚合 | `UC-03` 上门资料受限查询与两轨对账 | P5、P6 | `1.0` / `1.3` | 只读桥接 `m1_elder_profile` + `m2_once_settlement` + `m4_period_settlement` | E1、E7 |
-| `FR-M2-01` 劳务单日可用时段发布、合并覆盖校验与安全撤回 | `UC-04` 发布与撤回可用时段 | D1 | `2.0` / `2.1` | `m2_availability`, `m2_time_window_slot` | E1、E3 |
-| `FR-M2-02` 老人组合服务报价预览、临时预约提交与可解释自动派单 | `UC-05` 临时组合服务预约与智能派单 | D2、D3 | `2.0` / `2.2` | `m2_reservation`, `m2_reservation_service`, `m2_assignment`, `m2_time_window_slot` | E1、E3 |
-| `FR-M2-03` 开工前退单自动重派、取消预约与临时按次结算 | `UC-06` 开工前退单重派（含取消与按次结算） | D4、D5、D6 | `2.0` / `2.3` | `m2_assignment`, `m2_time_window_slot`, `m2_once_settlement` | E1、E4 |
-| `FR-M3-01` 跨轨幂等统一建单、服务码签发/核验签到、签退与完工确认 | `UC-07` 现场服务码签到与完工签退；`UC-08` 老人完工确认与评价（确认段） | F1、F2、F3、F4 | `3.0` / `3.1`、`3.2` | `m3_work_order`, `m3_work_order_service`, `m3_fulfillment_record`, `m3_transition` | E1、E2、E7 |
-| `FR-M3-02` 履约异常上报、平台裁决（退回确认/终止）与完工后评价 | `UC-08` 老人完工确认与评价（评价段）；`UC-09` 履约异常上报与平台裁决 | F4、F5、F6 | `3.0` / `3.3` | `m3_exception`, `m3_rating`, `m3_transition` | E1、E6 |
-| `FR-M4-01` 有限期长期合同条款提议、全期预览、双签全期排班与批量建单 | `UC-10` 长期服务合同提议与双签全排 | C1、C2 | `4.0` / `4.1` | `m4_service_contract`, `m4_recurring_plan`, `m4_recurring_plan_weekday`, `m4_contract_service`, `m4_confirmation`, `m4_occurrence` | E2、E3 |
-| `FR-M4-02` 合同改约/请假/暂停/恢复/解除与自然月固定薪资复核 | `UC-11` 合同协商变更与月度薪资复核 | C3、C4、C5 | `4.0` / `4.2`、`4.3` | `m4_change`, `m4_confirmation`, `m4_occurrence`, `m4_period_settlement`, `m4_adjustment` | E5、E6 |
+| 原用例 | 新用例 |
+| --- | --- |
+| UC-01 | UC-01、UC-02、UC-03、UC-28 |
+| UC-02 | UC-04、UC-05、UC-06 |
+| UC-03 | UC-18、UC-25、UC-26、UC-28 |
+| UC-04 | UC-07 |
+| UC-05 | UC-08、UC-09 |
+| UC-06 | UC-10、UC-11 |
+| UC-07 | UC-17、UC-19、UC-20 |
+| UC-08 | UC-21、UC-22 |
+| UC-09 | UC-23、UC-24 |
+| UC-10 | UC-12、UC-13、UC-14 |
+| UC-11 | UC-15、UC-16、UC-27 |
+
+## 证据索引
+- [联合验收场景](../harness/acceptance/README.md)列预期。[第一轮](../harness/evidence/round1/README.md)保留 E3–E5 偏差与 E6 补验。
+- [全项目审计](../harness/evidence/full-acceptance-2027-01-01/README.md)与[反例登记](../harness/evidence/full-acceptance-2027-01-01/issues.csv)对应 HC 编号。[修复复验](../harness/evidence/phase-a-fixes/README.md)限定修复范围。
+- [派单权重](../docs/decisions/ADR-005-dispatch-algorithm.md)为合成对照，尚待评审。[跨模块规则](../docs/flows.md)用于核对来源与事务。

@@ -1,12 +1,27 @@
-# 从初稿更新到四模块版本
+# 九章重构审阅记录
 
-按[课程要求](requirements.md)校准四模块完整集成版本（受测提交 `002bbc2`）。原稿与[旧偏差清单](../archive/reports/20261222/gap-and-consistency.md)仅保留作历史对照。
+本版以本地主干 3e596bd 为分析基线。报告独立分支为 contract/align-nine-chapters。方案及题目见 contract/align-research-20-questions 分支的 67cba23 与 70513d3。两份课程报告分别维护，本轮仅处理项目报告。
 
-| 章节 | 核对要点与已完成校准 | 依据 | 状态 |
-|---|---|---|---|
-| 1–4、6 | 核对角色、用例、业务流程和 DFD 编号；清除 M4 “设计态”旧标注；保留课程假设，未调研的内容不写成用户反馈 | [产品](../docs/product.md) · [追踪矩阵](traceability-matrix.md) | **已校准** |
-| 5 | 用真实 M4 生产 SQL 替换开发包设计态依据，逐列核对 27 张表字段、索引与约束 | [M4 SQL](../backend/src/main/resources/db/agreement/01_schema.sql) | **已校准** |
-| 7–8 | 按单工程与四模块实时装配更新可行性与架构说明，如实标注 Boot `3.2.5` 版本微调与 `ADR-003`–`006` 待评审状态 | [架构](../docs/architecture.md) · [决策](../docs/decisions/README.md) | **已校准** |
-| 9 | 更新四模块 50 项 Maven、OpenAPI 59/59、E1–E7 7/7、T05 43/43 + Phase 3 15/15 实测与三端/M4 截图（历史截图均标注版本），如实列出残余局限与待签认项 | [Phase 3 证据](../harness/evidence/frontend-closure/README.md) · [三端截图](../harness/evidence/three-portals/README.md) · [M4 历史截图](../archive/reports/modules/m4-contract/evidence/screenshots/) | **已校准** |
+## 研究方法落实
 
-交付前已按[图表总账](assets/figure-table-registry.md)复核全部图题、表题及正文引用，并通过 `check_links.py` 校验。四模块成员签认单独记录于 [member-signoff.md](../harness/acceptance/member-signoff.md)。
+| 来源 | 本次运用 | 边界 |
+| --- | --- | --- |
+| 课程模板 | 保留九章和指定小节，Word 使用两级目录域，表上题图下题 | 20 问是小组组织分析的办法，不能当作教师规定的题量 |
+| 实验一、二 | 比较联络和记账方式，从业务后果回查成因、目标和约束 | 使用情境分析，未访谈真实家庭 |
+| 实验三、四 | 以谁决定、何时触发、交付什么区分流程与用例 | 七项流程与 28 项参与者目标按[矩阵](traceability-matrix.md)追踪 |
+| 实验五 | 从单据、重复明细到键、属性和完整性约束 | 按四份建表 SQL 校验表名、字段名与顺序，未重新建库 |
+| 实验六 | 由事件形成处理与数据字典，按来源及去向逐项比对 | 检查数据名称和方向，不代表所有运行分支已测试 |
+| 实验七 | 从运行、接受度、技术、进度、经济与责任边界比较可行性 | 成本模型未填入虚构工时 |
+
+## 本版复核
+
+- [第 1 章](chapters/01-scope.md)与[第 9 章](chapters/09-implementation.md)的 Q01 至 Q20 顺序一致。8 项有样本或规则支持，8 项部分支持，3 项有条件，1 项未证实。不能换算为系统通过率。
+- 27 个实体共 191 个字段，合同与薪资域 9 表已纳入属性分图。23 个处理对应 6 组子图。表 6-1 与表 6-2 按参与方核对外部输入 19 项、输出 20 项，另有时钟与内部状态触发。
+- [图表索引](assets/figure-table-registry.md)列出 32 张模型图、8 张实测截图和 23 张原生表格。审阅件经本地 LibreOffice 渲染为 49 页，核对 62 条目录页码与图表题。Word 或 WPS 换机排版可能变化，定稿需更新目录。
+- 仓库默认 ownership 检查用 origin/main（002bbc2）比较，包含本地主干此前的 11 个前后端变动，返回失败。本次按实际起点 3e596bd 单独检查只涉及 report/。未更改检查脚本、分支规则或业务文件。
+
+## 未关闭事项
+
+- 未重新执行系统验收或采集同版本全流程截图。审计、修复复验和历史补验分别引用，不能推断所有问题在最新版本均有复测。Q11 单次改期仍缺完整证据。
+- 保留并发取消与退单、停用后退出、调度遗漏、离线切换、同额复核留痕等限制。见[审计问题](../harness/evidence/full-acceptance-2027-01-01/issues.csv)及[修复范围](../harness/evidence/phase-a-fixes/README.md)。
+- 封面班级、组长、成员和邮箱留空。成员签认、待评审决策和源码与 SQL 配套提交尚未完成。本地旧包不作为重构版提交凭证。
