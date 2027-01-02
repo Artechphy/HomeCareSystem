@@ -1,0 +1,74 @@
+用例编号,阶段,模块/场景,执行方式,首次/重跑,判定状态,关键结果摘要,证据文件
+AUTO-01,02-工程,环境依赖检查(./harness/run doctor),Harness CLI,首次,通过,JDK21/Maven3.9.16/Node22/pnpm11/Python3.13/Docker29通过；5173被其他项目占用自动用动态端口,harness/evidence/runs/20270102T035233Z-4a5076-doctor/result.json
+AUTO-02,03-回归,全量静态与单测检查(./harness/run check),Harness CLI,首次(dirty=false),通过,Maven 50/50、M2领域25/25、PG 27表+约束、前端build、OpenAPI 59/59覆盖、文档链接通过；注意main分支跳过真实分支所有权校验、参考包OpenAPI仅跑structural,evidence/harness_check_result.json
+AUTO-03,03-回归,参考契约包完整OpenAPI 3.1 Schema校验,uv+verify.py,首次,通过,"PASS OpenAPI 59 operations, 12 samples; mode=full schema validation + 47页链接与字典通过",evidence/harness_check_result.json
+AUTO-04,03-回归,E1临时服务(HTTP+PG16),./harness/run verify all,首次(dirty=false),通过,预约/派单RFL落库/占用撤回409/双锁/受限联系no-store/核码履约/86.67唯一结算/M1统一账单通过,evidence/harness_verify_all_result.json
+AUTO-05,03-回归,E2长期合同(HTTP+PG16),./harness/run verify all,首次(dirty=false),通过,双签全期排程/4次履约/月结2800 RECORDED/重复close-month幂等/无跨轨计费通过,evidence/harness_verify_all_result.json
+AUTO-06,03-回归,E3双轨冲突与并发(HTTP+PG16),./harness/run verify all,首次(dirty=false),通过,同老人与同劳务跨轨并发抢窗均单胜者+2锁+1工单+零500，合同冲突整批回滚通过,evidence/harness_verify_all_result.json
+AUTO-07,03-回归,E4退单重派(HTTP+PG16),./harness/run verify all,首次(dirty=false),通过,旧单旧码旧锁失效、签到后退单409/12007、退单与签到并发串行化、单退不泄新劳务通过,evidence/harness_verify_all_result.json
+AUTO-08,03-回归,E5合同改约(HTTP+PG16),./harness/run verify all,首次(dirty=false),通过,重叠改约差集预检、获批请假跨改约保留不被重排、改约后月薪按活发生项核对通过,evidence/harness_verify_all_result.json
+AUTO-09,03-回归,E6争议处理与月薪复核(HTTP+PG16),./harness/run verify all,首次(dirty=false),通过,争议未决拦截复核409/14005、裁决退回确认后复核2600留痕、重复复核409/14005通过,evidence/harness_verify_all_result.json
+AUTO-10,03-回归,E7权限与隐私隔离(HTTP+PG16),./harness/run verify all,首次(dirty=false),通过,三角色统一账单隔离、旁观者零账单、越权写拦截且无副作用通过,evidence/harness_verify_all_result.json
+AUTO-11,03-回归,E1浏览器联动(HC_BROWSER=1 verify E1),Harness+visit.py,首次,失败,visit.py等待旧按钮「JWT 实名登录」超时6000ms(脚本未随T05/Phase3 UI改版更新),evidence/harness_verify_E1_browser_result.json
+AUTO-12,03-回归,E6浏览器联动(HC_BROWSER=1 verify E6),Harness+visit.py,首次,失败,同AUTO-11，visit.py在首步点击「JWT 实名登录」超时失败,evidence/harness_verify_E6_browser_result.json
+AUTO-13,03-回归,三端首页43项回归(three_portals_verify.py隔离副本),Playwright,首次,通过,43/43全通过(三端实时联调/隐私脱敏/大字/KPI=环图/500降级/21组首页视口/零pageerror),evidence/three_portals_43_report.json
+AUTO-14A,03-回归,Phase3前端闭环(frontend_closure_verify.py共享库),Playwright,首次(串联后),失败,第6项worker-withdraw-live失败(受前置数据+种子日期双重影响),harness/evidence/runs
+AUTO-14B,03-回归,Phase3前端闭环(frontend_closure_verify.py干净库),Playwright,重跑(干净库),失败,在干净库仍失败于worker-withdraw-live：2027-01-02运行使DAY_AFTER=2027-01-04恰撞种子合同C1周一锁槽被409/12003合法拦截(测试脚本固定日期冲突缺陷),harness/evidence/runs
+AUTO-15,03-回归,历史三角色脚本(roles.py),Playwright,首次,失败,脚本已老化：等待已移除的「JWT 实名登录」超时且硬编码断言已废弃的「M2 契约 Mock」,harness/evidence/runs
+AUTO-16,02-工程,干净down+up容器启动稳定度,Harness CLI,首次,阻塞,首次down后立即up触发PG16容器initdb重启空隙导致psql连接失败(exit 2)，重试up后通过,harness/evidence/runs/20270102T035846Z-d11733-up/result.json
+BIZ-01,04-M1,退出登录后旧JWT是否立即失效(M1-LOGOUT-JWT),独立HTTP脚本,首次,失败,POST /logout返回200但随后持旧JWT调GET /me仍返回200,evidence/stage04_05_business.json
+BIZ-02,04-M1,未鉴权公开演示账号列表(M1-DEMO-PUBLIC),独立HTTP脚本,首次,待决策,GET /api/common/auth/demo-accounts免鉴权返回6个演示账号且无环境开关,evidence/stage04_05_business.json
+BIZ-03,04-M1,管理员禁止停用本人(M1-SELF-PAUSE),独立HTTP脚本,首次,通过,PATCH本人PAUSED返回400/11008,evidence/stage04_05_business.json
+BIZ-04,04-M1,停用账号登录与读写边界(M1-PAUSED-ACCESS),独立HTTP脚本,首次,失败,停用后仍可POST /login(200)并GET /m1/settlements(200)，仅写接口拒403/10005,evidence/stage04_05_business.json
+BIZ-05,04-M1,已下架服务老人按ID直查(M1-DISABLED-SVC-DETAIL),独立HTTP脚本,首次,失败,老人列表已隐藏SVC-10，但GET /api/m1/services/SVC-10仍返回200(isActive=false),evidence/stage04_05_business.json
+BIZ-06,04-M1,劳务保存技能拦截已下架服务(M1-SKILLS-DISABLED),独立HTTP脚本,首次,通过,PUT /skills含下架服务返回400/11005,evidence/stage04_05_business.json
+BIZ-07,04-M1,受限上门资料窗口与no-store(M1-CONTACT-LIVE),独立HTTP脚本,首次,通过,当日指派劳务200且含Cache-Control:no-store，非指派劳务403,evidence/stage04_05_business.json
+BIZ-08,04-M2,历史过期日期发布时段与预约(M2-PAST-DATE),独立HTTP脚本,首次,失败,发布2020-01-08时段返回201且预约2020-01-08返回201/MATCHED并成功建单,evidence/stage04_05_business.json
+BIZ-09,04-M2,可用时段重叠拦截与相邻段合并(M2-ADJACENT-OVERLAP),独立HTTP脚本,首次,通过,09-10+10-11双段201，09:30-10:30重叠拒409/12003，预览09-11得eligibleCount=1,evidence/stage04_05_business.json
+BIZ-10,04-M3,服务码错5次失效且失败计数不回滚(M3-5-WRONG-CODES),独立HTTP脚本,首次,通过,5次错码400/13004后正确码亦被拒400/13004，DB确认failed_attempts=5且code_digest=NULL,evidence/stage04_05_business.json
+BIZ-11,04-M3,重签核码签到及提前签退拦截(M3-CHECKIN-EARLY-CO),独立HTTP脚本,首次,通过,重签后签到200，提前签退被拒409/13006,evidence/stage04_05_business.json
+BIZ-12,04-M3,缺凭证禁TO_CONFIRM及TERMINATE后M2锁释放(M3-TERMINATE-LOCK-LEAK),独立HTTP+SQL,首次,失败,无签退TO_CONFIRM被拒409/13007，但TERMINATE(200)后m2_time_window_slot残留2条LOCKED槽位,evidence/stage04_05_business.json
+BIZ-13,04-M3,准点签到后晚1分钟签退窗口实测(M3-59SEC-CHECKOUT-BUG),独立HTTP+SQL,首次,失败,12:07-12:08准点签到，12:09(晚1分钟)签退被强判EXCEPTION(OVERTIME|签退晚于约定结束 1 分钟),evidence/stage04_05_m3live.json
+BIZ-14,04-M4,同requestId不同月薪重放签约(M4-IDEMP-DIFF-PAYLOAD),独立HTTP脚本,首次,失败,1000元建单后同requestId改9999元重放返回200旧合同，未校验载荷一致性,evidence/stage04_05_business.json
+BIZ-15,04-M4,发起方撤回PENDING合同提议(M4-INITIATOR-WITHDRAW),独立HTTP脚本,首次,失败,发起方表决rejected返回409/14002(已表决不可更改)，对方不响应则永久阻塞,evidence/stage04_05_business.json
+BIZ-16,04-M4,月频31日短月跳过与超止日边界(M4-SHORT-MONTH-EXACT),独立HTTP脚本,首次,部分通过,2027-01-15~03-31正确跳过2027-02；但2027-01-15~02-10止日早于月末仍误报skippedMonths=['2027-02'],evidence/stage04_05_supplement.json
+BIZ-17,04-M4,跨年合同日期展开(M4-CROSS-YEAR-EXACT),独立HTTP脚本,首次,通过,"2027-12-20~2028-01-15周一展开4日[12-20,12-27,01-03,01-10]完全正确",evidence/stage04_05_supplement.json
+CE-01,05-跨模块,CE01已预约/签约服务下架连锁影响,独立HTTP脚本,首次,失败,同requestId重放误报400/12001；NO_CANDIDATE重试绕过下架变MATCHED(200)；待确认合同确认绕过下架激活(200),evidence/stage04_05_business.json
+CE-02,05-跨模块,CE02合同期内劳务停用解约死锁,独立HTTP脚本,首次,失败,老人提TERMINATE(200)后停用劳务投票403/10005、管理员投票403/10003，合同彻底死锁至到期,evidence/stage04_05_business.json
+CE-03A,05-跨模块,CE03待确认工单期间老人停用死胡同,独立HTTP脚本,首次,失败,老人确认403/10005、管理员确认403/10003，无超时自动确认，工单永久停滞PENDING_CONFIRM,evidence/stage04_05_m3live.json
+CE-03B,05-跨模块,CE03B待确认合同发起方停用仍被激活,独立HTTP脚本,首次,失败,老人被PAUSED后劳务点同意仍返回200将合同置为ACTIVE并批量锁槽建单,evidence/stage04_05_business.json
+CE-04,05-跨模块,CE04预约过程调价与下单锁价,独立HTTP脚本,首次,通过,旧价提交拒409/12006，新价55元下单后目录调回45元原单仍锁价55.0,evidence/stage04_05_business.json
+CE-05,05-跨模块,CE05退单无替补回落、重退与排除重试,独立HTTP脚本,首次,部分通过,退单200回落NO_CANDIDATE且重试安全维持NO_CANDIDATE；重复退单返404/12002(非409/12007),evidence/stage04_05_supplement.json
+CE-06,05-跨模块,CE06合同与临时预约并发竞争(复用E3+CONC),Harness+独立并发,首次,通过,双轨共享btree_gist排他槽，单胜者双锁零500,evidence/harness_verify_all_result.json
+CE-07,05-跨模块,CE07改约涉及已请假安排(复用E5),Harness E5,首次,通过,已获批请假日期在改约预览与执行中均保留不被重排,evidence/harness_verify_all_result.json
+CE-08A,05-跨模块,CE08A未来生效日解约+争议工单(关调度),独立HTTP+SQL,首次,部分通过,争议保留EXCEPTION，但因effectiveDate>today且scheduler=false，cancelled_future_occs=0未落地,evidence/stage04_05_business.json
+CE-08B,05-跨模块,CE08B当日生效解约遇在途争议工单,独立HTTP+SQL,首次,失败,首单处EXCEPTION时当日生效TERMINATE表决返409整批被拒，无法解约并取消后续排程,evidence/stage04_05_supplement.json
+CE-09,05-跨模块,CE09重复确认/评价、劳务档案同步与默认按次结算,独立HTTP+SQL,首次,部分通过,确认/评价防重通过(409/13007与13008)；但劳务档案4.90|128纹丝未动，默认关调度下按次结算=0条,evidence/stage04_05_m3live.json
+CE-10,05-跨模块,CE10月末跨月履约归属与异常复核(复用E6+代码核验),Harness E6+审计,首次,通过,按service_date自然月归属，跨月确认后可重跑close-month与人工复核；但M4自动批处理写死1日零点易漏跑,evidence/harness_verify_all_result.json
+UI-01,06-前端,老人端18px正文变量生效核查(UI-ELDER-FONT-SIZE),Playwright,首次,失败,computed body=16px，tokens.css定义的--portal-body-size:18px零引用为死代码,screenshots/01-elder-home-1440.png
+UI-02,06-前端,应用内导航后浏览器后退键(UI-HISTORY-BACK),Playwright,首次,失败,导航多页后go_back()直接退出至about:blank(history.length=2，因replaceState),screenshots/01-elder-home-1440.png
+UI-03,06-前端,老人端「找服务」320-1440px移动端视觉与布局,Playwright+视觉复核,首次,失败,虽文档scrollWidth=clientWidth，但390px视觉截图实锤右侧300px预约面板遮挡压垮左侧服务列表导致手机端完全不可用,screenshots/02b-elder-services-390-overflow.png
+UI-04,06-前端,大字模式刷新持久化(UI-A11Y-PERSIST),Playwright,首次,失败,刷新前a11yMode=care-large，reload后复位为standard,screenshots/03-elder-home-high-contrast.png
+UI-05,06-前端,高对比度模式硬编码浅蓝卡片背景(UI-HIGH-CONTRAST),Playwright+视觉复核,首次,失败,".elder-hero-card仍保留硬编码rgb(215,236,255)浅蓝渐变背景",screenshots/03-elder-home-high-contrast.png
+UI-06,06-前端,费用页跳合同薪资Tab深链(UI-M4-PAYROLL-DEEPLINK),Playwright,首次,失败,点击前往合同薪资页实际落回「我的合同」Tab(Hook顺序覆盖),screenshots/05-m4-payroll-deeplink-bug.png
+UI-07,06-前端,劳务首页本月收入口径与过时提示(UI-WORKER-INCOME-DRIFT),Playwright+视觉复核,首次,失败,首页仍显示过时「按次报酬劳务查询接口(M2)待补」提示且仅算M4历史总额,screenshots/06-worker-desk-1440.png
+UI-08,06-前端,老人端「我的日程」显示IN_SERVICE工单(UI-ELDER-IN-SERVICE-MISSING),Playwright,首次(未登+已登),失败,直达子页先爆10002首屏竞态；已登录态下真实IN_SERVICE工单O488229a7cc844e9ba6bd在我的日程彻底消失,screenshots/08b-elder-schedule-authed-missing-in-service.png
+UI-09,06-前端,M4浏览器端发起签约与排期预览(UI-M4-BROWSER-E2E),Playwright,首次,部分通过,老人端排期预览(4次上门)与发起签约通过；且页面确认选人依赖「平台演示用户目录」；劳务端经goto重载触发自动切回老人端需在SPA内切换完成双签,screenshots/09b-elder-m4-preview.png
+UI-10,06-前端,个人中心退出登录状态清理与引导(UI-PROFILE-LOGOUT-DEAD),Playwright+视觉复核,首次,失败,退出后仅弹「已退出请去登录面板」信息框，不自动弹登录窗，背景残留原老人页面及详细住址且后续401被屏蔽,evidence/stage06_ui_part3.json
+UI-11,06-前端,后端断网静默降级至离线Mock(UI-SILENT-MOCK-FALLBACK),Playwright,首次,失败,拦截/health后无弹窗警示，静默切为「演示模式(离线Mock)」、展示2026-12-11假订单并写入localStorage,screenshots/17-offline-silent-mock-fallback.png
+UI-12,06-前端,全过程浏览器零未捕获异常(UI-ZERO-PAGE-ERRORS),Playwright,首次,通过,三端全页遍历与交互全程page_errors=[],evidence/stage06_ui_part3.json
+REL-01,07-一致性,数据库8项核心不变量SQL独立审计(INV-01..08),独立SQL,并发前后,通过,在当前测试库8项不变量均violations=0(注：BIZ-12在独立库中已实锤TERMINATE残留2条LOCKED槽位),evidence/stage07_consistency_concurrency.json
+REL-02,07-并发,同老人5并发冲突预约(CONC-01),独立并发压测,首次,通过,精确1个201/MATCHED + 4个409/12003 + 0个500,harness/evidence/runs
+REL-03,07-并发,"同(elderId,requestId)5并发重复提交(CONC-02)",独立并发压测,首次,部分通过,仅建1单无重复，但其余4个误返409/12006冲突而非幂等返原单,harness/evidence/runs
+REL-04,07-并发,2老人并发抢1劳务(CONC-03),独立并发压测,首次,通过,精确1个MATCHED + 1个NO_CANDIDATE + 0个500,harness/evidence/runs
+REL-05,07-并发,老人取消vs劳务退单10轮并发对撞(CONC-04),独立并发压测,首次,失败,10/10轮100%触发PG原生死锁HTTP 500/10500(PSQLException: ERROR: deadlock detected),harness/.runtime/backend.log(traceId=3df3940483284cabace0957669dcea22)
+REL-06,07-并发,5并发close-month(CONC-05),独立并发压测,首次,通过,月未结束统一返400/14004，0个500且无重复行,harness/evidence/runs
+REL-07,07-性能,小数据量vs中等数据量(331时段+350槽位)接口性能基线,独立压测(4并发×20样本),首次,部分通过,基线5接口p50 3.5-30.4ms零错误；中等数据下POST /m2/reservations/preview从p50 3.54ms暴涨至36.36ms(退化10.3倍，印证全表扫描隐患),evidence/stage07_perf_phaseb.json
+OPS-01,08-运维,纯空库(27表0用户)启动与首个管理员引导(OP-01),独立jar+空库,首次,失败,空库可启/health=200，但users=0、demo-accounts=[]、无注册/开户/首个管理员引导接口(404),evidence/stage08_ops_recovery.json
+OPS-02A,08-运维,开启调度器M2按次结算真实@Scheduled触发(OP-02A),独立jar+独立库,首次,通过,开启m2.scheduler-enabled=true后10s内自动落库m2_once_settlement(RECORDED|45.00)并回写FINISHED,evidence/stage08_ops_recovery.json
+OPS-02B,08-运维,开启调度器M3缺勤扫描真实@Scheduled触发(OP-02B),独立jar+独立库,首次,通过,开启m3.scheduler-enabled=true后66s内自动将过期PENDING_VISIT标为EXCEPTION(ABSENT),evidence/stage08_ops_recovery.json
+OPS-03A,08-运维,默认随机密钥重启后端会话与服务码验证(OP-03A),独立jar重启,首次,失败,重启后旧JWT调/me立即401全员掉线，重启前刚签发未过期的服务码核验签到失败400/13004,evidence/stage08_ops_recovery.json
+OPS-03B,08-运维,配置固定环境变量密钥重启验证(OP-03B),独立jar重启,首次,通过,配置HOMECARE_JWT_SECRET与HOMECARE_M3_CODE_SECRET后重启，旧JWT(200)与旧服务码签到(200)均存活,evidence/stage08_ops_recovery.json
+OPS-04,08-运维,数据库短时不可用与恢复(OP-04),docker pause 3s,首次,通过,暂停期间/health不可达，恢复后HikariCP自动重连/health=200且数据完整可读,evidence/stage08_ops_recovery.json
+OPS-05,08-运维,pg_dump独立备份与新空库恢复(OP-05),pg_dump+psql,首次,通过,"62179字节导出并恢复至t06_restore，27张表行数100%一致(0差异)",evidence/stage08_ops_recovery.json
+OPS-06,08-运维,前端生产构建产物vite preview验证(OP-06),pnpm vite preview,首次,失败,/api/common/health返回500/不可用，缺少preview.proxy及Nginx/Dockerfile生产反向代理配置,evidence/stage08_ops_recovery.json

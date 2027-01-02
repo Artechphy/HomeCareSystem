@@ -1,0 +1,97 @@
+[
+  {
+    "id": "OP-01-EMPTY-DB-BOOTSTRAP",
+    "area": "Ops/M1",
+    "name": "无演示种子的纯空库启动与首个管理员建立能力",
+    "status": "FAIL",
+    "detail": "tables=27, users=0, health=200, demo_accounts=200(len=0), login_admin=401/code=11001, register_endpoint=404 (NO bootstrap/register/create-user API!)",
+    "evidence": {
+      "tables": 27,
+      "users": 0,
+      "health": 200,
+      "demo_len": 0,
+      "login": 401,
+      "register": 404
+    }
+  },
+  {
+    "id": "OP-02A-SCHED-M2-BILLING",
+    "area": "Scheduler/M2",
+    "name": "开启调度器后M2按次结算定时任务真实自动触发",
+    "status": "PASS",
+    "detail": "after 10s: m2_once_settlement(O-SCH-1)=RECORDED|45.00, reservation_status=FINISHED",
+    "evidence": {
+      "settlement": "RECORDED|45.00",
+      "res_status": "FINISHED"
+    }
+  },
+  {
+    "id": "OP-02B-SCHED-M3-ABSENT",
+    "area": "Scheduler/M3",
+    "name": "开启调度器后M3缺勤扫描定时任务真实自动触发",
+    "status": "PASS",
+    "detail": "after 66s: O-ABS-1 status=EXCEPTION, exception_kind=ABSENT",
+    "evidence": {
+      "order_status": "EXCEPTION",
+      "exception_kind": "ABSENT"
+    }
+  },
+  {
+    "id": "OP-03A-RESTART-DEFAULT-SECRETS",
+    "area": "Ops/Security",
+    "name": "默认未配固定密钥时重启导致全员JWT失效且已签发服务码作废",
+    "status": "FAIL",
+    "detail": "after restart (default random secrets): old_JWT /me=401, pre-restart_service_code check-in=400/code=13004",
+    "evidence": {
+      "old_jwt": 401,
+      "old_code_checkin": 400,
+      "old_code_biz": 13004
+    }
+  },
+  {
+    "id": "OP-03B-RESTART-FIXED-SECRETS",
+    "area": "Ops/Security",
+    "name": "配置固定JWT与服务码密钥后重启会话与服务码保持有效",
+    "status": "PASS",
+    "detail": "after restart (fixed env secrets): old_JWT /me=200, pre-restart_service_code check-in=200",
+    "evidence": {
+      "jwt_survived": 200,
+      "code_survived": 200
+    }
+  },
+  {
+    "id": "OP-04-DB-OUTAGE-RECOVERY",
+    "area": "Reliability",
+    "name": "数据库短时不可用健康检查降级503及恢复后自动重连",
+    "status": "PASS",
+    "detail": "during_pause_health=-1, after_unpause_health=200, order_read_after_recovery=200",
+    "evidence": {
+      "during_pause": -1,
+      "after_unpause": 200,
+      "order_read": 200
+    }
+  },
+  {
+    "id": "OP-05-BACKUP-RESTORE",
+    "area": "Ops/DB",
+    "name": "pg_dump独立备份与新库恢复全表行数一致性验证",
+    "status": "PASS",
+    "detail": "tables_compared=27, dump_bytes=62179, mismatches=[]",
+    "evidence": {
+      "tables": 27,
+      "dump_bytes": 62179,
+      "mismatches": []
+    }
+  },
+  {
+    "id": "OP-06-FRONTEND-PROD-PREVIEW",
+    "area": "Ops/Frontend",
+    "name": "前端生产产物(vite preview)静态资源与/api路由验证",
+    "status": "FAIL",
+    "detail": "GET /=-1, GET /api/common/health=500 (no preview.proxy / no Nginx config in repo)",
+    "evidence": {
+      "index_status": -1,
+      "api_status": 500
+    }
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "data_volume": {
+    "m2_availability": 331,
+    "m2_time_window_slot": 350
+  },
+  "endpoints": {
+    "GET /api/m1/services": {
+      "samples": 20,
+      "concurrency": 4,
+      "errors": 0,
+      "p50_ms": 3.6,
+      "p95_ms": 5.98,
+      "max_ms": 6.14
+    },
+    "GET /api/m1/settlements": {
+      "samples": 20,
+      "concurrency": 4,
+      "errors": 0,
+      "p50_ms": 4.1,
+      "p95_ms": 4.67,
+      "max_ms": 4.68
+    },
+    "GET /api/m3/orders": {
+      "samples": 20,
+      "concurrency": 4,
+      "errors": 0,
+      "p50_ms": 4.56,
+      "p95_ms": 6.03,
+      "max_ms": 6.26
+    },
+    "POST /api/m2/reservations/preview": {
+      "samples": 20,
+      "concurrency": 4,
+      "errors": 0,
+      "p50_ms": 36.36,
+      "p95_ms": 49.77,
+      "max_ms": 50.7
+    },
+    "POST /api/m4/contracts/preview": {
+      "samples": 20,
+      "concurrency": 4,
+      "errors": 0,
+      "p50_ms": 25.65,
+      "p95_ms": 30.65,
+      "max_ms": 30.88
+    }
+  },
+  "sys": {
+    "pg_connections": 11,
+    "backend_rss_kb_cpu": "270544 160.0"
+  }
+}

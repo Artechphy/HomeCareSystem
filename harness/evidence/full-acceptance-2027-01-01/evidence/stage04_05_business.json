@@ -1,0 +1,278 @@
+[
+  {
+    "id": "M1-LOGOUT-JWT",
+    "module": "M1",
+    "name": "退出登录后旧JWT是否立即失效",
+    "status": "FAIL",
+    "detail": "logout=200, subsequent /me with old JWT returned HTTP 200 code=0",
+    "evidence": {
+      "logout_status": 200,
+      "after_status": 200,
+      "traceId": "d77b313a1bea495daa613930a3927153"
+    }
+  },
+  {
+    "id": "M1-DEMO-PUBLIC",
+    "module": "M1",
+    "name": "未鉴权公开演示账号列表暴露检查",
+    "status": "OBSERVED",
+    "detail": "GET /api/common/auth/demo-accounts returned HTTP 200, accounts=6",
+    "evidence": {
+      "status": 200,
+      "count": 6
+    }
+  },
+  {
+    "id": "M1-SELF-PAUSE",
+    "module": "M1",
+    "name": "管理员禁止停用本人账号",
+    "status": "PASS",
+    "detail": "HTTP 400, code=11008, msg=管理员不可暂停当前登录的本人账号",
+    "evidence": {
+      "status": 400,
+      "code": 11008
+    }
+  },
+  {
+    "id": "M1-PAUSED-ACCESS",
+    "module": "M1",
+    "name": "停用账号登录后读写权限边界",
+    "status": "FAIL",
+    "detail": "pause=200, paused_login=200, paused_read_settlements=200, paused_write_profile=403/code=10005",
+    "evidence": {
+      "paused_login": 200,
+      "paused_read": 200,
+      "paused_write": 403,
+      "write_code": 10005
+    }
+  },
+  {
+    "id": "M1-DISABLED-SVC-DETAIL",
+    "module": "M1",
+    "name": "已下架服务老人列表隐藏与按ID直查边界",
+    "status": "FAIL",
+    "detail": "svc=SVC-10, in_elder_list=False, elder_GET_by_id=200/isActive=False",
+    "evidence": {
+      "serviceId": "SVC-10",
+      "in_list": false,
+      "detail_status": 200
+    }
+  },
+  {
+    "id": "M1-SKILLS-DISABLED",
+    "module": "M1",
+    "name": "劳务保存技能拦截已下架服务",
+    "status": "PASS",
+    "detail": "HTTP 400, code=11005, msg=服务项目已下架",
+    "evidence": {
+      "status": 400,
+      "code": 11005
+    }
+  },
+  {
+    "id": "M2-PAST-DATE",
+    "module": "M2",
+    "name": "历史过期日期发布时段与预约拦截检查",
+    "status": "FAIL",
+    "detail": "past_avail(2020-01-08)=201, past_reserve(2020-01-08)=201/status=MATCHED",
+    "evidence": {
+      "past_day": "2020-01-08",
+      "past_av_status": 201,
+      "past_res_status": 201,
+      "past_res_state": "MATCHED"
+    }
+  },
+  {
+    "id": "M2-ADJACENT-OVERLAP",
+    "module": "M2",
+    "name": "可用时段重叠拦截与相邻段合并覆盖",
+    "status": "PASS",
+    "detail": "adj1=201, adj2=201, overlap=409/code=12003, eligibleCount=1, reasons=['R=0.800,F=0.000,L=0.946,load=180,reviews=0,together=0']",
+    "evidence": {
+      "a1": 201,
+      "a2": 201,
+      "overlap": 409,
+      "eligibleCount": 1
+    }
+  },
+  {
+    "id": "CE04-PRICE-CHANGE",
+    "module": "M2/Cross",
+    "name": "预约过程调价触发12006及已下单锁价",
+    "status": "PASS",
+    "detail": "stale_submit=409/code=12006, fresh_submit=201, locked_rate_after_revert=55.0",
+    "evidence": {
+      "stale": 409,
+      "stale_code": 12006,
+      "fresh": 201,
+      "locked_rate": 55.0
+    }
+  },
+  {
+    "id": "CE01-SERVICE-DISABLED",
+    "module": "M1/M2/M3/M4",
+    "name": "服务下架后幂等重放、NO_CANDIDATE重试与待确认合同激活行为",
+    "status": "FAIL",
+    "detail": "replay_after_disable=400/code=12001; retry_disabled_svc=200/status=MATCHED; contract_accept_disabled_svc=200/code=0",
+    "evidence": {
+      "replay": 400,
+      "replay_code": 12001,
+      "retry": 200,
+      "retry_state": "MATCHED",
+      "contract_accept": 200
+    }
+  },
+  {
+    "id": "M1-CONTACT-LIVE",
+    "module": "M1",
+    "name": "受限上门资料窗口、Cache-Control与越权拒绝",
+    "status": "PASS",
+    "detail": "assigned(U-WORKER-02)=200, Cache-Control=no-store, other_worker=403",
+    "evidence": {
+      "orderId": "Oa9166e3c1cb04dbfa557",
+      "assigned_worker": "U-WORKER-02",
+      "assigned": 200,
+      "cache_control": "no-store",
+      "other": 403
+    }
+  },
+  {
+    "id": "M3-5-WRONG-CODES",
+    "module": "M3",
+    "name": "服务码连续错5次失效且失败计数不回滚",
+    "status": "PASS",
+    "detail": "5_wrongs=[(400, 13004), (400, 13004), (400, 13004), (400, 13004), (400, 13004)], real_code_after_5=400/code=13004, db(failed_attempts|digest_cleared)=5|t",
+    "evidence": {
+      "orderId": "Oa9166e3c1cb04dbfa557",
+      "after5_status": 400,
+      "after5_code": 13004,
+      "db": "5|t"
+    }
+  },
+  {
+    "id": "M3-CHECKIN-EARLY-CO",
+    "module": "M3",
+    "name": "重签核码签到及提前签退拦截(13006)",
+    "status": "PASS",
+    "detail": "reissue_checkin=200, early_checkout=409/code=13006",
+    "evidence": {
+      "orderId": "Oa9166e3c1cb04dbfa557",
+      "checkin": 200,
+      "early_checkout": 409,
+      "early_code": 13006
+    }
+  },
+  {
+    "id": "M3-TERMINATE-LOCK-LEAK",
+    "module": "M3/M2",
+    "name": "缺凭证禁TO_CONFIRM及TERMINATE后M2时间锁释放检查",
+    "status": "FAIL",
+    "detail": "no_checkout_TO_CONFIRM=409/code=13007; TERMINATE=200; remaining_LOCKED_slots=2",
+    "evidence": {
+      "orderId": "Oa9166e3c1cb04dbfa557",
+      "to_confirm_blocked": 409,
+      "terminate": 200,
+      "remaining_locked_slots": 2
+    }
+  },
+  {
+    "id": "CE05-RETURN-NO-SUB",
+    "module": "M2/M3",
+    "name": "退单无替补回落NO_CANDIDATE、重复退单拦截与原劳务排除重试",
+    "status": "FAIL",
+    "detail": "return=404, dup_return=404/code=12002, res_status=MATCHED, retry_status=409/None",
+    "evidence": {
+      "resId": "R-00000056",
+      "asgId": null,
+      "ret": 404,
+      "dup": 404,
+      "retry": 409
+    }
+  },
+  {
+    "id": "M4-IDEMP-DIFF-PAYLOAD",
+    "module": "M4",
+    "name": "同requestId不同月薪重放签约是否拦截",
+    "status": "FAIL",
+    "detail": "first=200(1000)->Cf64fe0522db94e37, diff_payload(9999)=200->Cf64fe0522db94e37 (no payload check!)",
+    "evidence": {
+      "contractId": "Cf64fe0522db94e37",
+      "first": 200,
+      "diff_status": 200
+    }
+  },
+  {
+    "id": "M4-INITIATOR-WITHDRAW",
+    "module": "M4",
+    "name": "合同发起方能否撤回待对方确认的提议",
+    "status": "FAIL",
+    "detail": "initiator_reject_own_proposal=409/code=14002/msg=已表决，不可更改决定；请加载当前版本",
+    "evidence": {
+      "changeId": "H9282c10b11994fdf",
+      "status": 409,
+      "code": 14002
+    }
+  },
+  {
+    "id": "CE03B-CONTRACT-PAUSED-ELDER",
+    "module": "M1/M4",
+    "name": "待确认合同发起方(老人)已停用时对方确认是否仍被激活",
+    "status": "FAIL",
+    "detail": "worker_accept_while_elder_paused=200/code=0/contract_status=ACTIVE",
+    "evidence": {
+      "contractId": "Cf64fe0522db94e37",
+      "status": 200
+    }
+  },
+  {
+    "id": "CE02-CONTRACT-WORKER-PAUSED",
+    "module": "M1/M4",
+    "name": "合同期内劳务停用后解约死锁实测",
+    "status": "FAIL",
+    "detail": "elder_propose_terminate=200, paused_worker_vote=403/code=10005, admin_vote=403/code=10003",
+    "evidence": {
+      "contractId": "Cf64fe0522db94e37",
+      "termChangeId": "H5bf0b07961ad4c40",
+      "worker_vote": 403,
+      "admin_vote": 403
+    }
+  },
+  {
+    "id": "CE08-DISPUTE-THEN-TERMINATE",
+    "module": "M3/M4",
+    "name": "存在争议工单后解除合同（历史争议保留且未来排程取消）",
+    "status": "FAIL",
+    "detail": "exception=200, terminate_accept=200, occ0_status=EXCEPTION, cancelled_future_occs=0",
+    "evidence": {
+      "contractId": "Cf64fe0522db94e37",
+      "occ0_order": "O5e5de499805246c18ca0",
+      "occ0_status": "EXCEPTION",
+      "cancelled_later": 0
+    }
+  },
+  {
+    "id": "M4-SHORT-MONTH",
+    "module": "M4",
+    "name": "月频31日短月跳过与超出合同止日月份边界检查",
+    "status": "PARTIAL",
+    "detail": "full_status=200, occs=0, skipped=['2027-02']; end_0210_skipped=['2027-02']",
+    "evidence": {
+      "full_skipped": [
+        "2027-02"
+      ],
+      "end_0210_skipped": [
+        "2027-02"
+      ]
+    }
+  },
+  {
+    "id": "M4-CROSS-YEAR",
+    "module": "M4",
+    "name": "跨年合同日期展开正确性(2027-12至2028-01)",
+    "status": "FAIL",
+    "detail": "status=200, dates=[]",
+    "evidence": {
+      "dates": []
+    }
+  }
+]

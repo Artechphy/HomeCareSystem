@@ -1,0 +1,12 @@
+{
+  "time_utc": "20270102T035247Z",
+  "git": "94e578055424bc6e9518a143299cf78181942962",
+  "dirty": false,
+  "command": "check",
+  "platform": "darwin",
+  "results": {
+    "check": {
+      "status": "passed"
+    }
+  }
+}

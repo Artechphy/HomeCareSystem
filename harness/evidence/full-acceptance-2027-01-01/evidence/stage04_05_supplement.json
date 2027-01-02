@@ -1,0 +1,113 @@
+[
+  {
+    "id": "CE05-RETURN-NO-SUB",
+    "module": "M2/M3",
+    "name": "退单无替补回落NO_CANDIDATE、重复退单拦截与原劳务排除重试",
+    "status": "FAIL",
+    "detail": "asg=A-00000060, return=200/status=RETURNED, dup_return=404/code=12002, res_status=NO_CANDIDATE, retry=200/NO_CANDIDATE",
+    "evidence": {
+      "resId": "R-00000059",
+      "asgId": "A-00000060",
+      "ret": 200,
+      "dup": 404,
+      "retry": 200
+    }
+  },
+  {
+    "id": "M4-SHORT-MONTH-EXACT",
+    "module": "M4",
+    "name": "月频31日短月跳过与超出止日边界核实",
+    "status": "PARTIAL",
+    "detail": "full_data={'windows': [{'serviceDate': '2027-01-31', 'startTime': '16:00', 'endTime': '17:00'}, {'serviceDate': '2027-03-31', 'startTime': '16:00', 'endTime': '17:00'}], 'skippedMonths': ['2027-02'], 'conflicts': []}; end_0210_data={'windows': [{'serviceDate': '2027-01-31', 'startTime': '16:00', 'endTime': '17:00'}], 'skippedMonths': ['2027-02'], 'conflicts': []}",
+    "evidence": {
+      "full": {
+        "windows": [
+          {
+            "serviceDate": "2027-01-31",
+            "startTime": "16:00",
+            "endTime": "17:00"
+          },
+          {
+            "serviceDate": "2027-03-31",
+            "startTime": "16:00",
+            "endTime": "17:00"
+          }
+        ],
+        "skippedMonths": [
+          "2027-02"
+        ],
+        "conflicts": []
+      },
+      "end0210": {
+        "windows": [
+          {
+            "serviceDate": "2027-01-31",
+            "startTime": "16:00",
+            "endTime": "17:00"
+          }
+        ],
+        "skippedMonths": [
+          "2027-02"
+        ],
+        "conflicts": []
+      }
+    }
+  },
+  {
+    "id": "M4-CROSS-YEAR-EXACT",
+    "module": "M4",
+    "name": "跨年合同日期展开核实",
+    "status": "PASS",
+    "detail": "xy_data={'windows': [{'serviceDate': '2027-12-20', 'startTime': '16:00', 'endTime': '17:00'}, {'serviceDate': '2027-12-27', 'startTime': '16:00', 'endTime': '17:00'}, {'serviceDate': '2028-01-03', 'startTime': '16:00', 'endTime': '17:00'}, {'serviceDate': '2028-01-10', 'startTime': '16:00', 'endTime': '17:00'}], 'skippedMonths': [], 'conflicts': []}",
+    "evidence": {
+      "xy": {
+        "windows": [
+          {
+            "serviceDate": "2027-12-20",
+            "startTime": "16:00",
+            "endTime": "17:00"
+          },
+          {
+            "serviceDate": "2027-12-27",
+            "startTime": "16:00",
+            "endTime": "17:00"
+          },
+          {
+            "serviceDate": "2028-01-03",
+            "startTime": "16:00",
+            "endTime": "17:00"
+          },
+          {
+            "serviceDate": "2028-01-10",
+            "startTime": "16:00",
+            "endTime": "17:00"
+          }
+        ],
+        "skippedMonths": [],
+        "conflicts": []
+      }
+    }
+  },
+  {
+    "id": "CE08-IMMEDIATE-TERMINATE",
+    "module": "M3/M4",
+    "name": "当日生效解除合同时争议工单保留与其余未来排程取消",
+    "status": "FAIL",
+    "detail": "dispute=200, terminate_today=409, occ0_status=EXCEPTION, cancelled_occs=0, remaining_non_cancelled=5",
+    "evidence": {
+      "contractId": "C419c5aafe2d74aa9",
+      "occ0": "O688c9638f1c34d5ea45d",
+      "occ0_status": "EXCEPTION",
+      "cancelled": 0,
+      "remaining": 5
+    }
+  },
+  {
+    "id": "M3-59SEC-CHECKOUT-BUG",
+    "module": "M3",
+    "name": "准点签到后晚1分钟签退测试",
+    "status": "BLOCKED",
+    "detail": "Could not create order: 409 {'code': 12003, 'message': '12003', 'data': None, 'timestamp': '2027-01-02T12:05:36.367678+08:00', 'traceId': 'b6c6114ca33a435283fd3a3991475d93'}",
+    "evidence": {}
+  }
+]
