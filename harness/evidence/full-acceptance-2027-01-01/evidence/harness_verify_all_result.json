@@ -1,0 +1,44 @@
+{
+  "time_utc": "20270102T035400Z",
+  "git": "94e578055424bc6e9518a143299cf78181942962",
+  "dirty": false,
+  "command": "verify-all",
+  "platform": "darwin",
+  "results": {
+    "E1": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E1.log"
+    },
+    "E2": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E2.log"
+    },
+    "E3": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E3.log"
+    },
+    "E4": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E4.log"
+    },
+    "E5": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E5.log"
+    },
+    "E6": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E6.log"
+    },
+    "E7": {
+      "status": "passed",
+      "reason": "real HTTP + PG16 assertions",
+      "evidence": "E7.log"
+    }
+  }
+}

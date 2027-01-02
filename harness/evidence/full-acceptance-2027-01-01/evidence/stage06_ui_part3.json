@@ -1,0 +1,56 @@
+[
+  {
+    "id": "UI-ELDER-IN-SERVICE-MISSING",
+    "area": "M3/Elder",
+    "name": "老人端「我的日程」是否遗漏IN_SERVICE服务中工单",
+    "status": "FAIL",
+    "detail": "real IN_SERVICE order O488229a7cc844e9ba6bd (12:14-13:14) visible in Elder #/m3-fulfillment-view=False",
+    "evidence": {
+      "orderId": "O488229a7cc844e9ba6bd",
+      "window": "12:14-13:14",
+      "visible": false
+    }
+  },
+  {
+    "id": "UI-M4-BROWSER-E2E",
+    "area": "M4",
+    "name": "浏览器端M4长期合同真实发起与双签全流程",
+    "status": "PARTIAL",
+    "detail": "Propose tab button not found",
+    "evidence": {}
+  },
+  {
+    "id": "UI-PROFILE-LOGOUT-DEAD",
+    "area": "Auth/UI",
+    "name": "个人中心退出登录后是否弹窗重登与清状态",
+    "status": "PASS",
+    "detail": "login_dialog_open=True, still_shows_elder_page=True, sessionStorage_keys=[]",
+    "evidence": {
+      "dialog_open": true,
+      "still_elder": true,
+      "ss_keys": []
+    }
+  },
+  {
+    "id": "UI-SILENT-MOCK-FALLBACK",
+    "area": "Fault/Shell",
+    "name": "后端断网时前端是否静默降级至离线Mock并写localStorage",
+    "status": "FAIL",
+    "detail": "dock=演示模式（离线 Mock）, modal_alert_shown=False, localStorage_keys=['home_care_m1_mock_db_v1']",
+    "evidence": {
+      "dock": "演示模式（离线 Mock）",
+      "alert_open": false,
+      "ls_keys": [
+        "home_care_m1_mock_db_v1"
+      ]
+    }
+  },
+  {
+    "id": "UI-ZERO-PAGE-ERRORS",
+    "area": "Shell",
+    "name": "全过程浏览器未捕获异常(pageerror)检查",
+    "status": "PASS",
+    "detail": "page_errors=[]",
+    "evidence": {}
+  }
+]

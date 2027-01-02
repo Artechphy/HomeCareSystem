@@ -53,11 +53,29 @@ function readHashRoute(): string | null {
   }
 }
 
-function writeHashRoute(routeId: string) {
+const A11Y_STORAGE_KEY = 'home_care_a11y_mode_v1';
+
+function readSavedA11yMode(): A11yMode {
+  try {
+    const saved = window.localStorage.getItem(A11Y_STORAGE_KEY);
+    if (saved === 'standard' || saved === 'care-large' || saved === 'high-contrast') {
+      return saved;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return 'standard';
+}
+
+function writeHashRoute(routeId: string, replace = false) {
   try {
     const target = `#/${routeId}`;
     if (window.location.hash !== target) {
-      window.history.replaceState(null, '', target);
+      if (replace) {
+        window.history.replaceState(null, '', target);
+      } else {
+        window.history.pushState(null, '', target);
+      }
     }
   } catch {
     // ignore history errors in sandboxed iframes
@@ -854,7 +872,7 @@ export function App() {
     return fromHash && allRouteSpecs.some((r) => r.id === fromHash) ? fromHash : 'm1-elder-hall';
   });
   const [routeParams, setRouteParams] = useState<Record<string, string> | undefined>(undefined);
-  const [a11yMode, setA11yMode] = useState<A11yMode>('standard');
+  const [a11yMode, setA11yMode] = useState<A11yMode>(() => readSavedA11yMode());
   const [modalAlert, setModalAlert] = useState<{
     text: string;
     tone: 'info' | 'success' | 'error';
@@ -866,34 +884,48 @@ export function App() {
     writeHashRoute(routeId);
   }, []);
 
-  // Sync browser back/forward hash navigation
+  // Sync browser back/forward hash navigation (pushState fires popstate; manual hash edits fire hashchange)
   useEffect(() => {
-    const onHashChange = () => {
+    const syncFromHash = () => {
       const next = readHashRoute();
       if (next && allRouteMapRef.current.has(next)) {
         setActiveRouteState(next);
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
   }, []);
 
-  // Restore legal route on session init / refresh (fixes admin reload falling into elder route)
+  // Restore legal route on session init / refresh (pure state update; no side-effects in updater)
   const handleSessionUserResolved = useCallback((user: User) => {
     setActiveRouteState((prev) => {
       const spec = allRouteMapRef.current.get(prev);
       if (spec && spec.allowedRoles.includes(user.role)) {
-        writeHashRoute(prev);
         return prev;
       }
-      const fallback = defaultRouteForRole(user.role);
-      writeHashRoute(fallback);
-      return fallback;
+      return defaultRouteForRole(user.role);
     });
   }, []);
 
+  // Keep URL hash aligned when activeRoute changes without overwriting pushState history
+  useEffect(() => {
+    const target = `#/${activeRoute}`;
+    if (window.location.hash !== target) {
+      writeHashRoute(activeRoute, true);
+    }
+  }, [activeRoute]);
+
   useEffect(() => {
     document.documentElement.dataset.a11yMode = a11yMode;
+    try {
+      window.localStorage.setItem(A11Y_STORAGE_KEY, a11yMode);
+    } catch {
+      // ignore storage errors
+    }
   }, [a11yMode]);
 
   const notify = useCallback((text: string, tone: 'info' | 'success' | 'error' = 'info') => {

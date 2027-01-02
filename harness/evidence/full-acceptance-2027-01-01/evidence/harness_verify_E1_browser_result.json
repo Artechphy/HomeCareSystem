@@ -1,0 +1,13 @@
+{
+  "time_utc": "20270102T035511Z",
+  "git": "94e578055424bc6e9518a143299cf78181942962",
+  "dirty": false,
+  "command": "verify-E1",
+  "platform": "darwin",
+  "results": {
+    "E1": {
+      "status": "failed",
+      "reason": "java exited 1; inspect harness/evidence/runs/20270102T035511Z-894347-verify-E1/E1.log"
+    }
+  }
+}

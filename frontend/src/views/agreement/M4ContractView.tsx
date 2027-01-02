@@ -131,8 +131,13 @@ export function M4ContractView({ ctx }: { ctx: ShellRuntimeContext }) {
     setProposeError('');
   }, []);
 
-  // 切人：清空全部现场数据，回到合同列表
+  // 切人：仅在 userId 真正变化时清空现场数据并回到合同列表，避免首次挂载覆盖 routeParams.tab
+  const prevUserIdRef = useRef(userId);
   useEffect(() => {
+    if (prevUserIdRef.current === userId) {
+      return;
+    }
+    prevUserIdRef.current = userId;
     setTab('contracts');
     setContracts([]);
     setContractsTotal(0);

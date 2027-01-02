@@ -18,6 +18,7 @@ import com.homecare.mapper.fulfillment.FulfillmentRecordMapper;
 import com.homecare.mapper.fulfillment.RatingMapper;
 import com.homecare.mapper.fulfillment.WorkOrderMapper;
 import com.homecare.controller.fulfillment.PassView;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -50,10 +51,12 @@ public class FulfillmentService {
     private final ServiceCodeCodec codec;
     private final Clock clock;
     private final TransactionTemplate tx;
+    private final long checkoutGraceMinutes;
 
     public FulfillmentService(WorkOrderMapper orders, FulfillmentRecordMapper records,
                               ExceptionMapper exceptions, RatingMapper ratings, EventRecorder events,
-                              ServiceCodeCodec codec, Clock clock, PlatformTransactionManager txManager) {
+                              ServiceCodeCodec codec, Clock clock, PlatformTransactionManager txManager,
+                              @Value("${homecare.m3.checkout-grace-minutes:15}") long checkoutGraceMinutes) {
         this.orders = orders;
         this.records = records;
         this.exceptions = exceptions;
@@ -62,6 +65,7 @@ public class FulfillmentService {
         this.codec = codec;
         this.clock = clock;
         this.tx = new TransactionTemplate(txManager);
+        this.checkoutGraceMinutes = Math.max(0L, checkoutGraceMinutes);
     }
 
     /** 老人为本人待上门工单签发短期服务码；仅返回明文一次。 */
@@ -187,16 +191,17 @@ public class FulfillmentService {
         long actualMinutes = Math.max(0, Duration.between(checkin, now).toMinutes());
         long lateMinutes = Math.max(0, Duration.between(start, checkin.truncatedTo(ChronoUnit.MINUTES)).toMinutes());
         long overtimeMinutes = Math.max(0, Duration.between(end, now.truncatedTo(ChronoUnit.MINUTES)).toMinutes());
+        boolean isOvertime = overtimeMinutes > checkoutGraceMinutes;
 
         records.markCheckout(orderId, Times.business(now), (int) actualMinutes, trimmed);
 
-        if (lateMinutes > 0 || overtimeMinutes > 0) {
-            CaseKind kind = overtimeMinutes > 0 ? CaseKind.OVERTIME : CaseKind.LATE;
+        if (lateMinutes > 0 || isOvertime) {
+            CaseKind kind = isOvertime ? CaseKind.OVERTIME : CaseKind.LATE;
             List<String> deviations = new ArrayList<>();
             if (lateMinutes > 0) {
                 deviations.add("签到晚于约定开始 " + lateMinutes + " 分钟");
             }
-            if (overtimeMinutes > 0) {
+            if (isOvertime) {
                 deviations.add("签退晚于约定结束 " + overtimeMinutes + " 分钟");
             }
             String reason = String.join("；", deviations);

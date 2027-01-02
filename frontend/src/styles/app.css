@@ -182,6 +182,12 @@
   align-items: stretch;
 }
 
+.elder-bento-top.elder-services-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
 .elder-bento-bottom {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(320px, 1fr);
@@ -2198,6 +2204,24 @@ dialog.app-dialog::backdrop {
   }
 }
 
+/* High-contrast mode: override hardcoded pastel gradients/tints */
+:root[data-a11y-mode="high-contrast"] .elder-hero-card,
+:root[data-a11y-mode="high-contrast"] .worker-current-card,
+:root[data-a11y-mode="high-contrast"] .admin-kpi-card,
+:root[data-a11y-mode="high-contrast"] .card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+}
+
+:root[data-a11y-mode="high-contrast"] .admin-pending-table thead th,
+:root[data-a11y-mode="high-contrast"] .callout {
+  background: #edf2f7 !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
 /* Large text mode reflow safety (V1: 大字模式双栏可改单栏，按钮可占满一行) */
 :root[data-a11y-mode="care-large"] .elder-hero-body,
 :root[data-a11y-mode="high-contrast"] .elder-hero-body {
@@ -2264,6 +2288,7 @@ dialog.app-dialog::backdrop {
   }
 
   .elder-bento-top,
+  .elder-bento-top.elder-services-grid,
   .elder-bento-bottom {
     grid-template-columns: 1fr;
   }

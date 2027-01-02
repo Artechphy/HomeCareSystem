@@ -5,6 +5,9 @@ import com.homecare.common.api.ErrorCode;
 import com.homecare.common.api.PageResult;
 import com.homecare.auth.RoleCode;
 import com.homecare.auth.UserPrincipal;
+import com.homecare.contract.visit.TimeResourceFacade;
+import com.homecare.contract.visit.VisitTypes.Key;
+import com.homecare.contract.visit.VisitTypes.Source;
 import com.homecare.contract.visit.VisitTypes.State;
 import com.homecare.domain.fulfillment.CaseKind;
 import com.homecare.domain.fulfillment.Ids;
@@ -39,15 +42,18 @@ public class ExceptionService {
     private final FulfillmentRecordMapper records;
     private final ExceptionMapper exceptions;
     private final EventRecorder events;
+    private final TimeResourceFacade timeResources;
     private final Clock clock;
     private final TransactionTemplate tx;
 
     public ExceptionService(WorkOrderMapper orders, FulfillmentRecordMapper records, ExceptionMapper exceptions,
-                            EventRecorder events, Clock clock, PlatformTransactionManager txManager) {
+                            EventRecorder events, TimeResourceFacade timeResources, Clock clock,
+                            PlatformTransactionManager txManager) {
         this.orders = orders;
         this.records = records;
         this.exceptions = exceptions;
         this.events = events;
+        this.timeResources = timeResources;
         this.clock = clock;
         this.tx = new TransactionTemplate(txManager);
     }
@@ -146,6 +152,9 @@ public class ExceptionService {
             throw M3Error.ILLEGAL_TRANSITION.exception();
         }
         orders.updateStatus(order.orderId, target.name());
+        if (target == State.TERMINATED) {
+            timeResources.release(new Key(Source.valueOf(order.sourceType), order.visitId));
+        }
         events.append(order.orderId, State.EXCEPTION.name(), target.name(), current.userId(),
                 "平台裁决[" + decision.name() + "]：" + trimmed, now);
         entity.decision = decision.name();

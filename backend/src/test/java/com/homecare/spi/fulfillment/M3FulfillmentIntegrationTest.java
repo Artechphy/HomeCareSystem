@@ -483,27 +483,39 @@ class M3FulfillmentIntegrationTest {
         String elder = token(ELDER);
         String worker = token(WORKER);
 
-        // 迟到 1 分钟 + 超时 3 分钟：实耗 122 分，主类 OVERTIME，理由列出两项偏差
+        // 宽限期内（约定结束 5 分钟内）准点签到+签退正常转 PENDING_CONFIRM（不误报 OVERTIME）
+        clock(day, "09:00:00");
+        Order graceOrder = workOrders.create(register(reservation("A-T07-G", "R-T07-G", day, "09:00", "11:00", ELDER, WORKER, items())));
+        String graceCode = issueCode(graceOrder.orderId(), elder);
+        call(withBody(post(API + "/orders/" + graceOrder.orderId() + "/check-in"), Map.of("code", graceCode)), worker).andExpect(status().isOk());
+        clock(day, "11:05:00");
+        call(withBody(post(API + "/orders/" + graceOrder.orderId() + "/check-out"), Map.of("summary", "宽限期内填写完成说明签退")), worker)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("PENDING_CONFIRM"));
+        call(get(API + "/orders/" + graceOrder.orderId() + "/record"), elder).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.actualMinutes").value(125));
+
+        // 迟到 1 分钟 + 超出 15 分钟宽限（晚 20 分钟）：实耗 139 分，主类 OVERTIME，理由列出两项偏差
         clock(day, "09:01:00");
         Order order = workOrders.create(register(reservation("A-T07", "R-T07", day, "09:00", "11:00", ELDER, WORKER, items())));
         String orderId = order.orderId();
         String code = issueCode(orderId, elder);
         call(withBody(post(API + "/orders/" + orderId + "/check-in"), Map.of("code", code)), worker).andExpect(status().isOk());
-        clock(day, "11:03:00");
+        clock(day, "11:20:00");
         call(withBody(post(API + "/orders/" + orderId + "/check-out"), Map.of("summary", "完成全部内容")), worker)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("EXCEPTION"));
         call(get(API + "/orders/" + orderId + "/record"), elder).andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.actualMinutes").value(122))
+                .andExpect(jsonPath("$.data.actualMinutes").value(139))
                 .andExpect(jsonPath("$.data.checkinAt").value("2027-02-07T09:01:00+08:00"))
-                .andExpect(jsonPath("$.data.checkoutAt").value("2027-02-07T11:03:00+08:00"));
+                .andExpect(jsonPath("$.data.checkoutAt").value("2027-02-07T11:20:00+08:00"));
         call(get(API + "/exceptions").param("orderId", orderId), elder).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.total").value(1))
                 .andExpect(jsonPath("$.data.items[0].kind").value("OVERTIME"))
                 .andExpect(jsonPath("$.data.items[0].reportedBy").value("SYSTEM"))
                 .andExpect(jsonPath("$.data.items[0].decision").doesNotExist());
         String reason = jdbc.queryForObject("SELECT reason FROM m3_exception WHERE order_id = ?", String.class, orderId);
-        assertThat(reason).contains("签到晚于约定开始 1 分钟").contains("签退晚于约定结束 3 分钟");
+        assertThat(reason).contains("签到晚于约定开始 1 分钟").contains("签退晚于约定结束 20 分钟");
         call(get(API + "/orders/" + orderId + "/events"), elder).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.length()").value(3))
                 .andExpect(jsonPath("$.data[2].fromStatus").value("IN_SERVICE"))
@@ -512,7 +524,7 @@ class M3FulfillmentIntegrationTest {
         Evidence evidence = fulfillmentFacade.evidence(order.visit().key()).orElseThrow();
         assertThat(evidence.order().status()).isEqualTo(State.EXCEPTION);
         assertThat(evidence.checkinAt()).isEqualTo(at(day, "09:01:00"));
-        assertThat(evidence.checkoutAt()).isEqualTo(at(day, "11:03:00"));
+        assertThat(evidence.checkoutAt()).isEqualTo(at(day, "11:20:00"));
         assertThat(evidence.exceptionKinds()).containsExactly("OVERTIME");
         assertThat(evidence.rating()).isNull();
 
@@ -663,6 +675,7 @@ class M3FulfillmentIntegrationTest {
                 .andExpect(jsonPath("$.data.actualMinutes").doesNotExist());
         assertThat(jdbc.queryForObject("SELECT count(*) FROM m3_transition WHERE order_id = ? AND to_status = 'TERMINATED'",
                 Integer.class, orderId)).isEqualTo(1);
+        assertThat(LOCKS).doesNotContain(order.visit().key().idempotencyKey());
         Evidence evidence = fulfillmentFacade.evidence(order.visit().key()).orElseThrow();
         assertThat(evidence.exceptionKinds()).containsExactly("ABSENT");
         assertThat(evidence.checkinAt()).isNull();

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "M3-59SEC-CHECKOUT-BUG",
+    "module": "M3",
+    "name": "准点签到后晚1分钟签退即被强判EXCEPTION(OVERTIME)",
+    "status": "FAIL",
+    "detail": "window=12:07-12:08, checkin=200, checkout_at_end+1m=200, status=EXCEPTION, db_exception=OVERTIME|签退晚于约定结束 1 分钟",
+    "evidence": {
+      "orderId": "O57b8b588cdf44c68b32d",
+      "status": "EXCEPTION",
+      "db_exception": "OVERTIME|签退晚于约定结束 1 分钟"
+    }
+  },
+  {
+    "id": "CE03-ELDER-PAUSED-CONFIRM",
+    "module": "M1/M3",
+    "name": "待确认期停用老人导致工单无法确认死胡同",
+    "status": "FAIL",
+    "detail": "paused_elder_confirm=403/code=10005; admin_confirm=403/code=10003",
+    "evidence": {
+      "orderId": "O57b8b588cdf44c68b32d",
+      "elder_paused": 403,
+      "admin": 403
+    }
+  },
+  {
+    "id": "CE09-CONFIRM-RATING-PROFILE-BILL",
+    "module": "M3/M2/M1",
+    "name": "重复确认/评价防重、劳务档案评分完单不更新及默认关调度无按次结算",
+    "status": "PARTIAL",
+    "detail": "cf1=200, cf2=409/code=13007, rt1=200, rt2=409/code=13008, worker(U-WORKER-01)_profile=4.90|128->4.90|128, m2_once_settlement=0",
+    "evidence": {
+      "orderId": "O57b8b588cdf44c68b32d",
+      "cf1": 200,
+      "cf2": 409,
+      "rt1": 200,
+      "rt2": 409,
+      "w_before": "4.90|128",
+      "w_after": "4.90|128",
+      "m2_settle": 0
+    }
+  }
+]

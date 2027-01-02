@@ -1,6 +1,6 @@
-# 项目状态 · 2026-12-29
+# 项目状态 · 2027-01-01
 
-主干 `main`（提交 `002bbc2`，已同步 `origin/main`）已合入 Phase 1–3 全部前后端实现与修复；当前分支 `contract/align-verify-and-report` 已完成 Phase 4（Harness 检验补强、ADR 评审索引与四成员签认清单、九章课程报告校准及 `report/dist/` 三件套重生）。增强后的 `./harness/run check`（含 OpenAPI 59/59 自动覆盖与真实分支所有权校验）与 `./harness/run verify all`（E1–E7 7/7）全部通过；四模块成员独立验收与 ADR 定稿仍待本人签认（见[成员签认清单](acceptance/member-signoff.md)）。
+主干 `main`（`94e5780`）已完成 T06 全项目独立验收与上线准备度分析（见 [T06 全项目验收报告](evidence/full-acceptance-2027-01-01/README.md)），并已基于该基线派生短期集成修复分支 `fix/integration-phase-a-fixes` 完成 Phase A（课程答辩止血包）代码、前端与 E2E 脚本修复（`HC-002`/`004`/`005`/`006`/`014`/`020`/`022`/`025`）；对应文档治理与独立实验报告补齐位于 `contract/align-phase-a-docs`。修复后 `./harness/run verify all`（E1–E7 7/7）、`HC_BROWSER=1` E1/E6 浏览器联动、`frontend_closure_verify.py`（15/15）与 `roles.py` 均全绿通过（见 [Phase A 复验实测](evidence/phase-a-fixes/README.md)）。四模块成员独立验收与 ADR 定稿仍待本人签认（见[成员签认清单](acceptance/member-signoff.md)）。
 
 | 场景 | 最近结果 | 影响与跟进 |
 |---|---|---|

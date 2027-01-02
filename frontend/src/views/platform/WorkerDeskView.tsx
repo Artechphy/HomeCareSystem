@@ -28,12 +28,11 @@ import {
   timeMinutes,
   workerStatusLabel,
 } from '@/components/portalHelpers';
-import type { ServiceItem, ShellRuntimeContext } from '@/types/domain';
+import type { ServiceItem, SettlementRecord, ShellRuntimeContext } from '@/types/domain';
 import {
   frequencySummary,
   m4Api,
   type ContractView,
-  type PayrollView,
 } from '@/views/agreement/m4Api';
 import {
   CASE_KIND_LABELS,
@@ -68,7 +67,7 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
 
   const [orders, setOrders] = useState<VisitView[]>([]);
   const [contracts, setContracts] = useState<ContractView[]>([]);
-  const [payrolls, setPayrolls] = useState<PayrollView[]>([]);
+  const [settlements, setSettlements] = useState<SettlementRecord[]>([]);
   const [payrollFailed, setPayrollFailed] = useState(false);
   const [loading, setLoading] = useState(isLive);
   const [loadErrors, setLoadErrors] = useState<string[]>([]);
@@ -168,10 +167,10 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
     setLoading(true);
     const errors: string[] = [];
 
-    const [ordersRes, contractsRes, payrollRes] = await Promise.allSettled([
+    const [ordersRes, contractsRes, settlementsRes] = await Promise.allSettled([
       m3Api.listOrders({ pageSize: 100 }),
       m4Api.listContracts({ pageSize: 50 }),
-      m4Api.listSettlements({ pageSize: 50 }),
+      m1Api.fetchUnifiedSettlements({ pageSize: 100 }),
     ]);
 
     if (reqSeqRef.current !== seq || uidRef.current !== ownerUid) return;
@@ -190,13 +189,13 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
       errors.push(`固定合同加载失败：${describeErr(contractsRes.reason)}`);
     }
 
-    if (payrollRes.status === 'fulfilled') {
-      setPayrolls(payrollRes.value.data.items);
+    if (settlementsRes.status === 'fulfilled') {
+      setSettlements(settlementsRes.value.data.items);
       setPayrollFailed(false);
     } else {
-      setPayrolls([]);
+      setSettlements([]);
       setPayrollFailed(true);
-      errors.push(`合同月薪明细加载失败：${describeErr(payrollRes.reason)}`);
+      errors.push(`统一收入账单加载失败：${describeErr(settlementsRes.reason)}`);
     }
 
     setLoadErrors(errors);
@@ -297,16 +296,21 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
       }));
   }, [contracts, currentUser.userId, db.serviceContracts, isLive]);
 
+  const currentMonthPrefix = todayIso.slice(0, 7);
   const incomeSummary = useMemo(() => {
     if (isLive) {
-      if (payrollFailed) return { confirmed: null, pending: null };
-      const confirmed = payrolls
-        .filter((p) => p.bill.status === 'RECORDED' || p.bill.status === 'ADJUSTED')
-        .reduce((sum, p) => sum + Number(p.bill.amount || 0), 0);
-      const pending = payrolls
-        .filter((p) => p.bill.status === 'PENDING')
-        .reduce((sum, p) => sum + Number(p.bill.amount || 0), 0);
-      return { confirmed, pending };
+      if (payrollFailed) return { confirmed: null, pending: null, monthOnly: false };
+      const monthMatched = settlements.filter((s) =>
+        (s.periodLabel || '').startsWith(currentMonthPrefix)
+      );
+      const scope = monthMatched.length > 0 ? monthMatched : settlements;
+      const confirmed = scope
+        .filter((s) => s.status === 'RECORDED' || s.status === 'ADJUSTED')
+        .reduce((sum, s) => sum + Number(s.amount || 0), 0);
+      const pending = scope
+        .filter((s) => s.status === 'PENDING')
+        .reduce((sum, s) => sum + Number(s.amount || 0), 0);
+      return { confirmed, pending, monthOnly: monthMatched.length > 0 };
     }
     const mine = db.settlementRecords.filter((s) => s.workerId === currentUser.userId);
     const confirmed = mine
@@ -315,8 +319,8 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
     const pending = mine
       .filter((s) => s.status === 'PENDING')
       .reduce((sum, s) => sum + s.amount, 0);
-    return { confirmed, pending };
-  }, [currentUser.userId, db.settlementRecords, isLive, payrollFailed, payrolls]);
+    return { confirmed, pending, monthOnly: false };
+  }, [currentMonthPrefix, currentUser.userId, db.settlementRecords, isLive, payrollFailed, settlements]);
 
   const openDetail = async (order: VisitView) => {
     setDetailOrder(order);
@@ -816,7 +820,7 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
 
             {payrollFailed ? (
               <p className="field-hint" style={{ color: 'var(--status-danger)', margin: '0.5rem 0' }}>
-                合同月薪数据查询失败，未以零替代。请刷新重试。
+                双轨收入账单查询失败，未以零替代。请刷新重试。
               </p>
             ) : (
               <>
@@ -837,7 +841,9 @@ export function WorkerDeskView({ ctx }: { ctx: ShellRuntimeContext }) {
 
             {isLive && (
               <p className="field-hint" style={{ margin: '0.55rem 0 0', fontSize: '0.78rem', lineHeight: 1.45 }}>
-                口径说明：当前已接入固定合同月薪（M4）；按次报酬劳务查询接口（M2）待补，未计入此处总额。
+                口径说明：已接入统一双轨只读账单（按次预约 M2 + 固定合同月薪 M4，
+                {incomeSummary.monthOnly ? `当前统计 ${currentMonthPrefix}` : '当前汇总已入账与待核对记录'}
+                ），待核对金额不计入实收。
               </p>
             )}
           </section>
