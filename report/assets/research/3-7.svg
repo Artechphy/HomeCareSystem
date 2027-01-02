@@ -1,1 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="797" font-family="STHeiti, sans-serif"><rect x="13.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="270" y="61.9" fill="white" font-size="35" text-anchor="middle">老人</text><rect x="543.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="61.9" fill="white" font-size="35" text-anchor="middle">劳务人员</text><rect x="1073.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1330" y="61.9" fill="white" font-size="35" text-anchor="middle">平台协调与自动处理</text><rect x="1075.0" y="120.0" width="510" height="74" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1330" y="168.9" fill="#12354a" font-size="35" text-anchor="middle">1  核查来源和履约结果</text><path d="M1330 194 L1330 232" stroke="#326879" stroke-width="4"/><polygon points="1330,232 1337.6708086176673,217.95867900975404 1322.3291913823327,217.95867900975404" fill="#326879"/><rect x="1075.0" y="232.0" width="510" height="74" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1330" y="280.9" fill="#12354a" font-size="35" text-anchor="middle">2  按次核价或汇总合同月份</text><path d="M1330 306 L1330 344" stroke="#326879" stroke-width="4"/><polygon points="1330,344 1337.6708086176673,329.95867900975406 1322.3291913823327,329.95867900975406" fill="#326879"/><rect x="1075.0" y="344.0" width="510" height="74" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1330" y="392.9" fill="#12354a" font-size="35" text-anchor="middle">3  有差异时暂缓并复核</text><path d="M1330 418 L270 456" stroke="#326879" stroke-width="4"/><polygon points="270,456 284.3071217609,463.16283930566516 283.7574923223093,447.8310707555028" fill="#326879"/><rect x="15.0" y="456.0" width="510" height="74" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="270" y="504.9" fill="#12354a" font-size="35" text-anchor="middle">4  按服务来源核对支出</text><path d="M270 530 L800 568" stroke="#326879" stroke-width="4"/><polygon points="800,568 786.5432053073826,559.3446735127586 785.4460566949317,574.6470094232563" fill="#326879"/><rect x="545.0" y="568.0" width="510" height="74" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="616.9" fill="#12354a" font-size="35" text-anchor="middle">5  按同一来源核对收入</text><path d="M800 642 L1330 680" stroke="#326879" stroke-width="4"/><polygon points="1330,680 1316.5432053073826,671.3446735127586 1315.4460566949317,686.6470094232563" fill="#326879"/><rect x="1075.0" y="680.0" width="510" height="74" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1330" y="728.9" fill="#12354a" font-size="35" text-anchor="middle">6  保存处理理由与结果</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+  <marker id="arr-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1040" height="560" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1012" height="34" rx="6" fill="#1E4E79"/>
+<text x="520.0" y="32.1" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">BP-06 异常受理、证据核查与互斥裁决跨职能泳道图</text>
+<rect x="14" y="50" width="240" height="496" fill="#FFFDF5" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="14" y="50" width="240" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="134.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">老人 / 劳务人员</text>
+<rect x="254" y="50" width="380" height="496" fill="#F0F7FF" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="254" y="50" width="380" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="444.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">系统自动处理（M3/M2）</text>
+<rect x="634" y="50" width="392" height="496" fill="#F8FAFC" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="634" y="50" width="392" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="830.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">平台管理员</text>
+<circle cx="134" cy="106" r="11" fill="#1E4E79"/>
+<text x="134" y="131" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">当事人报告</text>
+<rect x="36.5" y="148.0" width="195" height="48" rx="7" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="134.0" y="167.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">提交漏项异议、无法核码或</text>
+<text x="134.0" y="185.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">其他履约异常事实说明</text>
+<circle cx="444" cy="106" r="11" fill="#1E4E79"/>
+<text x="444" y="131" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">系统触发</text>
+<rect x="326.5" y="148.0" width="235" height="48" rx="7" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="444.0" y="167.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">超宽限签退(OVERTIME)或</text>
+<text x="444.0" y="185.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">窗尾未签到扫描(ABSENT)自动触发</text>
+<rect x="299.0" y="235.0" width="290" height="46" rx="7" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="444.0" y="253.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">校验同单无未决异常(uk_m3_open_case)，</text>
+<text x="444.0" y="271.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">建异常单，工单置 EXCEPTION 禁普通打卡</text>
+<rect x="690.0" y="234.0" width="280" height="48" rx="7" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="830.0" y="253.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">调阅原始签到/签退时刻、服务说明</text>
+<text x="830.0" y="271.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">与不可变迁移审计日志，填写裁决理由</text>
+<polygon points="830,321 926,355 830,389 734,355" fill="#FFF8E6" stroke="#B7791F" stroke-width="1.6"/>
+<text x="830" y="351.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">具备完整签到/签退</text>
+<text x="830" y="366.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">且裁决恢复确认?</text>
+<rect x="299.0" y="330.0" width="290" height="50" rx="7" fill="#E6FFFA" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="444.0" y="341.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1E4D38">【分支A：TO_CONFIRM 恢复待确认】</text>
+<text x="444.0" y="359.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1E4D38">保留原实绩，工单退回 PENDING_CONFIRM</text>
+<text x="444.0" y="377.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1E4D38">（管理员严禁补造记录或代老人确认）</text>
+<rect x="36.5" y="332.0" width="195" height="46" rx="7" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="134.0" y="350.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">老人重新核对凭证并独立</text>
+<text x="134.0" y="368.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">执行完工确认（回 BP-05）</text>
+<circle cx="134" cy="452" r="12" fill="#ffffff" stroke="#1E4E79" stroke-width="2"/><circle cx="134" cy="452" r="7" fill="#1E4E79"/>
+<text x="134" y="478" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">回确认闭环</text>
+<rect x="690.0" y="440.0" width="280" height="52" rx="7" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.5"/>
+<text x="830.0" y="452.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">【分支B：TERMINATE 终止工单】</text>
+<text x="830.0" y="470.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">工单置 TERMINATED，保留已有事实</text>
+<text x="830.0" y="488.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">同事务调用 M2.release 释放双方时间锁</text>
+<circle cx="444" cy="466" r="12" fill="#ffffff" stroke="#1E4E79" stroke-width="2"/><circle cx="444" cy="466" r="7" fill="#1E4E79"/>
+<text x="444" y="492" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">终止待核账</text>
+<path d="M 134.0,117.0 L 134.0,148.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 444.0,117.0 L 444.0,148.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 134.0,196.0 L 134.0,258.0 L 299.0,258.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 444.0,196.0 L 444.0,235.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 589.0,258.0 L 690.0,258.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="610.8" y="237.7" width="50.5" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="636.0" y="248.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">异常待办</text>
+<path d="M 830.0,282.0 L 830.0,321.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 734.0,355.0 L 589.0,355.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="621.6" y="333.6" width="80.8" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="662.0" y="344.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">是（凭证齐全）</text>
+<path d="M 299.0,355.0 L 231.5,355.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="239.8" y="333.6" width="50.5" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="265.0" y="344.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">交还老人</text>
+<path d="M 134.0,378.0 L 134.0,440.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 830.0,389.0 L 830.0,440.0" fill="none" stroke="#B83B3B" stroke-width="1.6" marker-end="url(#arr-red)"/>
+<rect x="845.5" y="404.6" width="101.1" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="896.0" y="415.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">否（缺凭证或终止）</text>
+<path d="M 690.0,466.0 L 456.0,466.0" fill="none" stroke="#B83B3B" stroke-width="1.6" marker-end="url(#arr-red)"/>
+<rect x="504.2" y="445.6" width="141.6" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="575.0" y="456.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">转入 BP-07 人工复核</text>
+</svg>

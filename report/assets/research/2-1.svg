@@ -1,1 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="685" font-family="STHeiti, sans-serif"><rect x="9.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="247" y="63.9" fill="white" font-size="35" text-anchor="middle">起因</text><rect x="562.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="63.9" fill="white" font-size="35" text-anchor="middle">中间环节</text><rect x="1115.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1353" y="63.9" fill="white" font-size="35" text-anchor="middle">可能后果</text><rect x="9.5" y="117.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">笼统描述家务</text><rect x="562.5" y="117.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">双方估计工时不同</text><rect x="1115.5" y="117.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">报价或范围发生争议</text><path d="M485 160 L562 160" stroke="#326879" stroke-width="4"/><polygon points="562,160 547.9586790097541,152.32919138233274 547.9586790097541,167.67080861766726" fill="#326879"/><path d="M1038 160 L1115 160" stroke="#326879" stroke-width="4"/><polygon points="1115,160 1100.958679009754,152.32919138233274 1100.958679009754,167.67080861766726" fill="#326879"/><rect x="9.5" y="230.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">两套日历分别承诺</text><rect x="562.5" y="230.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">同一时段被反复安排</text><rect x="1115.5" y="230.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">一方可能等不到人</text><path d="M485 273 L562 273" stroke="#326879" stroke-width="4"/><polygon points="562,273 547.9586790097541,265.32919138233274 547.9586790097541,280.67080861766726" fill="#326879"/><path d="M1038 273 L1115 273" stroke="#326879" stroke-width="4"/><polygon points="1115,273 1100.958679009754,265.32919138233274 1100.958679009754,280.67080861766726" fill="#326879"/><rect x="9.5" y="343.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">用新约覆盖旧约</text><rect x="562.5" y="343.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">无法还原某日适用条款</text><rect x="1115.5" y="343.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">请假后又被安排</text><path d="M485 386 L562 386" stroke="#326879" stroke-width="4"/><polygon points="562,386 547.9586790097541,378.32919138233274 547.9586790097541,393.67080861766726" fill="#326879"/><path d="M1038 386 L1115 386" stroke="#326879" stroke-width="4"/><polygon points="1115,386 1100.958679009754,378.32919138233274 1100.958679009754,393.67080861766726" fill="#326879"/><rect x="9.5" y="456.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">仅登记计划结束时间</text><rect x="562.5" y="456.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">无法判断实际离场与漏项</text><rect x="1115.5" y="456.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">争议缺少核查依据</text><path d="M485 499 L562 499" stroke="#326879" stroke-width="4"/><polygon points="562,499 547.9586790097541,491.32919138233274 547.9586790097541,506.67080861766726" fill="#326879"/><path d="M1038 499 L1115 499" stroke="#326879" stroke-width="4"/><polygon points="1115,499 1100.958679009754,491.32919138233274 1100.958679009754,506.67080861766726" fill="#326879"/><rect x="9.5" y="569.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">只按姓名和月份汇总</text><rect x="562.5" y="569.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">一次上门无法区分来源</text><rect x="1115.5" y="569.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">多记或漏记难以发现</text><path d="M485 612 L562 612" stroke="#326879" stroke-width="4"/><polygon points="562,612 547.9586790097541,604.3291913823327 547.9586790097541,619.6708086176673" fill="#326879"/><path d="M1038 612 L1115 612" stroke="#326879" stroke-width="4"/><polygon points="1115,612 1100.958679009754,604.3291913823327 1100.958679009754,619.6708086176673" fill="#326879"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+  <marker id="arr-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1120" height="560" fill="#ffffff"/>
+
+<rect x="20" y="18" width="300" height="36" rx="6" fill="#1E4E79"/>
+<text x="170.0" y="40.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff">根本原因（业务与信息管理根因）</text>
+<rect x="395" y="18" width="320" height="36" rx="6" fill="#2B6CB0"/>
+<text x="555.0" y="40.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff">中间机制失效（直接问题表现）</text>
+<rect x="790" y="18" width="310" height="36" rx="6" fill="#9B2C2C"/>
+<text x="945.0" y="40.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff">业务后果与三方影响</text>
+<rect x="20" y="62" width="300" height="478" rx="8" fill="#F7FAFC" stroke="#CBD5E0" stroke-dasharray="4,4"/>
+<rect x="395" y="62" width="320" height="478" rx="8" fill="#F0F7FF" stroke="#BEE3F8" stroke-dasharray="4,4"/>
+<rect x="790" y="62" width="310" height="478" rx="8" fill="#FFF5F5" stroke="#FED7D7" stroke-dasharray="4,4"/>
+<rect x="40" y="80" width="260" height="58" rx="8" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="170.0" y="104.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">R1 居家家务口语化描述，</text>
+<text x="170.0" y="122.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">缺乏统一目录、工时与单价基准</text>
+<rect x="40" y="156" width="260" height="58" rx="8" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="170.0" y="180.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">R2 劳务技能与当日空闲混同，</text>
+<text x="170.0" y="198.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">临时与长期日程分头维护</text>
+<rect x="40" y="232" width="260" height="58" rx="8" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="170.0" y="256.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">R3 长期条款变更覆盖旧约，</text>
+<text x="170.0" y="274.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">未隔离历史事实与未来安排</text>
+<rect x="40" y="308" width="260" height="58" rx="8" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="170.0" y="332.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">R4 线下上门缺低门槛到场核验</text>
+<text x="170.0" y="350.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">与实际时长、质量验收留痕</text>
+<rect x="40" y="384" width="260" height="58" rx="8" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="170.0" y="408.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">R5 费用仅按人名/月份粗算，</text>
+<text x="170.0" y="426.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">未按单次与周期来源分别立账</text>
+<rect x="40" y="460" width="260" height="58" rx="8" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="170.0" y="484.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">R6 交互复杂、权限颗粒粗，</text>
+<text x="170.0" y="502.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">缺乏适老引导与最小资料授权</text>
+<rect x="415" y="86" width="280" height="62" rx="8" fill="#EBF8FF" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="555.0" y="112.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">M1 工作量超出可用窗口、</text>
+<text x="555.0" y="130.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">报价口径分歧与操作挫败</text>
+<rect x="415" y="178" width="280" height="62" rx="8" fill="#EBF8FF" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="555.0" y="204.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">M2 同一人同一时段重复承诺，</text>
+<text x="555.0" y="222.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">选人标准不透明或无法覆盖整窗</text>
+<rect x="415" y="270" width="280" height="62" rx="8" fill="#EBF8FF" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="555.0" y="296.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">M3 改约/请假/退单相互冲撞，</text>
+<text x="555.0" y="314.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">历史约定与在途任务难以追溯</text>
+<rect x="415" y="362" width="280" height="62" rx="8" fill="#EBF8FF" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="555.0" y="388.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">M4 迟到、缺勤或漏做项目时，</text>
+<text x="555.0" y="406.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">到场事实与质量责任各执一词</text>
+<rect x="415" y="454" width="280" height="62" rx="8" fill="#EBF8FF" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="555.0" y="480.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">M5 按次与月薪错算、重复入账，</text>
+<text x="555.0" y="498.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#1B2A38">争议未决即武断扣薪或漏记</text>
+<rect x="810" y="96" width="270" height="68" rx="8" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.5"/>
+<text x="945.0" y="125.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#742A2A">E1 老人自主选择权受损，</text>
+<text x="945.0" y="143.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#742A2A">使用门槛高且隐私存在泄露风险</text>
+<rect x="810" y="206" width="270" height="68" rx="8" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.5"/>
+<text x="945.0" y="235.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#742A2A">E2 爽约与反复人工重派，</text>
+<text x="945.0" y="253.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#742A2A">服务安排可靠性与劳务收入不稳</text>
+<rect x="810" y="316" width="270" height="68" rx="8" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.5"/>
+<text x="945.0" y="345.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#742A2A">E3 履约争议缺乏客观证据，</text>
+<text x="945.0" y="363.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#742A2A">平台难以公正裁决与恢复秩序</text>
+<rect x="810" y="426" width="270" height="68" rx="8" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.5"/>
+<text x="945.0" y="455.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#742A2A">E4 三方对账困难且信任流失，</text>
+<text x="945.0" y="473.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="normal" fill="#742A2A">人工协调与复核成本持续攀升</text>
+<path d="M 300,109.0 C 342,109.0 373,117.0 415,117.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,489.0 C 342,489.0 373,117.0 415,117.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,109.0 C 342,109.0 373,393.0 415,393.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,185.0 C 342,185.0 373,209.0 415,209.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,185.0 C 342,185.0 373,301.0 415,301.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,261.0 C 342,261.0 373,301.0 415,301.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,261.0 C 342,261.0 373,485.0 415,485.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,337.0 C 342,337.0 373,393.0 415,393.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,337.0 C 342,337.0 373,485.0 415,485.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,413.0 C 342,413.0 373,485.0 415,485.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 300,489.0 C 342,489.0 373,393.0 415,393.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr)"/>
+<path d="M 695,117.0 C 737,117.0 768,130.0 810,130.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,117.0 C 737,117.0 768,460.0 810,460.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,209.0 C 737,209.0 768,240.0 810,240.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,209.0 C 737,209.0 768,130.0 810,130.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,301.0 C 737,301.0 768,240.0 810,240.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,301.0 C 737,301.0 768,350.0 810,350.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,393.0 C 737,393.0 768,350.0 810,350.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,393.0 C 737,393.0 768,460.0 810,460.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,485.0 C 737,485.0 768,460.0 810,460.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+<path d="M 695,485.0 C 737,485.0 768,240.0 810,240.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-opacity="0.82" marker-end="url(#arr-red)"/>
+</svg>

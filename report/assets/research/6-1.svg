@@ -1,1 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="685" font-family="STHeiti, sans-serif"><rect x="9.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="247" y="63.9" fill="white" font-size="35" text-anchor="middle">来源及输入</text><rect x="562.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="63.9" fill="white" font-size="35" text-anchor="middle">系统</text><rect x="1115.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1353" y="63.9" fill="white" font-size="35" text-anchor="middle">输出及去向</text><rect x="9.5" y="117.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">老人  I1</text><rect x="562.5" y="117.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">0  居家养老服务系统</text><rect x="1115.5" y="117.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">O1  老人</text><path d="M485 160 L562 160" stroke="#326879" stroke-width="4"/><polygon points="562,160 547.9586790097541,152.32919138233274 547.9586790097541,167.67080861766726" fill="#326879"/><path d="M1038 160 L1115 160" stroke="#326879" stroke-width="4"/><polygon points="1115,160 1100.958679009754,152.32919138233274 1100.958679009754,167.67080861766726" fill="#326879"/><rect x="9.5" y="230.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">劳务  I2</text><rect x="562.5" y="230.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">0  居家养老服务系统</text><rect x="1115.5" y="230.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">O2  劳务</text><path d="M485 273 L562 273" stroke="#326879" stroke-width="4"/><polygon points="562,273 547.9586790097541,265.32919138233274 547.9586790097541,280.67080861766726" fill="#326879"/><path d="M1038 273 L1115 273" stroke="#326879" stroke-width="4"/><polygon points="1115,273 1100.958679009754,265.32919138233274 1100.958679009754,280.67080861766726" fill="#326879"/><rect x="9.5" y="343.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">管理员  I3</text><rect x="562.5" y="343.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">0  居家养老服务系统</text><rect x="1115.5" y="343.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">O3  管理员</text><path d="M485 386 L562 386" stroke="#326879" stroke-width="4"/><polygon points="562,386 547.9586790097541,378.32919138233274 547.9586790097541,393.67080861766726" fill="#326879"/><path d="M1038 386 L1115 386" stroke="#326879" stroke-width="4"/><polygon points="1115,386 1100.958679009754,378.32919138233274 1100.958679009754,393.67080861766726" fill="#326879"/><rect x="9.5" y="456.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">双方  I4</text><rect x="562.5" y="456.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">0  居家养老服务系统</text><rect x="1115.5" y="456.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">O4  双方</text><path d="M485 499 L562 499" stroke="#326879" stroke-width="4"/><polygon points="562,499 547.9586790097541,491.32919138233274 547.9586790097541,506.67080861766726" fill="#326879"/><path d="M1038 499 L1115 499" stroke="#326879" stroke-width="4"/><polygon points="1115,499 1100.958679009754,491.32919138233274 1100.958679009754,506.67080861766726" fill="#326879"/><rect x="9.5" y="569.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">三方  I5</text><rect x="562.5" y="569.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">0  居家养老服务系统</text><rect x="1115.5" y="569.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">O5  三方</text><path d="M485 612 L562 612" stroke="#326879" stroke-width="4"/><polygon points="562,612 547.9586790097541,604.3291913823327 547.9586790097541,619.6708086176673" fill="#326879"/><path d="M1038 612 L1115 612" stroke="#326879" stroke-width="4"/><polygon points="1115,612 1100.958679009754,604.3291913823327 1100.958679009754,619.6708086176673" fill="#326879"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B7791F"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B46C1"/>
+  </marker>
+</defs>
+<rect width="1040" height="440" fill="#ffffff"/>
+
+<rect x="390" y="120" width="260" height="170" rx="10" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.7"/>
+<line x1="390" y1="140" x2="650" y2="140" stroke="#1E4E79" stroke-width="1.3"/>
+<text x="520.0" y="134.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1E4E79">0</text>
+<text x="520.0" y="196.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">居家养老服务管理系统</text>
+<text x="520.0" y="211.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">（顶层上下文处理）</text>
+<text x="520.0" y="226.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">支持双轨预约/合同、统一履约</text>
+<text x="520.0" y="241.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">与分轨费用核算</text>
+<rect x="39" y="158" width="118" height="92" fill="#CBD5E0"/>
+<rect x="36" y="155" width="118" height="92" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.8"/>
+<text x="95.0" y="205.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#1E4E79">老人</text>
+<rect x="889" y="158" width="118" height="92" fill="#CBD5E0"/>
+<rect x="886" y="155" width="118" height="92" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.8"/>
+<text x="945.0" y="205.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#2E7D5B">劳务人员</text>
+<rect x="443" y="348" width="160" height="68" fill="#CBD5E0"/>
+<rect x="440" y="345" width="160" height="68" fill="#FFFFFF" stroke="#8B5A2B" stroke-width="1.8"/>
+<text x="520.0" y="383.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#8B5A2B">平台管理员</text>
+<path d="M 154.0,178.0 L 390.0,178.0" fill="none" stroke="#1E4E79" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="138.2" y="155.2" width="267.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="272.0" y="165.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#1E4E79" font-weight="600">I1：登录/档案、预约、合同表决、出码、确认/评价/异议</text>
+<path d="M 390.0,226.0 L 154.0,226.0" fill="none" stroke="#2B6CB0" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="147.4" y="233.2" width="249.2" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="272.0" y="243.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2B6CB0" font-weight="600">O1：目录与报价、匹配/合同日程、履约与双轨费用明细</text>
+<path d="M 886.0,178.0 L 650.0,178.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="638.8" y="155.2" width="258.4" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="768.0" y="165.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2E7D5B" font-weight="600">I2：登录/档案、技能、空档、退单、合同表决、核码签退</text>
+<path d="M 650.0,226.0 L 886.0,226.0" fill="none" stroke="#2B6CB0" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="643.4" y="233.2" width="249.2" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="768.0" y="243.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2B6CB0" font-weight="600">O2：任务日程、当日受限上门资料、裁决与双轨收入明细</text>
+<path d="M 485.0,345.0 L 485.0,290.0" fill="none" stroke="#8B5A2B" stroke-width="1.45" marker-end="url(#arr-amber)"/>
+<rect x="217.4" y="313.2" width="249.2" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="342.0" y="323.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#8B5A2B" font-weight="600">I3：登录、目录/账号管控、裁决理由、复核金额与理由</text>
+<path d="M 555.0,290.0 L 555.0,345.0" fill="none" stroke="#2B6CB0" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="591.8" y="313.2" width="212.4" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="698.0" y="323.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2B6CB0" font-weight="600">O3：运营核对视图、异常待办与裁决、复核结果</text>
+<text x="520" y="41.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="normal" fill="#4A5568">遵循实验六 0 层 DFD 规范：仅含唯一处理 0 与 3 类真实外部代理，不含数据存储与外部代理间连线；</text>
+<text x="520" y="59.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="normal" fill="#4A5568">内部时钟与状态事件触发在系统内部处理，不穿越外部边界。</text>
+</svg>

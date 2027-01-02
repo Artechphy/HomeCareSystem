@@ -1,1 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="459" font-family="STHeiti, sans-serif"><rect x="9.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="247" y="63.9" fill="white" font-size="35" text-anchor="middle">外部参与者输入</text><rect x="562.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="63.9" fill="white" font-size="35" text-anchor="middle">同一系统边界</text><rect x="1115.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1353" y="63.9" fill="white" font-size="35" text-anchor="middle">对应参与者输出</text><rect x="9.5" y="117.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">老人提交需求、确认与异议</text><rect x="562.5" y="117.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">居家养老服务系统</text><rect x="1115.5" y="117.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">向老人返回报价、日程和费用</text><path d="M485 160 L562 160" stroke="#326879" stroke-width="4"/><polygon points="562,160 547.9586790097541,152.32919138233274 547.9586790097541,167.67080861766726" fill="#326879"/><path d="M1038 160 L1115 160" stroke="#326879" stroke-width="4"/><polygon points="1115,160 1100.958679009754,152.32919138233274 1100.958679009754,167.67080861766726" fill="#326879"/><rect x="9.5" y="230.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">劳务申报技能、空档和实绩</text><rect x="562.5" y="230.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">居家养老服务系统</text><rect x="1115.5" y="230.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">向劳务返回任务与收入</text><path d="M485 273 L562 273" stroke="#326879" stroke-width="4"/><polygon points="562,273 547.9586790097541,265.32919138233274 547.9586790097541,280.67080861766726" fill="#326879"/><path d="M1038 273 L1115 273" stroke="#326879" stroke-width="4"/><polygon points="1115,273 1100.958679009754,265.32919138233274 1100.958679009754,280.67080861766726" fill="#326879"/><rect x="9.5" y="343.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">管理员提交目录与复核决定</text><rect x="562.5" y="343.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">居家养老服务系统</text><rect x="1115.5" y="343.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">向管理员返回待办和处理结果</text><path d="M485 386 L562 386" stroke="#326879" stroke-width="4"/><polygon points="562,386 547.9586790097541,378.32919138233274 547.9586790097541,393.67080861766726" fill="#326879"/><path d="M1038 386 L1115 386" stroke="#326879" stroke-width="4"/><polygon points="1115,386 1100.958679009754,378.32919138233274 1100.958679009754,393.67080861766726" fill="#326879"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+  <marker id="arr-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1040" height="520" fill="#ffffff"/>
+
+<rect x="350" y="125" width="340" height="210" rx="18" fill="#EBF4FA" stroke="#1E4E79" stroke-width="2.6"/>
+<rect x="350" y="125" width="340" height="46" rx="16" fill="#1E4E79"/>
+<rect x="350" y="155" width="340" height="16" fill="#1E4E79"/>
+<text x="520.0" y="153.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#ffffff">居家养老服务管理系统（单一系统边界）</text>
+<text x="520.0" y="213.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">系统内部自动处理与规则校验：</text>
+<text x="520.0" y="234.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">• 组合时长与报价核验 / 候选硬过滤与评分</text>
+<text x="520.0" y="255.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">• 双方共享时间排他锁 / 合同全期原子排程</text>
+<text x="520.0" y="276.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">• 统一工单状态机 / 6位服务码核验</text>
+<text x="520.0" y="297.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">• 按次与自然月分轨核算 / 权限隔离守卫</text>
+<rect x="28" y="175" width="140" height="110" rx="8" fill="#FFFFFF" stroke="#1E4E79" stroke-width="2.0"/>
+<text x="98.0" y="216.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1B2A38">外部参与者</text>
+<text x="98.0" y="234.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1B2A38">老人</text>
+<text x="98.0" y="252.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1B2A38">（ELDER）</text>
+<rect x="872" y="175" width="140" height="110" rx="8" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="2.0"/>
+<text x="942.0" y="216.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1E4D38">外部参与者</text>
+<text x="942.0" y="234.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1E4D38">劳务人员</text>
+<text x="942.0" y="252.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#1E4D38">（WORKER）</text>
+<rect x="410" y="415" width="220" height="82" rx="8" fill="#FFFFFF" stroke="#8B5A2B" stroke-width="2.0"/>
+<text x="520.0" y="451.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5C3A1B">外部参与者</text>
+<text x="520.0" y="469.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#5C3A1B">平台管理员（ADMIN）</text>
+<path d="M 168.0,204.0 L 350.0,204.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="181.6" y="181.1" width="154.9" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="259.0" y="191.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" fill="#1E4E79" font-weight="600">服务需求、窗口确认、表决与异议</text>
+<path d="M 350.0,258.0 L 168.0,258.0" fill="none" stroke="#2B6CB0" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="186.4" y="265.1" width="145.2" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="259.0" y="275.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" fill="#2B6CB0" font-weight="600">目录报价、日程与双轨费用明细</text>
+<path d="M 872.0,204.0 L 690.0,204.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="703.5" y="181.1" width="154.9" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="781.0" y="191.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" fill="#2E7D5B" font-weight="600">技能空档、退单、表决与核码签退</text>
+<path d="M 690.0,258.0 L 872.0,258.0" fill="none" stroke="#2B6CB0" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="708.4" y="265.1" width="145.2" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="781.0" y="275.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" fill="#2B6CB0" font-weight="600">任务排班、受限资料与双轨收入</text>
+<path d="M 485.0,415.0 L 485.0,335.0" fill="none" stroke="#8B5A2B" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="289.0" y="370.6" width="182.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="380.0" y="381.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#8B5A2B" font-weight="600">目录/账号管控、异常裁决、费用复核</text>
+<path d="M 555.0,335.0 L 555.0,415.0" fill="none" stroke="#2B6CB0" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="571.0" y="370.6" width="182.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="662.0" y="381.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2B6CB0" font-weight="600">运营概览、异常待办、复核与审计记录</text>
+<text x="520" y="37.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#4A5568">注：自动派单、排他锁校验、异常超时判定与定时核算属于系统内部处理，不作为外部参与者；</text>
+<text x="520" y="55.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#4A5568">平台管理员作为人工运营治理角色位于系统边界之外。</text>
+</svg>

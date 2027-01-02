@@ -1,1 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" font-family="STHeiti, sans-serif"><rect x="75.0" y="15.0" width="1450" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="66.9" fill="white" font-size="35" text-anchor="middle">0  居家养老服务系统</text><rect x="75.0" y="585.0" width="1450" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="636.9" fill="white" font-size="35" text-anchor="middle">0  居家养老服务系统（续）</text><path d="M270 96 L270 151" stroke="#326879" stroke-width="4"/><polygon points="270,151 277.67080861766726,136.95867900975404 262.32919138233274,136.95867900975404" fill="#326879"/><rect x="15.0" y="152.5" width="510" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="270" y="201.9" fill="white" font-size="35" text-anchor="middle">1.0 维护参与者与服务信息</text><rect x="24.0" y="237.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="270" y="279.9" fill="#12354a" font-size="35" text-anchor="middle">1.1 认证及维护资料</text><rect x="24.0" y="305.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="270" y="347.9" fill="#12354a" font-size="35" text-anchor="middle">1.2 更新技能</text><rect x="24.0" y="373.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="270" y="415.9" fill="#12354a" font-size="35" text-anchor="middle">1.3 查询或维护基础信息</text><path d="M800 96 L800 151" stroke="#326879" stroke-width="4"/><polygon points="800,151 807.6708086176673,136.95867900975404 792.3291913823327,136.95867900975404" fill="#326879"/><rect x="545.0" y="152.5" width="510" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="201.9" fill="white" font-size="35" text-anchor="middle">2.0 管理服务需求与时间安排</text><rect x="554.0" y="237.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="279.9" fill="#12354a" font-size="35" text-anchor="middle">2.1 核对空档</text><rect x="554.0" y="305.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="347.9" fill="#12354a" font-size="35" text-anchor="middle">2.2 试算报价</text><rect x="554.0" y="373.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="415.9" fill="#12354a" font-size="35" text-anchor="middle">2.3 筛选并安排</text><rect x="554.0" y="441.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="483.9" fill="#12354a" font-size="35" text-anchor="middle">2.4 释放并重派</text><rect x="554.0" y="509.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="551.9" fill="#12354a" font-size="35" text-anchor="middle">2.5 取消预约</text><path d="M1330 96 L1330 151" stroke="#326879" stroke-width="4"/><polygon points="1330,151 1337.6708086176673,136.95867900975404 1322.3291913823327,136.95867900975404" fill="#326879"/><rect x="1075.0" y="152.5" width="510" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1330" y="201.9" fill="white" font-size="35" text-anchor="middle">3.0 管理长期服务关系</text><rect x="1084.0" y="237.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1330" y="279.9" fill="#12354a" font-size="35" text-anchor="middle">3.1 登记条款或查日程</text><rect x="1084.0" y="305.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1330" y="347.9" fill="#12354a" font-size="35" text-anchor="middle">3.2 核对全期</text><rect x="1084.0" y="373.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1330" y="415.9" fill="#12354a" font-size="35" text-anchor="middle">3.3 替换未来安排</text><rect x="1084.0" y="441.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1330" y="483.9" fill="#12354a" font-size="35" text-anchor="middle">3.4 核对期限</text><path d="M270 666 L270 721" stroke="#326879" stroke-width="4"/><polygon points="270,721 277.67080861766726,706.9586790097541 262.32919138233274,706.9586790097541" fill="#326879"/><rect x="15.0" y="722.5" width="510" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="270" y="771.9" fill="white" font-size="35" text-anchor="middle">4.0 管理上门履约</text><rect x="24.0" y="807.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="270" y="849.9" fill="#12354a" font-size="35" text-anchor="middle">4.1 核对授权</text><rect x="24.0" y="875.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="270" y="917.9" fill="#12354a" font-size="35" text-anchor="middle">4.2 核验当次任务</text><rect x="24.0" y="943.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="270" y="985.9" fill="#12354a" font-size="35" text-anchor="middle">4.3 记录实际时间</text><rect x="24.0" y="1011.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="270" y="1053.9" fill="#12354a" font-size="35" text-anchor="middle">4.4 保存确认或评价</text><path d="M800 666 L800 721" stroke="#326879" stroke-width="4"/><polygon points="800,721 807.6708086176673,706.9586790097541 792.3291913823327,706.9586790097541" fill="#326879"/><rect x="545.0" y="722.5" width="510" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="771.9" fill="white" font-size="35" text-anchor="middle">5.0 处理异常与争议</text><rect x="554.0" y="807.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="849.9" fill="#12354a" font-size="35" text-anchor="middle">5.1 登记异常</text><rect x="554.0" y="875.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="917.9" fill="#12354a" font-size="35" text-anchor="middle">5.2 登记超时</text><rect x="554.0" y="943.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="985.9" fill="#12354a" font-size="35" text-anchor="middle">5.3 恢复确认或终止</text><path d="M1330 666 L1330 721" stroke="#326879" stroke-width="4"/><polygon points="1330,721 1337.6708086176673,706.9586790097541 1322.3291913823327,706.9586790097541" fill="#326879"/><rect x="1075.0" y="722.5" width="510" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1330" y="771.9" fill="white" font-size="35" text-anchor="middle">6.0 核算服务费用</text><rect x="1084.0" y="807.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1330" y="849.9" fill="#12354a" font-size="35" text-anchor="middle">6.1 核对按次来源</text><rect x="1084.0" y="875.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1330" y="917.9" fill="#12354a" font-size="35" text-anchor="middle">6.2 核查月内差异</text><rect x="1084.0" y="943.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1330" y="985.9" fill="#12354a" font-size="35" text-anchor="middle">6.3 复核差异</text><rect x="1084.0" y="1011.0" width="492" height="62" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1330" y="1053.9" fill="#12354a" font-size="35" text-anchor="middle">6.4 按来源汇总</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B7791F"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B46C1"/>
+  </marker>
+</defs>
+<rect width="1180" height="520" fill="#ffffff"/>
+
+<rect x="440" y="18" width="300" height="40" rx="8" fill="#1E4E79"/>
+<text x="590" y="43.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#ffffff">0 居家养老服务管理系统</text>
+<line x1="590" y1="58" x2="590" y2="82" stroke="#1E4E79" stroke-width="2"/>
+<line x1="104" y1="82" x2="1074" y2="82" stroke="#1E4E79" stroke-width="2"/>
+<line x1="104" y1="82" x2="104" y2="104" stroke="#1E4E79" stroke-width="1.8"/>
+<rect x="20" y="104" width="168" height="46" rx="7" fill="#1E4E79"/>
+<text x="104" y="123.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1.0 维护参与者</text>
+<text x="104" y="139.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">与服务信息</text>
+<line x1="26" y1="150" x2="26" y2="300" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="26" y1="184" x2="38" y2="184" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="38" y="165" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#1E4E79" stroke-width="1.3"/>
+<text x="115" y="187.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">1.1 认证与维护资料</text>
+<line x1="26" y1="242" x2="38" y2="242" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="38" y="223" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#1E4E79" stroke-width="1.3"/>
+<text x="115" y="245.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">1.2 维护劳务技能</text>
+<line x1="26" y1="300" x2="38" y2="300" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="38" y="281" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#1E4E79" stroke-width="1.3"/>
+<text x="115" y="303.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">1.3 管控目录/账号与运营查询</text>
+<line x1="298" y1="82" x2="298" y2="104" stroke="#2B6CB0" stroke-width="1.8"/>
+<rect x="214" y="104" width="168" height="46" rx="7" fill="#2B6CB0"/>
+<text x="298" y="123.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2.0 管理服务需求</text>
+<text x="298" y="139.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">与时间安排</text>
+<line x1="220" y1="150" x2="220" y2="416" stroke="#2B6CB0" stroke-width="1.5"/>
+<line x1="220" y1="184" x2="232" y2="184" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="232" y="165" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="309" y="187.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">2.1 发布/撤回可用时段</text>
+<line x1="220" y1="242" x2="232" y2="242" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="232" y="223" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="309" y="245.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">2.2 浏览目录与试算报价</text>
+<line x1="220" y1="300" x2="232" y2="300" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="232" y="281" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="309" y="303.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">2.3 提交预约/重试与派单</text>
+<line x1="220" y1="358" x2="232" y2="358" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="232" y="339" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="309" y="361.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">2.4 开工前退单与重派</text>
+<line x1="220" y1="416" x2="232" y2="416" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="232" y="397" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#2B6CB0" stroke-width="1.3"/>
+<text x="309" y="419.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">2.5 老人取消临时预约</text>
+<line x1="492" y1="82" x2="492" y2="104" stroke="#2E7D5B" stroke-width="1.8"/>
+<rect x="408" y="104" width="168" height="46" rx="7" fill="#2E7D5B"/>
+<text x="492" y="123.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3.0 管理长期</text>
+<text x="492" y="139.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">服务关系</text>
+<line x1="414" y1="150" x2="414" y2="416" stroke="#2E7D5B" stroke-width="1.5"/>
+<line x1="414" y1="184" x2="426" y2="184" stroke="#2E7D5B" stroke-width="1.5"/>
+<rect x="426" y="165" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="503" y="187.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">3.1 提议合同与查阅日程</text>
+<line x1="414" y1="242" x2="426" y2="242" stroke="#2E7D5B" stroke-width="1.5"/>
+<rect x="426" y="223" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="503" y="245.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">3.2 双方确认与全期排程</text>
+<line x1="414" y1="300" x2="426" y2="300" stroke="#2E7D5B" stroke-width="1.5"/>
+<rect x="426" y="281" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="503" y="303.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">3.3 协商请假/改约/暂停/解除</text>
+<line x1="414" y1="358" x2="426" y2="358" stroke="#2E7D5B" stroke-width="1.5"/>
+<rect x="426" y="339" width="154" height="38" rx="6" fill="#FFFBEB" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="503" y="361.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">3.4 扫描到期合同 [时]</text>
+<line x1="414" y1="416" x2="426" y2="416" stroke="#2E7D5B" stroke-width="1.5"/>
+<rect x="426" y="397" width="154" height="38" rx="6" fill="#FFFBEB" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="503" y="419.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">3.5 落地到期周期变动 [时]</text>
+<line x1="686" y1="82" x2="686" y2="104" stroke="#B7791F" stroke-width="1.8"/>
+<rect x="602" y="104" width="168" height="46" rx="7" fill="#B7791F"/>
+<text x="686" y="123.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4.0 管理上门</text>
+<text x="686" y="139.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">履约过程</text>
+<line x1="608" y1="150" x2="608" y2="358" stroke="#B7791F" stroke-width="1.5"/>
+<line x1="608" y1="184" x2="620" y2="184" stroke="#B7791F" stroke-width="1.5"/>
+<rect x="620" y="165" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#B7791F" stroke-width="1.3"/>
+<text x="697" y="187.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">4.1 查询任务与受限资料</text>
+<line x1="608" y1="242" x2="620" y2="242" stroke="#B7791F" stroke-width="1.5"/>
+<rect x="620" y="223" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#B7791F" stroke-width="1.3"/>
+<text x="697" y="245.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">4.2 签发与核验服务码</text>
+<line x1="608" y1="300" x2="620" y2="300" stroke="#B7791F" stroke-width="1.5"/>
+<rect x="620" y="281" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#B7791F" stroke-width="1.3"/>
+<text x="697" y="303.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">4.3 签退记实耗与宽限校验</text>
+<line x1="608" y1="358" x2="620" y2="358" stroke="#B7791F" stroke-width="1.5"/>
+<rect x="620" y="339" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#B7791F" stroke-width="1.3"/>
+<text x="697" y="361.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">4.4 老人确认完工与评价</text>
+<line x1="880" y1="82" x2="880" y2="104" stroke="#B83B3B" stroke-width="1.8"/>
+<rect x="796" y="104" width="168" height="46" rx="7" fill="#B83B3B"/>
+<text x="880" y="123.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5.0 处理异常</text>
+<text x="880" y="139.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">与服务争议</text>
+<line x1="802" y1="150" x2="802" y2="358" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="802" y1="184" x2="814" y2="184" stroke="#B83B3B" stroke-width="1.5"/>
+<rect x="814" y="165" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#B83B3B" stroke-width="1.3"/>
+<text x="891" y="187.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">5.1 当事人登记履约异常</text>
+<line x1="802" y1="242" x2="814" y2="242" stroke="#B83B3B" stroke-width="1.5"/>
+<rect x="814" y="223" width="154" height="38" rx="6" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.3"/>
+<text x="891" y="245.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">5.2 登记超宽限签退异常 [状]</text>
+<line x1="802" y1="300" x2="814" y2="300" stroke="#B83B3B" stroke-width="1.5"/>
+<rect x="814" y="281" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#B83B3B" stroke-width="1.3"/>
+<text x="891" y="303.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">5.3 管理员核查与互斥裁决</text>
+<line x1="802" y1="358" x2="814" y2="358" stroke="#B83B3B" stroke-width="1.5"/>
+<rect x="814" y="339" width="154" height="38" rx="6" fill="#FFFBEB" stroke="#B83B3B" stroke-width="1.3"/>
+<text x="891" y="361.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">5.4 扫描未签到缺勤 [时]</text>
+<line x1="1074" y1="82" x2="1074" y2="104" stroke="#6B46C1" stroke-width="1.8"/>
+<rect x="990" y="104" width="168" height="46" rx="7" fill="#6B46C1"/>
+<text x="1074" y="123.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">6.0 核算双轨</text>
+<text x="1074" y="139.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">服务费用</text>
+<line x1="996" y1="150" x2="996" y2="358" stroke="#6B46C1" stroke-width="1.5"/>
+<line x1="996" y1="184" x2="1008" y2="184" stroke="#6B46C1" stroke-width="1.5"/>
+<rect x="1008" y="165" width="154" height="38" rx="6" fill="#FFF5F5" stroke="#6B46C1" stroke-width="1.3"/>
+<text x="1085" y="187.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">6.1 扫描按次完工入账 [状]</text>
+<line x1="996" y1="242" x2="1008" y2="242" stroke="#6B46C1" stroke-width="1.5"/>
+<rect x="1008" y="223" width="154" height="38" rx="6" fill="#FFFBEB" stroke="#6B46C1" stroke-width="1.3"/>
+<text x="1085" y="245.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">6.2 自然月固定薪资核算 [时]</text>
+<line x1="996" y1="300" x2="1008" y2="300" stroke="#6B46C1" stroke-width="1.5"/>
+<rect x="1008" y="281" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#6B46C1" stroke-width="1.3"/>
+<text x="1085" y="303.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">6.3 管理员复核异常费用</text>
+<line x1="996" y1="358" x2="1008" y2="358" stroke="#6B46C1" stroke-width="1.5"/>
+<rect x="1008" y="339" width="154" height="38" rx="6" fill="#F7FAFC" stroke="#6B46C1" stroke-width="1.3"/>
+<text x="1085" y="361.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#1B2A38">6.4 双轨统一只读对账</text>
+<text x="590" y="496" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4A5568">图例：无标=外部业务事件（19项）；[时]=内部时间事件（4项，含校准补齐的 3.5 与 5.4）；[状]=内部状态事件（2项）。共 6 组 25 个基本事件处理。</text>
+</svg>

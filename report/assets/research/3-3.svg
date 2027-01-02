@@ -1,1 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="797" font-family="STHeiti, sans-serif"><rect x="13.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="270" y="61.9" fill="white" font-size="35" text-anchor="middle">老人</text><rect x="543.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="61.9" fill="white" font-size="35" text-anchor="middle">劳务人员</text><rect x="1073.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1330" y="61.9" fill="white" font-size="35" text-anchor="middle">平台协调与自动处理</text><rect x="15.0" y="120.0" width="510" height="74" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="270" y="168.9" fill="#12354a" font-size="35" text-anchor="middle">1  提出固定合作条件</text><path d="M270 194 L800 232" stroke="#326879" stroke-width="4"/><polygon points="800,232 786.5432053073826,223.34467351275862 785.4460566949317,238.64700942325638" fill="#326879"/><rect x="545.0" y="232.0" width="510" height="74" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="280.9" fill="#12354a" font-size="35" text-anchor="middle">2  核对周期与薪资</text><path d="M800 306 L800 344" stroke="#326879" stroke-width="4"/><polygon points="800,344 807.6708086176673,329.95867900975406 792.3291913823327,329.95867900975406" fill="#326879"/><rect x="545.0" y="344.0" width="510" height="74" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="392.9" fill="#12354a" font-size="35" text-anchor="middle">3  同意或拒绝提议</text><path d="M800 418 L1330 456" stroke="#326879" stroke-width="4"/><polygon points="1330,456 1316.5432053073826,447.3446735127586 1315.4460566949317,462.6470094232564" fill="#326879"/><rect x="1075.0" y="456.0" width="510" height="74" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1330" y="504.9" fill="#12354a" font-size="35" text-anchor="middle">4  逐日核对双方日程</text><path d="M1330 530 L270 568" stroke="#326879" stroke-width="4"/><polygon points="270,568 284.3071217609,575.1628393056651 283.7574923223093,559.8310707555028" fill="#326879"/><rect x="15.0" y="568.0" width="510" height="74" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="270" y="616.9" fill="#12354a" font-size="35" text-anchor="middle">5  查看全期或冲突日期</text><path d="M270 642 L800 680" stroke="#326879" stroke-width="4"/><polygon points="800,680 786.5432053073826,671.3446735127586 785.4460566949317,686.6470094232563" fill="#326879"/><rect x="545.0" y="680.0" width="510" height="74" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="728.9" fill="#12354a" font-size="35" text-anchor="middle">6  按生效日程准备上门</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="610" viewBox="0 0 1040 610">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+  <marker id="arr-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1040" height="610" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1012" height="34" rx="6" fill="#1E4E79"/>
+<text x="520.0" y="32.1" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">BP-03 长期合作合同建立与全期原子排程跨职能泳道图</text>
+<rect x="14" y="50" width="270" height="546" fill="#FFFDF5" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="14" y="50" width="270" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="149.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">发起方（老人或劳务）</text>
+<rect x="284" y="50" width="260" height="546" fill="#F2FBF6" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="284" y="50" width="260" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="414.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">相对方（劳务或老人）</text>
+<rect x="544" y="50" width="482" height="546" fill="#F0F7FF" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="544" y="50" width="482" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="785.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">系统自动处理（M4/M2/M3）</text>
+<circle cx="149" cy="108" r="11" fill="#1E4E79"/>
+<text x="149" y="133" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">开始</text>
+<rect x="39.0" y="151.0" width="220" height="48" rx="7" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="149.0" y="170.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">录入有限期起止日、周/月规则、</text>
+<text x="149.0" y="188.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">窗口、服务分钟与固定月薪</text>
+<rect x="580.0" y="151.0" width="230" height="48" rx="7" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="695.0" y="170.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">展开全期上门日期、短月跳过</text>
+<text x="695.0" y="188.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">与冲突只读预览</text>
+<rect x="39.0" y="238.0" width="220" height="44" rx="7" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="149.0" y="264.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">提交合同提议（同步记本人同意）</text>
+<rect x="309.0" y="237.0" width="210" height="46" rx="7" fill="#E6FFFA" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="414.0" y="255.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">查看全部展开日期、项目与月薪</text>
+<text x="414.0" y="273.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">并提交表决意见</text>
+<polygon points="414,325 490,355 414,385 338,355" fill="#FFF8E6" stroke="#B7791F" stroke-width="1.6"/>
+<text x="414" y="351.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">相对方是否</text>
+<text x="414" y="366.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">同意签约?</text>
+<rect x="314.0" y="430.0" width="200" height="44" rx="7" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.5"/>
+<text x="414.0" y="447.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">合同置 REJECTED，保留协商记录</text>
+<text x="414.0" y="465.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">（不占时间，不建工单）</text>
+<circle cx="414" cy="545" r="12" fill="#ffffff" stroke="#1E4E79" stroke-width="2"/><circle cx="414" cy="545" r="7" fill="#1E4E79"/>
+<text x="414" y="571" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">拒签结束</text>
+<rect x="577.5" y="330.0" width="235" height="50" rx="7" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="695.0" y="350.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">单事务展开全部发生项，逐日调用</text>
+<text x="695.0" y="368.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">M2.lockAll 双锁与 M3.createAll 建单</text>
+<polygon points="695,416 779,448 695,480 611,448" fill="#FFF8E6" stroke="#B7791F" stroke-width="1.6"/>
+<text x="695" y="444.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">全期全部日期</text>
+<text x="695" y="459.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">均无冲突?</text>
+<rect x="820.0" y="422.0" width="190" height="52" rx="7" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.5"/>
+<text x="915.0" y="434.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">整笔事务回滚（14003）</text>
+<text x="915.0" y="452.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">返回冲突日列表，零占用</text>
+<text x="915.0" y="470.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">保留原待确认/待重提</text>
+<circle cx="915" cy="545" r="12" fill="#ffffff" stroke="#1E4E79" stroke-width="2"/><circle cx="915" cy="545" r="7" fill="#1E4E79"/>
+<text x="915" y="571" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">冲突回滚</text>
+<rect x="577.5" y="521.0" width="235" height="48" rx="7" fill="#E6FFFA" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="695.0" y="540.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1E4D38">条款置 EFFECTIVE，合同置 ACTIVE</text>
+<text x="695.0" y="558.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1E4D38">双方可见全期固定日程与工单</text>
+<circle cx="149" cy="545" r="12" fill="#ffffff" stroke="#1E4E79" stroke-width="2"/><circle cx="149" cy="545" r="7" fill="#1E4E79"/>
+<text x="149" y="571" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">合同生效</text>
+<path d="M 149.0,119.0 L 149.0,151.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 259.0,175.0 L 580.0,175.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="389.8" y="154.7" width="50.5" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="415.0" y="165.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">预览请求</text>
+<path d="M 695.0,199.0 L 695.0,224.0 L 219.0,224.0 L 219.0,238.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="374.5" y="205.7" width="101.1" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="425.0" y="216.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">全期日期与冲突提示</text>
+<path d="M 259.0,260.0 L 309.0,260.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="253.7" y="239.7" width="60.6" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="284.0" y="250.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">待确认提议</text>
+<path d="M 414.0,283.0 L 414.0,325.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 414.0,385.0 L 414.0,430.0" fill="none" stroke="#B83B3B" stroke-width="1.6" marker-end="url(#arr-red)"/>
+<rect x="425.7" y="398.6" width="60.6" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="456.0" y="409.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">否（拒绝）</text>
+<path d="M 414.0,474.0 L 414.0,533.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 490.0,355.0 L 577.5,355.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="503.7" y="334.6" width="60.6" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="534.0" y="345.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">是（同意）</text>
+<path d="M 695.0,380.0 L 695.0,416.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 779.0,448.0 L 820.0,448.0" fill="none" stroke="#B83B3B" stroke-width="1.6" marker-end="url(#arr-red)"/>
+<rect x="758.6" y="424.6" width="80.8" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="799.0" y="435.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">否（任日冲突）</text>
+<path d="M 915.0,474.0 L 915.0,533.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 695.0,480.0 L 695.0,521.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="712.6" y="490.6" width="80.8" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="753.0" y="501.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">是（全期通过）</text>
+<path d="M 577.5,545.0 L 161.0,545.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="264.6" y="524.6" width="70.7" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="300.0" y="535.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">双方生效日程</text>
+</svg>

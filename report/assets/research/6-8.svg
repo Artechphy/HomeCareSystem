@@ -1,1 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="915" font-family="STHeiti, sans-serif"><rect x="10.0" y="17.5" width="480" height="85" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="250" y="71.9" fill="#12354a" font-size="35" text-anchor="middle">双方 · 任务查询</text><rect x="560.0" y="17.5" width="480" height="85" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="71.9" fill="#12354a" font-size="35" text-anchor="middle">4.1 核对授权</text><rect x="1110.0" y="17.5" width="480" height="85" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1350" y="71.9" fill="#12354a" font-size="35" text-anchor="middle">任务详情 · 双方</text><path d="M490 60 L560 60" stroke="#326879" stroke-width="4"/><polygon points="560,60 545.9586790097541,52.32919138233275 545.9586790097541,67.67080861766725" fill="#326879"/><path d="M1040 60 L1110 60" stroke="#326879" stroke-width="4"/><polygon points="1110,60 1095.958679009754,52.32919138233275 1095.958679009754,67.67080861766725" fill="#326879"/><rect x="525.0" y="138.5" width="550" height="55" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="177.9" fill="#12354a" font-size="35" text-anchor="middle">D1 D4  相关记录</text><path d="M750 138 L750 103" stroke="#326879" stroke-width="4"/><polygon points="750,103 742.3291913823327,117.04132099024596 757.6708086176673,117.04132099024596" fill="#326879"/><rect x="10.0" y="217.5" width="480" height="85" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="250" y="271.9" fill="#12354a" font-size="35" text-anchor="middle">双方 · 出码及核验申请</text><rect x="560.0" y="217.5" width="480" height="85" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="271.9" fill="#12354a" font-size="35" text-anchor="middle">4.2 核验当次任务</text><rect x="1110.0" y="217.5" width="480" height="85" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1350" y="271.9" fill="#12354a" font-size="35" text-anchor="middle">签到结果 · 双方</text><path d="M490 260 L560 260" stroke="#326879" stroke-width="4"/><polygon points="560,260 545.9586790097541,252.32919138233274 545.9586790097541,267.67080861766726" fill="#326879"/><path d="M1040 260 L1110 260" stroke="#326879" stroke-width="4"/><polygon points="1110,260 1095.958679009754,252.32919138233274 1095.958679009754,267.67080861766726" fill="#326879"/><rect x="525.0" y="338.5" width="550" height="55" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="377.9" fill="#12354a" font-size="35" text-anchor="middle">D4  相关记录</text><path d="M750 338 L750 303" stroke="#326879" stroke-width="4"/><polygon points="750,303 742.3291913823327,317.04132099024594 757.6708086176673,317.04132099024594" fill="#326879"/><path d="M850 303 L850 338" stroke="#326879" stroke-width="4"/><polygon points="850,338 857.6708086176673,323.95867900975406 842.3291913823327,323.95867900975406" fill="#326879"/><rect x="10.0" y="417.5" width="480" height="85" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="250" y="471.9" fill="#12354a" font-size="35" text-anchor="middle">劳务 · 实做说明</text><rect x="560.0" y="417.5" width="480" height="85" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="471.9" fill="#12354a" font-size="35" text-anchor="middle">4.3 记录实际时间</text><rect x="1110.0" y="417.5" width="480" height="85" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1350" y="471.9" fill="#12354a" font-size="35" text-anchor="middle">签退结果 · 劳务</text><path d="M490 460 L560 460" stroke="#326879" stroke-width="4"/><polygon points="560,460 545.9586790097541,452.32919138233274 545.9586790097541,467.67080861766726" fill="#326879"/><path d="M1040 460 L1110 460" stroke="#326879" stroke-width="4"/><polygon points="1110,460 1095.958679009754,452.32919138233274 1095.958679009754,467.67080861766726" fill="#326879"/><rect x="525.0" y="538.5" width="550" height="55" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="577.9" fill="#12354a" font-size="35" text-anchor="middle">D4  相关记录</text><path d="M750 538 L750 503" stroke="#326879" stroke-width="4"/><polygon points="750,503 742.3291913823327,517.0413209902459 757.6708086176673,517.0413209902459" fill="#326879"/><path d="M850 503 L850 538" stroke="#326879" stroke-width="4"/><polygon points="850,538 857.6708086176673,523.9586790097541 842.3291913823327,523.9586790097541" fill="#326879"/><rect x="10.0" y="617.5" width="480" height="85" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="250" y="671.9" fill="#12354a" font-size="35" text-anchor="middle">老人 · 确认或评价</text><rect x="560.0" y="617.5" width="480" height="85" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="671.9" fill="#12354a" font-size="35" text-anchor="middle">4.4 保存确认或评价</text><rect x="1110.0" y="617.5" width="480" height="85" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1350" y="671.9" fill="#12354a" font-size="35" text-anchor="middle">完工或评价结果 · 老人</text><path d="M490 660 L560 660" stroke="#326879" stroke-width="4"/><polygon points="560,660 545.9586790097541,652.3291913823327 545.9586790097541,667.6708086176673" fill="#326879"/><path d="M1040 660 L1110 660" stroke="#326879" stroke-width="4"/><polygon points="1110,660 1095.958679009754,652.3291913823327 1095.958679009754,667.6708086176673" fill="#326879"/><rect x="525.0" y="738.5" width="550" height="55" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="777.9" fill="#12354a" font-size="35" text-anchor="middle">D4  相关记录</text><path d="M750 738 L750 703" stroke="#326879" stroke-width="4"/><polygon points="750,703 742.3291913823327,717.0413209902459 757.6708086176673,717.0413209902459" fill="#326879"/><path d="M850 703 L850 738" stroke="#326879" stroke-width="4"/><polygon points="850,738 857.6708086176673,723.9586790097541 842.3291913823327,723.9586790097541" fill="#326879"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="486" viewBox="0 0 1120 486">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B7791F"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B46C1"/>
+  </marker>
+</defs>
+<rect width="1120" height="486" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1092" height="32" rx="6" fill="#1E4E79"/>
+<text x="560.0" y="30.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">图6-8 子系统 4.0（管理上门履约）合并数据流图（含独立受限资料流与 4.3 超宽限写 D5）</text>
+<rect x="29" y="101" width="96" height="52" fill="#CBD5E0"/>
+<rect x="26" y="98" width="96" height="52" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.8"/>
+<text x="74.0" y="128.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#1E4E79">老人</text>
+<rect x="29" y="289" width="96" height="52" fill="#CBD5E0"/>
+<rect x="26" y="286" width="96" height="52" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.8"/>
+<text x="74.0" y="316.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#2E7D5B">劳务人员</text>
+<rect x="310" y="68" width="185" height="66" rx="10" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.7"/>
+<line x1="310" y1="88" x2="495" y2="88" stroke="#1E4E79" stroke-width="1.3"/>
+<text x="402.5" y="82.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1E4E79">4.1</text>
+<text x="402.5" y="107.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">核对当日指派归属</text>
+<text x="402.5" y="122.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">查询任务与受限资料</text>
+<rect x="310" y="174" width="185" height="66" rx="10" fill="#EBF8FF" stroke="#B7791F" stroke-width="1.7"/>
+<line x1="310" y1="194" x2="495" y2="194" stroke="#B7791F" stroke-width="1.3"/>
+<text x="402.5" y="188.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B7791F">4.2</text>
+<text x="402.5" y="213.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">签发 6 位 HMAC 码</text>
+<text x="402.5" y="228.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">并现场核验签到</text>
+<rect x="310" y="280" width="185" height="66" rx="10" fill="#EBF8FF" stroke="#B7791F" stroke-width="1.7"/>
+<line x1="310" y1="300" x2="495" y2="300" stroke="#B7791F" stroke-width="1.3"/>
+<text x="402.5" y="294.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B7791F">4.3</text>
+<text x="402.5" y="319.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">校验到点与 15 分宽限</text>
+<text x="402.5" y="334.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">记录实耗与服务说明</text>
+<rect x="310" y="386" width="185" height="66" rx="10" fill="#EBF8FF" stroke="#2E7D5B" stroke-width="1.7"/>
+<line x1="310" y1="406" x2="495" y2="406" stroke="#2E7D5B" stroke-width="1.3"/>
+<text x="402.5" y="400.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D5B">4.4</text>
+<text x="402.5" y="425.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">记录老人完工确认</text>
+<text x="402.5" y="440.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#1B2A38">与每单唯一服务评价</text>
+<rect x="815" y="86" width="265" height="44" fill="#F7FAFC"/>
+<path d="M 1080,86 L 815,86 L 815,130 L 1080,130" fill="none" stroke="#1E4E79" stroke-width="1.7"/>
+<line x1="849" y1="86" x2="849" y2="130" stroke="#1E4E79" stroke-width="1.4"/>
+<text x="832" y="112.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1E4E79">D1</text>
+<text x="855" y="112.0" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="600" fill="#1B2A38">老人联系地址与账号状态(只读)</text>
+<rect x="815" y="224" width="265" height="54" fill="#F7FAFC"/>
+<path d="M 1080,224 L 815,224 L 815,278 L 1080,278" fill="none" stroke="#B7791F" stroke-width="1.7"/>
+<line x1="849" y1="224" x2="849" y2="278" stroke="#B7791F" stroke-width="1.4"/>
+<text x="832" y="255.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B7791F">D4</text>
+<text x="855" y="255.0" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="600" fill="#1B2A38">工单/实绩/迁移/评价(读写)</text>
+<rect x="815" y="372" width="265" height="48" fill="#F7FAFC"/>
+<path d="M 1080,372 L 815,372 L 815,420 L 1080,420" fill="none" stroke="#B83B3B" stroke-width="1.7"/>
+<line x1="849" y1="372" x2="849" y2="420" stroke="#B83B3B" stroke-width="1.4"/>
+<text x="832" y="400.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B83B3B">D5</text>
+<text x="855" y="400.0" text-anchor="start" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="600" fill="#1B2A38">异常与裁决案卷(超宽限写入)</text>
+<path d="M 122.0,108.0 L 310.0,108.0" fill="none" stroke="#1E4E79" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="170.4" y="89.4" width="91.1" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="216.0" y="99.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#1E4E79" font-weight="600">老人任务查询↔详情</text>
+<path d="M 122.0,132.0 L 205.0,132.0 L 205.0,192.0 L 310.0,192.0" fill="none" stroke="#1E4E79" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="169.9" y="171.4" width="100.2" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="220.0" y="181.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#1E4E79" font-weight="600">申请出码↔6位明文码</text>
+<path d="M 122.0,144.0 L 170.0,144.0 L 170.0,418.0 L 310.0,418.0" fill="none" stroke="#1E4E79" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="173.9" y="399.4" width="100.2" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="224.0" y="409.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#1E4E79" font-weight="600">确认完工/评价↔结果</text>
+<path d="M 122.0,294.0 L 242.0,294.0 L 242.0,122.0 L 310.0,122.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="168.4" y="139.4" width="127.2" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="232.0" y="149.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#2E7D5B" font-weight="600">请求受限上门资料↔电话地址</text>
+<path d="M 122.0,308.0 L 262.0,308.0 L 262.0,222.0 L 310.0,222.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="185.9" y="231.4" width="100.2" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="236.0" y="241.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#2E7D5B" font-weight="600">提交服务码↔签到结果</text>
+<path d="M 122.0,322.0 L 310.0,322.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="170.4" y="327.4" width="91.1" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="216.0" y="337.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#2E7D5B" font-weight="600">实做说明签退↔结果</text>
+<path d="M 815.0,102.0 L 495.0,102.0" fill="none" stroke="#1E4E79" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="541.8" y="82.4" width="226.4" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="655.0" y="92.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#1E4E79" font-weight="600">4.1 只读：核验在职并取必要住址电话(不缓存)</text>
+<path d="M 815.0,232.0 L 655.0,232.0 L 655.0,122.0 L 495.0,122.0" fill="none" stroke="#B7791F" stroke-width="1.45" marker-end="url(#arr-amber)"/>
+<rect x="579.9" y="127.4" width="136.2" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="648.0" y="137.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#B7791F" font-weight="600">4.1 读工单状态与指派归属</text>
+<path d="M 495.0,206.0 L 710.0,206.0 L 710.0,244.0 L 815.0,244.0" fill="none" stroke="#B7791F" stroke-width="1.45" marker-end="url(#arr-amber)"/>
+<rect x="557.3" y="187.4" width="181.3" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="648.0" y="197.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#B7791F" font-weight="600">4.2 读写摘要/错次/签到时刻与迁移</text>
+<path d="M 495.0,298.0 L 745.0,298.0 L 745.0,278.0 L 815.0,278.0" fill="none" stroke="#B7791F" stroke-width="1.45" marker-end="url(#arr-amber)"/>
+<rect x="561.9" y="279.4" width="172.3" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="648.0" y="289.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#B7791F" font-weight="600">4.3 写签退时刻、实耗、状态与迁移</text>
+<path d="M 495.0,332.0 L 680.0,332.0 L 680.0,392.0 L 815.0,392.0" fill="none" stroke="#B83B3B" stroke-width="1.45" marker-end="url(#arr-red)"/>
+<rect x="575.3" y="353.4" width="181.3" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="666.0" y="363.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#B83B3B" font-weight="600">4.3 条件写入：迟到/超宽限自动立案</text>
+<path d="M 495.0,422.0 L 765.0,422.0 L 765.0,278.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="523.3" y="425.4" width="217.4" height="14.8" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="632.0" y="435.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.8" fill="#2E7D5B" font-weight="600">4.4 写确认时刻、COMPLETED 与评价</text>
+</svg>

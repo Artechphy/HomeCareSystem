@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B7791F"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B46C1"/>
+  </marker>
+</defs>
+<rect width="1100" height="540" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1072" height="32" rx="6" fill="#742A2A"/>
+<text x="550.0" y="30.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff">图8-4 四层纵深安全与隐私保护架构图（认证鉴权 · 凭证隔离 · 受限资料 · 一次性 HMAC 服务码）</text>
+<rect x="24" y="58" width="1052" height="100" rx="8" fill="#F0F7FF" stroke="#1E4E79" stroke-width="1.6"/>
+<rect x="24" y="58" width="1052" height="24" rx="7" fill="#1E4E79"/>
+<rect x="24" y="74" width="1052" height="8" fill="#1E4E79"/>
+<text x="38" y="74.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">第一层：无状态识别 + 实时数据库鉴权（AuthInterceptor）</text>
+<rect x="40" y="92" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="162" y="113.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1E4E79">JWT 主体辨认</text>
+<text x="162" y="134.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">仅作身份令牌，不信任令牌旧状态</text>
+<rect x="298" y="92" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="420" y="113.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1E4E79">实时查库鉴权</text>
+<text x="420" y="134.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">每次请求重读 m1_user 角色与 ACTIVE</text>
+<rect x="556" y="92" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="678" y="113.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1E4E79">RBAC 与归属守卫</text>
+<text x="678" y="134.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">接口角色白名单 + 资源归属核验</text>
+<rect x="814" y="92" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="936" y="113.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1E4E79">管理员权限边界</text>
+<text x="936" y="134.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">禁自停用 / 禁代签 / 禁代签到与确认</text>
+<rect x="24" y="174" width="1052" height="100" rx="8" fill="#F7FAFC" stroke="#2B6CB0" stroke-width="1.6"/>
+<rect x="24" y="174" width="1052" height="24" rx="7" fill="#2B6CB0"/>
+<rect x="24" y="190" width="1052" height="8" fill="#2B6CB0"/>
+<text x="38" y="190.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">第二层：认证凭证物理隔离与账目聚合隔离</text>
+<rect x="40" y="208" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.2"/>
+<text x="162" y="229.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2B6CB0">独立凭证表</text>
+<text x="162" y="250.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">sys_user_credential 与业务资料分离</text>
+<rect x="298" y="208" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.2"/>
+<text x="420" y="229.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2B6CB0">响应与日志脱敏</text>
+<text x="420" y="250.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">错误日志/DTO 剔除口令、服务码与住址</text>
+<rect x="556" y="208" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.2"/>
+<text x="678" y="229.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2B6CB0">双轨权限先过滤</text>
+<text x="678" y="250.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">结算按本人过滤后再分页，缺轨报 503</text>
+<rect x="814" y="208" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1.2"/>
+<text x="936" y="229.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2B6CB0">退单隐私隔离</text>
+<text x="936" y="250.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">退单仅返原指派，不泄露接替劳务</text>
+<rect x="24" y="290" width="1052" height="100" rx="8" fill="#F2FBF6" stroke="#2E7D5B" stroke-width="1.6"/>
+<rect x="24" y="290" width="1052" height="24" rx="7" fill="#2E7D5B"/>
+<rect x="24" y="306" width="1052" height="8" fill="#2E7D5B"/>
+<text x="38" y="306.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">第三层：当次上门资料 5 重最小授权守卫（VisitContactService）</text>
+<rect x="40" y="324" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="162" y="345.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D5B">① 角色与在职</text>
+<text x="162" y="366.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">仅 WORKER 且 ACTIVE 允许调用</text>
+<rect x="298" y="324" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="420" y="345.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D5B">② 当次指派归属</text>
+<text x="420" y="366.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">必须等于当前工单 worker_id</text>
+<rect x="556" y="324" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="678" y="345.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D5B">③ 状态与当日窗口</text>
+<text x="678" y="366.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">仅限上海当日待上门/服务中工单</text>
+<rect x="814" y="324" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.2"/>
+<text x="936" y="345.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D5B">④ 零缓存与即清</text>
+<text x="936" y="366.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">Cache-Control: no-store，首页不内联</text>
+<rect x="24" y="406" width="1052" height="100" rx="8" fill="#FFFDF5" stroke="#B7791F" stroke-width="1.6"/>
+<rect x="24" y="406" width="1052" height="24" rx="7" fill="#B7791F"/>
+<rect x="24" y="422" width="1052" height="8" fill="#B7791F"/>
+<text x="38" y="422.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffffff">第四层：6 位一次性 HMAC 服务码与履约不可篡改（FulfillmentService）</text>
+<rect x="40" y="440" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+<text x="162" y="461.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B7791F">窗内签发/明文仅一次</text>
+<text x="162" y="482.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">[开始前15m, 结束) 签发，10m 或窗尾失效</text>
+<rect x="298" y="440" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+<text x="420" y="461.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B7791F">HMAC 摘要落库</text>
+<text x="420" y="482.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">仅存 code_digest，严禁存明文或入日志</text>
+<rect x="556" y="440" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+<text x="678" y="461.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B7791F">5 次错码即废</text>
+<text x="678" y="482.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">failed_attempts 独立提交防爆破回滚</text>
+<rect x="814" y="440" width="244" height="56" rx="6" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.2"/>
+<text x="936" y="461.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B7791F">状态迁移约束</text>
+<text x="936" y="482.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#2D3748">离开待上门 DB CHECK 强制清空摘要</text>
+<path d="M 550.0,158.0 L 550.0,174.0" fill="none" stroke="#742A2A" stroke-width="1.45" marker-end="url(#arr-red)"/>
+<path d="M 550.0,274.0 L 550.0,290.0" fill="none" stroke="#742A2A" stroke-width="1.45" marker-end="url(#arr-red)"/>
+<path d="M 550.0,390.0 L 550.0,406.0" fill="none" stroke="#742A2A" stroke-width="1.45" marker-end="url(#arr-red)"/>
+<text x="550" y="526" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#742A2A">已知安全边界披露：当前原型无固定密钥配置时重启将使旧 JWT 与服务码失效；登出未吊销旧令牌且停用账号仍可访问读接口，均如实列于第 9 章。</text>
+</svg>

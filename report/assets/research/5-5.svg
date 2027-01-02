@@ -1,1 +1,243 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1632" font-family="STHeiti, sans-serif"><rect x="12.0" y="8.0" width="1576" height="62" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="50.9" fill="white" font-size="35" text-anchor="middle">m3_work_order</text><rect x="14.0" y="77.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="115.9" fill="#12354a" font-size="35" text-anchor="middle">* order_id  varchar(32)</text><rect x="540.0" y="77.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="115.9" fill="#12354a" font-size="35" text-anchor="middle">source_type  varchar(32)</text><rect x="1066.0" y="77.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="115.9" fill="#12354a" font-size="35" text-anchor="middle">source_id  varchar(32)</text><rect x="14.0" y="134.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="172.9" fill="#12354a" font-size="35" text-anchor="middle">visit_id  varchar(32)</text><rect x="540.0" y="134.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="172.9" fill="#12354a" font-size="35" text-anchor="middle">plan_id  varchar(32)</text><rect x="1066.0" y="134.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1326" y="172.22" fill="#12354a" font-size="33" text-anchor="middle">idempotency_key  varchar(80)</text><rect x="14.0" y="191.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="229.9" fill="#12354a" font-size="35" text-anchor="middle">payload_hash  char(64)</text><rect x="540.0" y="191.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="229.9" fill="#12354a" font-size="35" text-anchor="middle">status  varchar(32)</text><rect x="1066.0" y="191.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="229.9" fill="#12354a" font-size="35" text-anchor="middle">code_digest  text</text><rect x="14.0" y="248.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="286.56" fill="#12354a" font-size="34" text-anchor="middle">code_expires_at  timestamptz</text><rect x="540.0" y="248.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="286.9" fill="#12354a" font-size="35" text-anchor="middle">failed_attempts  int</text><rect x="1066.0" y="248.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1326" y="286.9" fill="#12354a" font-size="35" text-anchor="middle">created_at  timestamptz</text><rect x="14.0" y="305.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="343.9" fill="#12354a" font-size="35" text-anchor="middle">elder_id  varchar(32)</text><rect x="540.0" y="305.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="343.9" fill="#12354a" font-size="35" text-anchor="middle">worker_id  varchar(32)</text><rect x="1066.0" y="305.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="343.9" fill="#12354a" font-size="35" text-anchor="middle">service_date  date</text><rect x="14.0" y="362.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="400.9" fill="#12354a" font-size="35" text-anchor="middle">start_time  time</text><rect x="540.0" y="362.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="400.9" fill="#12354a" font-size="35" text-anchor="middle">end_time  time</text><rect x="12.0" y="430.0" width="1576" height="62" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="472.9" fill="white" font-size="35" text-anchor="middle">m3_work_order_service</text><rect x="14.0" y="499.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="537.9" fill="#12354a" font-size="35" text-anchor="middle">* order_id  varchar(32)</text><rect x="540.0" y="499.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="537.9" fill="#12354a" font-size="35" text-anchor="middle">* service_id  varchar(32)</text><rect x="1066.0" y="499.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="537.9" fill="#12354a" font-size="35" text-anchor="middle">minutes  int</text><rect x="14.0" y="556.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="594.9" fill="#12354a" font-size="35" text-anchor="middle">service_name  text</text><rect x="12.0" y="624.0" width="1576" height="62" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="666.9" fill="white" font-size="35" text-anchor="middle">m3_fulfillment_record</text><rect x="14.0" y="693.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="731.9" fill="#12354a" font-size="35" text-anchor="middle">* record_id  varchar(32)</text><rect x="540.0" y="693.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="731.9" fill="#12354a" font-size="35" text-anchor="middle">order_id  varchar(32)</text><rect x="1066.0" y="693.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="731.9" fill="#12354a" font-size="35" text-anchor="middle">checkin_at  timestamptz</text><rect x="14.0" y="750.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="788.9" fill="#12354a" font-size="35" text-anchor="middle">checkout_at  timestamptz</text><rect x="540.0" y="750.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="788.9" fill="#12354a" font-size="35" text-anchor="middle">actual_minutes  int</text><rect x="1066.0" y="750.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1326" y="788.9" fill="#12354a" font-size="35" text-anchor="middle">summary  text</text><rect x="14.0" y="807.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="845.9" fill="#12354a" font-size="35" text-anchor="middle">confirmed_at  timestamptz</text><rect x="12.0" y="875.0" width="1576" height="62" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="917.9" fill="white" font-size="35" text-anchor="middle">m3_transition</text><rect x="14.0" y="944.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="982.9" fill="#12354a" font-size="35" text-anchor="middle">* event_id  varchar(32)</text><rect x="540.0" y="944.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="982.9" fill="#12354a" font-size="35" text-anchor="middle">order_id  varchar(32)</text><rect x="1066.0" y="944.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="982.9" fill="#12354a" font-size="35" text-anchor="middle">from_status  varchar(32)</text><rect x="14.0" y="1001.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="1039.9" fill="#12354a" font-size="35" text-anchor="middle">to_status  varchar(32)</text><rect x="540.0" y="1001.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="1039.9" fill="#12354a" font-size="35" text-anchor="middle">actor_id  varchar(32)</text><rect x="1066.0" y="1001.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1326" y="1039.9" fill="#12354a" font-size="35" text-anchor="middle">reason  text</text><rect x="14.0" y="1058.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="1096.9" fill="#12354a" font-size="35" text-anchor="middle">created_at  timestamptz</text><rect x="12.0" y="1126.0" width="1576" height="62" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="1168.9" fill="white" font-size="35" text-anchor="middle">m3_exception</text><rect x="14.0" y="1195.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="1233.9" fill="#12354a" font-size="35" text-anchor="middle">* case_id  varchar(32)</text><rect x="540.0" y="1195.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="1233.9" fill="#12354a" font-size="35" text-anchor="middle">order_id  varchar(32)</text><rect x="1066.0" y="1195.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="1233.9" fill="#12354a" font-size="35" text-anchor="middle">kind  varchar(32)</text><rect x="14.0" y="1252.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="1290.9" fill="#12354a" font-size="35" text-anchor="middle">reported_by  varchar(32)</text><rect x="540.0" y="1252.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="800" y="1290.9" fill="#12354a" font-size="35" text-anchor="middle">reason  text</text><rect x="1066.0" y="1252.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="1326" y="1290.9" fill="#12354a" font-size="35" text-anchor="middle">created_at  timestamptz</text><rect x="14.0" y="1309.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="1347.9" fill="#12354a" font-size="35" text-anchor="middle">decision  varchar(32)</text><rect x="540.0" y="1309.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="1347.9" fill="#12354a" font-size="35" text-anchor="middle">reviewer_id  varchar(32)</text><rect x="1066.0" y="1309.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="1347.9" fill="#12354a" font-size="35" text-anchor="middle">review_note  text</text><rect x="14.0" y="1366.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="1404.9" fill="#12354a" font-size="35" text-anchor="middle">reviewed_at  timestamptz</text><rect x="12.0" y="1434.0" width="1576" height="62" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="1476.9" fill="white" font-size="35" text-anchor="middle">m3_rating</text><rect x="14.0" y="1503.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="274" y="1541.9" fill="#12354a" font-size="35" text-anchor="middle">* order_id  varchar(32)</text><rect x="540.0" y="1503.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="1541.9" fill="#12354a" font-size="35" text-anchor="middle">rating  smallint</text><rect x="1066.0" y="1503.0" width="520" height="54" rx="2" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="1326" y="1541.9" fill="#12354a" font-size="35" text-anchor="middle">comment  text</text><rect x="14.0" y="1560.0" width="520" height="54" rx="2" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="274" y="1598.9" fill="#12354a" font-size="35" text-anchor="middle">created_at  timestamptz</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620">
+<rect width="1120" height="620" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1092" height="32" rx="6" fill="#B7791F"/>
+<text x="560.0" y="31" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff">图5-5 统一上门履约域完整属性 ER 图（M3 · 6 表 49 字段 · 互斥来源与状态审计）</text>
+<rect x="24" y="120" width="225" height="54" rx="6" fill="#F0F7FF" stroke="#2B6CB0" stroke-width="1.7"/>
+<rect x="24" y="120" width="225" height="26" rx="5" fill="#2B6CB0"/>
+<rect x="24" y="138" width="225" height="8" fill="#2B6CB0"/>
+<text x="136.5" y="137" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">m2_assignment（M2）</text>
+<text x="136.5" y="164.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">source_type=&#x27;RESERVATION&#x27;</text>
+<rect x="24" y="240" width="225" height="54" rx="6" fill="#F2FBF6" stroke="#2E7D5B" stroke-width="1.7"/>
+<rect x="24" y="240" width="225" height="26" rx="5" fill="#2E7D5B"/>
+<rect x="24" y="258" width="225" height="8" fill="#2E7D5B"/>
+<text x="136.5" y="257" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">m4_occurrence（M4）</text>
+<text x="136.5" y="284.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">source_type=&#x27;CONTRACT&#x27;</text>
+<text x="136" y="212" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#B83B3B">互斥二选一（XOR）</text>
+<rect x="318" y="62" width="330" height="305.5" rx="6" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.6"/>
+<rect x="318" y="62" width="330" height="23" rx="5" fill="#B7791F"/>
+<rect x="318" y="78" width="330" height="7" fill="#B7791F"/>
+<text x="483.0" y="77.5" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffffff">m3_work_order</text>
+<text x="324" y="96.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2C2C">PK</text>
+<text x="362" y="96.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="700">order_id</text>
+<text x="642" y="96.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="319" y="100.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="324" y="112.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#805AD5">UK</text>
+<text x="362" y="112.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">source_type</text>
+<text x="642" y="112.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="362" y="127.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">source_id</text>
+<text x="642" y="127.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="319" y="131.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="324" y="143.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#805AD5">UK</text>
+<text x="362" y="143.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">visit_id</text>
+<text x="642" y="143.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="362" y="158.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">plan_id</text>
+<text x="642" y="158.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="319" y="162.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="324" y="174.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#805AD5">UK</text>
+<text x="362" y="174.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">idempotency_key</text>
+<text x="642" y="174.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(80)</text>
+<text x="362" y="189.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">payload_hash</text>
+<text x="642" y="189.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">char(64)</text>
+<rect x="319" y="193.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="362" y="205.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">status</text>
+<text x="642" y="205.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="362" y="220.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">code_digest</text>
+<text x="642" y="220.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">text</text>
+<rect x="319" y="224.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="362" y="236.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">code_expires_at</text>
+<text x="642" y="236.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<text x="362" y="251.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">failed_attempts</text>
+<text x="642" y="251.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">int</text>
+<rect x="319" y="255.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="362" y="267.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">created_at</text>
+<text x="642" y="267.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<text x="362" y="282.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">elder_id</text>
+<text x="642" y="282.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="319" y="286.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="362" y="298.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">worker_id</text>
+<text x="642" y="298.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="362" y="313.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">service_date</text>
+<text x="642" y="313.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">date</text>
+<rect x="319" y="317.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="362" y="329.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">start_time</text>
+<text x="642" y="329.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">time</text>
+<text x="362" y="344.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">end_time</text>
+<text x="642" y="344.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">time</text>
+<line x1="318" y1="350.5" x2="648" y2="350.5" stroke="#CBD5E0" stroke-width="1"/>
+<text x="324" y="362.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.5" fill="#744210">UK(idempotency_key) · uk_m3_reservation_live</text>
+<rect x="318" y="412" width="330" height="104.0" rx="6" fill="#FFFFFF" stroke="#D69E2E" stroke-width="1.6"/>
+<rect x="318" y="412" width="330" height="23" rx="5" fill="#D69E2E"/>
+<rect x="318" y="428" width="330" height="7" fill="#D69E2E"/>
+<text x="483.0" y="427.5" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffffff">m3_work_order_service</text>
+<text x="324" y="446.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2C2C">PK,FK</text>
+<text x="362" y="446.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="700">order_id</text>
+<text x="642" y="446.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="319" y="450.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="324" y="462.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2C2C">PK</text>
+<text x="362" y="462.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="700">service_id</text>
+<text x="642" y="462.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="362" y="477.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">minutes</text>
+<text x="642" y="477.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">int</text>
+<rect x="319" y="481.5" width="328" height="15.5" fill="#F7FAFC"/>
+<text x="362" y="493.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">service_name</text>
+<text x="642" y="493.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">text</text>
+<line x1="318" y1="499.0" x2="648" y2="499.0" stroke="#CBD5E0" stroke-width="1"/>
+<text x="324" y="511.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.5" fill="#744210">工单服务内容与名称冻结快照</text>
+<rect x="24" y="412" width="235" height="104.0" rx="6" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="1.6"/>
+<rect x="24" y="412" width="235" height="23" rx="5" fill="#2E7D5B"/>
+<rect x="24" y="428" width="235" height="7" fill="#2E7D5B"/>
+<text x="141.5" y="427.5" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffffff">m3_rating</text>
+<text x="30" y="446.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2C2C">PK,FK</text>
+<text x="68" y="446.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="700">order_id</text>
+<text x="253" y="446.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="25" y="450.5" width="233" height="15.5" fill="#F7FAFC"/>
+<text x="68" y="462.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">rating</text>
+<text x="253" y="462.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">smallint</text>
+<text x="68" y="477.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">comment</text>
+<text x="253" y="477.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">text</text>
+<rect x="25" y="481.5" width="233" height="15.5" fill="#F7FAFC"/>
+<text x="68" y="493.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">created_at</text>
+<text x="253" y="493.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<line x1="24" y1="499.0" x2="259" y2="499.0" stroke="#CBD5E0" stroke-width="1"/>
+<text x="30" y="511.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.5" fill="#744210">rating 1..5 · 每单唯一</text>
+<rect x="734" y="62" width="360" height="150.5" rx="6" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.6"/>
+<rect x="734" y="62" width="360" height="23" rx="5" fill="#B7791F"/>
+<rect x="734" y="78" width="360" height="7" fill="#B7791F"/>
+<text x="914.0" y="77.5" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffffff">m3_fulfillment_record</text>
+<text x="740" y="96.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2C2C">PK</text>
+<text x="778" y="96.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="700">record_id</text>
+<text x="1088" y="96.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="735" y="100.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="740" y="112.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2B6CB0">FK,UK</text>
+<text x="778" y="112.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">order_id</text>
+<text x="1088" y="112.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="778" y="127.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">checkin_at</text>
+<text x="1088" y="127.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<rect x="735" y="131.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="778" y="143.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">checkout_at</text>
+<text x="1088" y="143.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<text x="778" y="158.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">actual_minutes</text>
+<text x="1088" y="158.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">int</text>
+<rect x="735" y="162.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="778" y="174.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">summary</text>
+<text x="1088" y="174.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">text</text>
+<text x="778" y="189.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">confirmed_at</text>
+<text x="1088" y="189.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<line x1="734" y1="195.5" x2="1094" y2="195.5" stroke="#CBD5E0" stroke-width="1"/>
+<text x="740" y="207.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.5" fill="#744210">UK(order_id) · actual_minutes 精确校验</text>
+<rect x="734" y="224" width="360" height="150.5" rx="6" fill="#FFFFFF" stroke="#4A5568" stroke-width="1.6"/>
+<rect x="734" y="224" width="360" height="23" rx="5" fill="#4A5568"/>
+<rect x="734" y="240" width="360" height="7" fill="#4A5568"/>
+<text x="914.0" y="239.5" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffffff">m3_transition</text>
+<text x="740" y="258.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2C2C">PK</text>
+<text x="778" y="258.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="700">event_id</text>
+<text x="1088" y="258.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="735" y="262.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="740" y="274.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2B6CB0">FK</text>
+<text x="778" y="274.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">order_id</text>
+<text x="1088" y="274.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="778" y="289.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">from_status</text>
+<text x="1088" y="289.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="735" y="293.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="778" y="305.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">to_status</text>
+<text x="1088" y="305.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="778" y="320.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">actor_id</text>
+<text x="1088" y="320.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="735" y="324.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="778" y="336.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">reason</text>
+<text x="1088" y="336.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">text</text>
+<text x="778" y="351.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">created_at</text>
+<text x="1088" y="351.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<line x1="734" y1="357.5" x2="1094" y2="357.5" stroke="#CBD5E0" stroke-width="1"/>
+<text x="740" y="369.5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.5" fill="#744210">仅追加状态迁移审计日志</text>
+<rect x="734" y="382" width="360" height="197.0" rx="6" fill="#FFFFFF" stroke="#B83B3B" stroke-width="1.6"/>
+<rect x="734" y="382" width="360" height="23" rx="5" fill="#B83B3B"/>
+<rect x="734" y="398" width="360" height="7" fill="#B83B3B"/>
+<text x="914.0" y="397.5" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ffffff">m3_exception</text>
+<text x="740" y="416.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9B2C2C">PK</text>
+<text x="778" y="416.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="700">case_id</text>
+<text x="1088" y="416.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="735" y="420.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="740" y="432.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2B6CB0">FK</text>
+<text x="778" y="432.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">order_id</text>
+<text x="1088" y="432.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="778" y="447.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">kind</text>
+<text x="1088" y="447.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="735" y="451.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="778" y="463.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">reported_by</text>
+<text x="1088" y="463.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="778" y="478.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">reason</text>
+<text x="1088" y="478.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">text</text>
+<rect x="735" y="482.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="778" y="494.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">created_at</text>
+<text x="1088" y="494.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<text x="778" y="509.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">decision</text>
+<text x="1088" y="509.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<rect x="735" y="513.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="778" y="525.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">reviewer_id</text>
+<text x="1088" y="525.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">varchar(32)</text>
+<text x="778" y="540.5" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">review_note</text>
+<text x="1088" y="540.5" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">text</text>
+<rect x="735" y="544.5" width="358" height="15.5" fill="#F7FAFC"/>
+<text x="778" y="556.0" font-family="SF Mono, Menlo, Consolas, monospace" font-size="10.2" fill="#1A202C" font-weight="400">reviewed_at</text>
+<text x="1088" y="556.0" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="9.6" fill="#4A5568">timestamptz</text>
+<line x1="734" y1="562.0" x2="1094" y2="562.0" stroke="#CBD5E0" stroke-width="1"/>
+<text x="740" y="574.0" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="9.5" fill="#744210">uk_m3_open_case · 裁决四字段同空/同非空</text>
+<path d="M 249.0,147.0 L 318.0,147.0" fill="none" stroke="#2B6CB0" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="256" y1="141" x2="256" y2="153" stroke="#2B6CB0" stroke-width="1.6"/>
+<circle cx="266" cy="147" r="4" fill="#ffffff" stroke="#2B6CB0" stroke-width="1.5"/>
+<line x1="311" y1="153" x2="311" y2="141" stroke="#2B6CB0" stroke-width="1.6"/>
+<circle cx="301" cy="147" r="4" fill="#ffffff" stroke="#2B6CB0" stroke-width="1.5"/>
+<rect x="238.0" y="125.0" width="90.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="283.0" y="136.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2B6CB0" font-weight="600">visit_id</text>
+<path d="M 249.0,267.0 L 318.0,267.0" fill="none" stroke="#2E7D5B" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="256" y1="261" x2="256" y2="273" stroke="#2E7D5B" stroke-width="1.6"/>
+<circle cx="266" cy="267" r="4" fill="#ffffff" stroke="#2E7D5B" stroke-width="1.5"/>
+<line x1="311" y1="273" x2="311" y2="261" stroke="#2E7D5B" stroke-width="1.6"/>
+<circle cx="301" cy="267" r="4" fill="#ffffff" stroke="#2E7D5B" stroke-width="1.5"/>
+<rect x="238.0" y="245.0" width="90.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="283.0" y="256.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">visit_id</text>
+<path d="M 483.0,367.5 L 483.0,412.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="489" y1="374.5" x2="477" y2="374.5" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="489" y1="381.5" x2="477" y2="381.5" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="483" y1="400" x2="489" y2="412" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="483" y1="400" x2="477" y2="412" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="483" y1="400" x2="483" y2="412" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="477" y1="398" x2="489" y2="398" stroke="#1E4E79" stroke-width="1.6"/>
+<rect x="493.0" y="381.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="518.0" y="392.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">冻结项目</text>
+<path d="M 318.0,330.0 L 284.0,330.0 L 284.0,456.0 L 259.0,456.0" fill="none" stroke="#2E7D5B" stroke-width="1.5"/>
+<line x1="311" y1="336" x2="311" y2="324" stroke="#2E7D5B" stroke-width="1.6"/>
+<line x1="304" y1="336" x2="304" y2="324" stroke="#2E7D5B" stroke-width="1.6"/>
+<line x1="266" y1="450" x2="266" y2="462" stroke="#2E7D5B" stroke-width="1.6"/>
+<circle cx="276" cy="456" r="4" fill="#ffffff" stroke="#2E7D5B" stroke-width="1.5"/>
+<rect x="259.0" y="379.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="284.0" y="390.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">完工评价</text>
+<path d="M 648.0,132.0 L 734.0,132.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="655" y1="126" x2="655" y2="138" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="662" y1="126" x2="662" y2="138" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="727" y1="138" x2="727" y2="126" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="720" y1="138" x2="720" y2="126" stroke="#1E4E79" stroke-width="1.6"/>
+<rect x="661.0" y="109.0" width="60.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="691.0" y="120.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">1:1履约</text>
+<path d="M 648.0,268.0 L 734.0,268.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="655" y1="262" x2="655" y2="274" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="662" y1="262" x2="662" y2="274" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="722" y1="268" x2="734" y2="262" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="722" y1="268" x2="734" y2="274" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="722" y1="268" x2="734" y2="268" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="720" y1="274" x2="720" y2="262" stroke="#1E4E79" stroke-width="1.6"/>
+<rect x="666.0" y="245.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="691.0" y="256.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">状态迁移</text>
+<path d="M 648.0,326.0 L 690.0,326.0 L 690.0,445.0 L 734.0,445.0" fill="none" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="655" y1="320" x2="655" y2="332" stroke="#B83B3B" stroke-width="1.6"/>
+<line x1="662" y1="320" x2="662" y2="332" stroke="#B83B3B" stroke-width="1.6"/>
+<line x1="722" y1="445" x2="734" y2="439" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="722" y1="445" x2="734" y2="451" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="722" y1="445" x2="734" y2="445" stroke="#B83B3B" stroke-width="1.5"/>
+<circle cx="717" cy="445" r="4" fill="#ffffff" stroke="#B83B3B" stroke-width="1.5"/>
+<rect x="666.0" y="375.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="691.0" y="386.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">异常案卷</text>
+<text x="560" y="606" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4A5568">核对依据：backend/src/main/resources/db/fulfillment/01_schema.sql（全部 6 表 49 字段，与数据库结构一致）</text>
+</svg>

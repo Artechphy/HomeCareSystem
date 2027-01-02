@@ -1,1 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1137" font-family="STHeiti, sans-serif"><rect x="440" y="5" width="718" height="1127" fill="none" stroke="#54778a" stroke-width="3"/><rect x="82.0" y="14.5" width="330" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="247" y="63.9" fill="white" font-size="35" text-anchor="middle">参与者</text><rect x="475.0" y="14.5" width="650" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="63.9" fill="white" font-size="35" text-anchor="middle">居家养老服务系统</text><rect x="1188.0" y="14.5" width="330" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1353" y="63.9" fill="white" font-size="35" text-anchor="middle">需求追溯</text><rect x="79.5" y="121.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 老人</text><path d="M415 160 L470 160" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="160" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">UC-08 提交临时预约</text><text x="1353" y="171.56" fill="#12354a" font-size="34" text-anchor="middle">FR-03、FR-04</text><rect x="79.5" y="234.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 老人</text><path d="M415 273 L470 273" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="273" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">UC-09 查询预约与重试</text><text x="1353" y="284.56" fill="#12354a" font-size="34" text-anchor="middle">FR-04、FR-05</text><rect x="79.5" y="347.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 老人</text><path d="M415 386 L470 386" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="386" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">UC-10 取消预约</text><text x="1353" y="397.56" fill="#12354a" font-size="34" text-anchor="middle">FR-05</text><rect x="79.5" y="460.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 劳务</text><path d="M415 499 L470 499" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="499" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">UC-11 申请退单</text><text x="1353" y="510.56" fill="#12354a" font-size="34" text-anchor="middle">FR-05</text><rect x="79.5" y="573.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 双方</text><path d="M415 612 L470 612" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="612" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">UC-12 提议长期合同</text><text x="1353" y="623.56" fill="#12354a" font-size="34" text-anchor="middle">FR-06</text><rect x="79.5" y="686.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="736.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 对方</text><path d="M415 725 L470 725" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="725" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="736.9" fill="#12354a" font-size="35" text-anchor="middle">UC-13 处理合同提议</text><text x="1353" y="736.56" fill="#12354a" font-size="34" text-anchor="middle">FR-06</text><rect x="79.5" y="799.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="849.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 双方</text><path d="M415 838 L470 838" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="838" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="849.9" fill="#12354a" font-size="35" text-anchor="middle">UC-14 查询合同与日程</text><text x="1353" y="849.56" fill="#12354a" font-size="34" text-anchor="middle">FR-06</text><rect x="79.5" y="912.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="962.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 双方</text><path d="M415 951 L470 951" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="951" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="962.9" fill="#12354a" font-size="35" text-anchor="middle">UC-15 申请合同变更</text><text x="1353" y="962.56" fill="#12354a" font-size="34" text-anchor="middle">FR-07</text><rect x="79.5" y="1025.0" width="335" height="78" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="1075.9" fill="#12354a" font-size="35" text-anchor="middle">«参与者» 对方</text><path d="M415 1064 L470 1064" stroke="#326879" stroke-width="4"/><ellipse cx="800" cy="1064" rx="330" ry="51" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="1075.9" fill="#12354a" font-size="35" text-anchor="middle">UC-16 处理合同变更</text><text x="1353" y="1075.56" fill="#12354a" font-size="34" text-anchor="middle">FR-07</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+  <marker id="arr-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="980" height="560" fill="#ffffff"/>
+
+<rect x="180" y="22" width="620" height="520" rx="10" fill="#F8FBFE" stroke="#1E4E79" stroke-width="2"/>
+<text x="490" y="51.1" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#1E4E79">居家养老服务管理系统 · 临时预约与长期合同子域</text>
+<g>
+  <circle cx="84" cy="213" r="10" fill="#ffffff" stroke="#1E4E79" stroke-width="2"/>
+  <line x1="84" y1="223" x2="84" y2="247" stroke="#1E4E79" stroke-width="2"/>
+  <line x1="70" y1="231" x2="98" y2="231" stroke="#1E4E79" stroke-width="2"/>
+  <line x1="84" y1="247" x2="72" y2="265" stroke="#1E4E79" stroke-width="2"/>
+  <line x1="84" y1="247" x2="96" y2="265" stroke="#1E4E79" stroke-width="2"/>
+  <text x="84" y="283" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#1E4E79">老人</text>
+</g>
+<g>
+  <circle cx="896" cy="263" r="10" fill="#ffffff" stroke="#2E7D5B" stroke-width="2"/>
+  <line x1="896" y1="273" x2="896" y2="297" stroke="#2E7D5B" stroke-width="2"/>
+  <line x1="882" y1="281" x2="910" y2="281" stroke="#2E7D5B" stroke-width="2"/>
+  <line x1="896" y1="297" x2="884" y2="315" stroke="#2E7D5B" stroke-width="2"/>
+  <line x1="896" y1="297" x2="908" y2="315" stroke="#2E7D5B" stroke-width="2"/>
+  <text x="896" y="333" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#2E7D5B">劳务人员</text>
+</g>
+<ellipse cx="325" cy="104" rx="112" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="325" y="108.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-08 提交临时预约</text>
+<ellipse cx="645" cy="104" rx="118" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="645" y="108.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-09 查询预约与重试</text>
+<ellipse cx="325" cy="182" rx="108" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="325" y="186.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-10 取消预约</text>
+<ellipse cx="645" cy="182" rx="112" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="645" y="186.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-11 申请退单重派</text>
+<ellipse cx="335" cy="290" rx="112" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="335" y="294.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-12 提议长期合同</text>
+<ellipse cx="645" cy="290" rx="112" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="645" y="294.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-13 处理合同提议</text>
+<ellipse cx="490" cy="372" rx="118" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="490" y="376.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-14 查询合同与日程</text>
+<ellipse cx="335" cy="456" rx="112" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="335" y="460.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-15 申请合同变更</text>
+<ellipse cx="645" cy="456" rx="112" ry="25" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.6"/>
+<text x="645" y="460.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="600" fill="#1B2A38">UC-16 处理合同变更</text>
+<line x1="104.0" y1="230.0" x2="213.0" y2="104.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="104.0" y1="230.0" x2="217.0" y2="182.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="104.0" y1="230.0" x2="223.0" y2="290.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="104.0" y1="230.0" x2="372.0" y2="372.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="104.0" y1="230.0" x2="223.0" y2="456.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="104.0" y1="208.0" x2="527.0" y2="104.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="104.0" y1="240.0" x2="533.0" y2="290.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="104.0" y1="252.0" x2="533.0" y2="456.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="876.0" y1="285.0" x2="757.0" y2="182.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="876.0" y1="285.0" x2="757.0" y2="290.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="876.0" y1="285.0" x2="608.0" y2="372.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="876.0" y1="285.0" x2="757.0" y2="456.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="876.0" y1="285.0" x2="447.0" y2="290.0" stroke="#4A5568" stroke-width="1.4"/>
+<line x1="876.0" y1="298.0" x2="447.0" y2="456.0" stroke="#4A5568" stroke-width="1.4"/>
+<path d="M 527.0,104.0 L 437.0,104.0" fill="none" stroke="#2B6CB0" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-open)"/>
+<rect x="436.5" y="82.7" width="91.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="482.0" y="93.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2B6CB0" font-weight="600">«extend»</text>
+<path d="M 385.0,432.0 L 442.0,394.0" fill="none" stroke="#2B6CB0" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-open)"/>
+<rect x="346.5" y="395.6" width="91.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="392.0" y="406.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2B6CB0" font-weight="600">«extend»</text>
+<text x="490" y="521.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="normal" fill="#4A5568">注：长期合同提议(UC-12/13)与变更(UC-15/16)由老人与劳务任一方发起、另一方确认，故两角色均与之关联，不使用“双方/对方”伪参与者。</text>
+</svg>

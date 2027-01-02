@@ -1,1 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="797" font-family="STHeiti, sans-serif"><rect x="13.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="270" y="61.9" fill="white" font-size="35" text-anchor="middle">老人</text><rect x="543.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="61.9" fill="white" font-size="35" text-anchor="middle">劳务人员</text><rect x="1073.0" y="10.0" width="514" height="80" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1330" y="61.9" fill="white" font-size="35" text-anchor="middle">平台协调与自动处理</text><rect x="15.0" y="120.0" width="510" height="74" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="270" y="168.9" fill="#12354a" font-size="35" text-anchor="middle">1  选项目和起止时间</text><path d="M270 194 L1330 232" stroke="#326879" stroke-width="4"/><polygon points="1330,232 1316.2425076776908,223.83107075550282 1315.6928782391,239.16283930566516" fill="#326879"/><rect x="1075.0" y="232.0" width="510" height="74" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1330" y="280.9" fill="#12354a" font-size="35" text-anchor="middle">2  核算时长与报价</text><path d="M1330 306 L270 344" stroke="#326879" stroke-width="4"/><polygon points="270,344 284.3071217609,351.16283930566516 283.7574923223093,335.8310707555028" fill="#326879"/><rect x="15.0" y="344.0" width="510" height="74" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="270" y="392.9" fill="#12354a" font-size="35" text-anchor="middle">3  确认金额并提出预约</text><path d="M270 418 L1330 456" stroke="#326879" stroke-width="4"/><polygon points="1330,456 1316.2425076776908,447.8310707555028 1315.6928782391,463.16283930566516" fill="#326879"/><rect x="1075.0" y="456.0" width="510" height="74" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1330" y="504.9" fill="#12354a" font-size="35" text-anchor="middle">4  核对技能与双方空档</text><path d="M1330 530 L800 568" stroke="#326879" stroke-width="4"/><polygon points="800,568 814.5539433050683,574.6470094232563 813.4567946926174,559.3446735127586" fill="#326879"/><rect x="545.0" y="568.0" width="510" height="74" rx="12" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="616.9" fill="#12354a" font-size="35" text-anchor="middle">5  查收已安排任务</text><path d="M800 642 L270 680" stroke="#326879" stroke-width="4"/><polygon points="270,680 284.55394330506823,686.6470094232563 283.45679469261745,671.3446735127586" fill="#326879"/><rect x="15.0" y="680.0" width="510" height="74" rx="12" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="270" y="728.9" fill="#12354a" font-size="35" text-anchor="middle">6  无人时决定重试或取消</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="680" viewBox="0 0 1040 680">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+  <marker id="arr-gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1E4E79" stroke-width="1.6"/>
+  </marker>
+</defs>
+<rect width="1040" height="680" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1012" height="34" rx="6" fill="#1E4E79"/>
+<text x="520.0" y="32.1" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">BP-02 临时服务预约与自动派单跨职能泳道图</text>
+<rect x="14" y="50" width="280" height="616" fill="#FFFDF5" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="14" y="50" width="280" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="154.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">老人</text>
+<rect x="294" y="50" width="480" height="616" fill="#F0F7FF" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="294" y="50" width="480" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="534.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">系统自动处理（M1/M2/M3）</text>
+<rect x="774" y="50" width="252" height="616" fill="#F2FBF6" stroke="#A0AEC0" stroke-width="1.2"/>
+<rect x="774" y="50" width="252" height="34" fill="#2C5282" stroke="#1E4E79" stroke-width="1.2"/>
+<text x="900.0" y="71.5" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">劳务人员</text>
+<circle cx="154" cy="108" r="11" fill="#1E4E79"/>
+<text x="154" y="133" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">开始</text>
+<rect x="44.0" y="152.0" width="220" height="46" rx="7" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="154.0" y="170.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">选定组合服务、日期与窗口</text>
+<text x="154.0" y="188.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">并发起费用及可匹配预览</text>
+<polygon points="534,143 620,175 534,207 448,175" fill="#FFF8E6" stroke="#B7791F" stroke-width="1.6"/>
+<text x="534" y="171.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">项目总分钟==</text>
+<text x="534" y="186.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">预约窗口?</text>
+<rect x="394.0" y="234.0" width="280" height="44" rx="7" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="534.0" y="251.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">试算组合总价与可匹配人数</text>
+<text x="534.0" y="269.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">（仅只读查询，不锁资源）</text>
+<rect x="44.0" y="233.0" width="220" height="46" rx="7" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="154.0" y="251.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">核对明细与报价后提交预约</text>
+<text x="154.0" y="269.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">（携带幂等 requestId）</text>
+<polygon points="439,315 517,345 439,375 361,345" fill="#FFF8E6" stroke="#B7791F" stroke-width="1.6"/>
+<text x="439" y="341.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">单价未变且</text>
+<text x="439" y="356.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">老人无冲突?</text>
+<rect x="539.0" y="322.0" width="210" height="46" rx="7" fill="#FFF5F5" stroke="#B83B3B" stroke-width="1.5"/>
+<text x="644.0" y="340.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">退回重核价(12006)或</text>
+<text x="644.0" y="358.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#742A2A">提示老人时间冲突(12003)</text>
+<rect x="319.0" y="412.0" width="240" height="46" rx="7" fill="#EBF8FF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="439.0" y="430.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">硬过滤(在职/技能交集/整窗覆盖/无占)</text>
+<text x="439.0" y="448.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">按 50R+30F+20L 降序排序</text>
+<polygon points="439,488 521,520 439,552 357,520" fill="#FFF8E6" stroke="#B7791F" stroke-width="1.6"/>
+<text x="439" y="516.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">存在合格候选</text>
+<text x="439" y="531.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" fill="#6B440B">且占锁成功?</text>
+<rect x="549.0" y="495.0" width="200" height="50" rx="7" fill="#E6FFFA" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="649.0" y="515.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1E4D38">单事务写指派、双方双锁</text>
+<text x="649.0" y="533.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1E4D38">并建 M3 工单（MATCHED）</text>
+<rect x="800.0" y="496.0" width="200" height="48" rx="7" fill="#E6FFFA" stroke="#2E7D5B" stroke-width="1.5"/>
+<text x="900.0" y="515.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">工作台接收新上门任务</text>
+<text x="900.0" y="533.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">等待服务日到场履约</text>
+<circle cx="900" cy="622" r="12" fill="#ffffff" stroke="#1E4E79" stroke-width="2"/><circle cx="900" cy="622" r="7" fill="#1E4E79"/>
+<text x="900" y="648" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">派单成功</text>
+<rect x="319.0" y="594.0" width="240" height="44" rx="7" fill="#FFF8E6" stroke="#B7791F" stroke-width="1.5"/>
+<text x="439.0" y="611.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">持久化预约为 NO_CANDIDATE</text>
+<text x="439.0" y="629.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">（不锁时间，不建工单）</text>
+<rect x="44.0" y="593.0" width="220" height="46" rx="7" fill="#FFFFFF" stroke="#1E4E79" stroke-width="1.5"/>
+<text x="154.0" y="611.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">保留原需求：稍后重试匹配</text>
+<text x="154.0" y="629.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="normal" fill="#1B2A38">或主动取消/更换窗口</text>
+<circle cx="154" cy="518" r="12" fill="#ffffff" stroke="#1E4E79" stroke-width="2"/><circle cx="154" cy="518" r="7" fill="#1E4E79"/>
+<text x="154" y="544" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">无候选保留</text>
+<path d="M 154.0,119.0 L 154.0,152.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 264.0,175.0 L 448.0,175.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 534.0,143.0 L 534.0,112.0 L 216.0,112.0 L 216.0,152.0" fill="none" stroke="#B83B3B" stroke-width="1.6" marker-end="url(#arr-red)"/>
+<rect x="309.3" y="94.7" width="131.4" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="375.0" y="105.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">否：由老人重调时长/窗口</text>
+<path d="M 534.0,207.0 L 534.0,234.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="536.0" y="210.7" width="32.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="552.0" y="221.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">是</text>
+<path d="M 394.0,256.0 L 264.0,256.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="302.8" y="235.7" width="50.5" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="328.0" y="246.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">报价预览</text>
+<path d="M 154.0,279.0 L 154.0,345.0 L 361.0,345.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="206.8" y="324.6" width="50.5" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="232.0" y="335.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">提交确认</text>
+<path d="M 517.0,345.0 L 539.0,345.0" fill="none" stroke="#B83B3B" stroke-width="1.6" marker-end="url(#arr-red)"/>
+<rect x="512.0" y="322.6" width="32.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="528.0" y="333.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">否</text>
+<path d="M 644.0,322.0 L 644.0,292.0 L 214.0,292.0 L 214.0,279.0" fill="none" stroke="#B83B3B" stroke-width="1.6" marker-end="url(#arr-red)"/>
+<rect x="372.5" y="275.6" width="91.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="418.0" y="286.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">需重新确认/另选</text>
+<path d="M 439.0,375.0 L 439.0,412.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="441.0" y="383.6" width="32.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="457.0" y="394.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">是</text>
+<path d="M 439.0,458.0 L 439.0,488.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 521.0,520.0 L 549.0,520.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="519.0" y="497.6" width="32.0" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="535.0" y="508.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">是</text>
+<path d="M 749.0,520.0 L 800.0,520.0" fill="none" stroke="#2E7D5B" stroke-width="1.6" marker-end="url(#arr-green)"/>
+<rect x="746.8" y="498.6" width="50.5" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="772.0" y="509.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2E7D5B" font-weight="600">任务通知</text>
+<path d="M 900.0,544.0 L 900.0,610.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 439.0,552.0 L 439.0,594.0" fill="none" stroke="#B7791F" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="458.6" y="563.6" width="80.8" height="17.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="499.0" y="574.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B7791F" font-weight="600">否（候选耗尽）</text>
+<path d="M 319.0,616.0 L 264.0,616.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 154.0,593.0 L 154.0,546.0" fill="none" stroke="#1E4E79" stroke-width="1.6" marker-end="url(#arr)"/>
+</svg>

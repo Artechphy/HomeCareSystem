@@ -1,1 +1,276 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1137" font-family="STHeiti, sans-serif"><rect x="9.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="247" y="63.9" fill="white" font-size="35" text-anchor="middle">主体</text><rect x="562.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="63.9" fill="white" font-size="35" text-anchor="middle">联系</text><rect x="1115.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1353" y="63.9" fill="white" font-size="35" text-anchor="middle">客体</text><rect x="9.5" y="117.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">劳务</text><rect x="562.5" y="117.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">具备  多对多</text><rect x="1115.5" y="117.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">服务项目</text><path d="M485 160 L562 160" stroke="#326879" stroke-width="4"/><polygon points="562,160 547.9586790097541,152.32919138233274 547.9586790097541,167.67080861766726" fill="#326879"/><path d="M1038 160 L1115 160" stroke="#326879" stroke-width="4"/><polygon points="1115,160 1100.958679009754,152.32919138233274 1100.958679009754,167.67080861766726" fill="#326879"/><rect x="9.5" y="230.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">老人</text><rect x="562.5" y="230.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">提出  一对多</text><rect x="1115.5" y="230.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">预约</text><path d="M485 273 L562 273" stroke="#326879" stroke-width="4"/><polygon points="562,273 547.9586790097541,265.32919138233274 547.9586790097541,280.67080861766726" fill="#326879"/><path d="M1038 273 L1115 273" stroke="#326879" stroke-width="4"/><polygon points="1115,273 1100.958679009754,265.32919138233274 1100.958679009754,280.67080861766726" fill="#326879"/><rect x="9.5" y="343.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">预约</text><rect x="562.5" y="343.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">历经  一对多</text><rect x="1115.5" y="343.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">指派</text><path d="M485 386 L562 386" stroke="#326879" stroke-width="4"/><polygon points="562,386 547.9586790097541,378.32919138233274 547.9586790097541,393.67080861766726" fill="#326879"/><path d="M1038 386 L1115 386" stroke="#326879" stroke-width="4"/><polygon points="1115,386 1100.958679009754,378.32919138233274 1100.958679009754,393.67080861766726" fill="#326879"/><rect x="9.5" y="456.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">合同</text><rect x="562.5" y="456.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">约定  一对多</text><rect x="1115.5" y="456.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">条款版本</text><path d="M485 499 L562 499" stroke="#326879" stroke-width="4"/><polygon points="562,499 547.9586790097541,491.32919138233274 547.9586790097541,506.67080861766726" fill="#326879"/><path d="M1038 499 L1115 499" stroke="#326879" stroke-width="4"/><polygon points="1115,499 1100.958679009754,491.32919138233274 1100.958679009754,506.67080861766726" fill="#326879"/><rect x="9.5" y="569.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">条款版本</text><rect x="562.5" y="569.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">展开  一对多</text><rect x="1115.5" y="569.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="623.9" fill="#12354a" font-size="35" text-anchor="middle">发生项</text><path d="M485 612 L562 612" stroke="#326879" stroke-width="4"/><polygon points="562,612 547.9586790097541,604.3291913823327 547.9586790097541,619.6708086176673" fill="#326879"/><path d="M1038 612 L1115 612" stroke="#326879" stroke-width="4"/><polygon points="1115,612 1100.958679009754,604.3291913823327 1100.958679009754,619.6708086176673" fill="#326879"/><rect x="9.5" y="682.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="736.9" fill="#12354a" font-size="35" text-anchor="middle">指派或发生项</text><rect x="562.5" y="682.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="736.9" fill="#12354a" font-size="35" text-anchor="middle">对应  一对零或一</text><rect x="1115.5" y="682.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="736.9" fill="#12354a" font-size="35" text-anchor="middle">工单</text><path d="M485 725 L562 725" stroke="#326879" stroke-width="4"/><polygon points="562,725 547.9586790097541,717.3291913823327 547.9586790097541,732.6708086176673" fill="#326879"/><path d="M1038 725 L1115 725" stroke="#326879" stroke-width="4"/><polygon points="1115,725 1100.958679009754,717.3291913823327 1100.958679009754,732.6708086176673" fill="#326879"/><rect x="9.5" y="795.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="849.9" fill="#12354a" font-size="35" text-anchor="middle">工单</text><rect x="562.5" y="795.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="849.9" fill="#12354a" font-size="35" text-anchor="middle">形成  一对一</text><rect x="1115.5" y="795.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="849.9" fill="#12354a" font-size="35" text-anchor="middle">履约记录</text><path d="M485 838 L562 838" stroke="#326879" stroke-width="4"/><polygon points="562,838 547.9586790097541,830.3291913823327 547.9586790097541,845.6708086176673" fill="#326879"/><path d="M1038 838 L1115 838" stroke="#326879" stroke-width="4"/><polygon points="1115,838 1100.958679009754,830.3291913823327 1100.958679009754,845.6708086176673" fill="#326879"/><rect x="9.5" y="908.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="962.9" fill="#12354a" font-size="35" text-anchor="middle">工单</text><rect x="562.5" y="908.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="962.9" fill="#12354a" font-size="35" text-anchor="middle">引起  一对多</text><rect x="1115.5" y="908.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="962.9" fill="#12354a" font-size="35" text-anchor="middle">异常</text><path d="M485 951 L562 951" stroke="#326879" stroke-width="4"/><polygon points="562,951 547.9586790097541,943.3291913823327 547.9586790097541,958.6708086176673" fill="#326879"/><path d="M1038 951 L1115 951" stroke="#326879" stroke-width="4"/><polygon points="1115,951 1100.958679009754,943.3291913823327 1100.958679009754,958.6708086176673" fill="#326879"/><rect x="9.5" y="1021.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="1075.9" fill="#12354a" font-size="35" text-anchor="middle">合同</text><rect x="562.5" y="1021.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="1075.9" fill="#12354a" font-size="35" text-anchor="middle">按月汇总  一对多</text><rect x="1115.5" y="1021.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="1075.9" fill="#12354a" font-size="35" text-anchor="middle">周期账目</text><path d="M485 1064 L562 1064" stroke="#326879" stroke-width="4"/><polygon points="562,1064 547.9586790097541,1056.3291913823327 547.9586790097541,1071.6708086176673" fill="#326879"/><path d="M1038 1064 L1115 1064" stroke="#326879" stroke-width="4"/><polygon points="1115,1064 1100.958679009754,1056.3291913823327 1100.958679009754,1071.6708086176673" fill="#326879"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="680" viewBox="0 0 1140 680">
+<rect width="1140" height="680" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1112" height="34" rx="6" fill="#1E4E79"/>
+<text x="570.0" y="32" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">图5-1 上门服务概念数据模型（核心实体与双轨枢纽关系）</text>
+<rect x="18" y="54" width="235" height="608" rx="8" fill="#F7FAFC" stroke="#CBD5E0" stroke-dasharray="4,4"/>
+<text x="135" y="74" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#4A5568">平台角色与服务供给</text>
+<rect x="266" y="54" width="370" height="270" rx="8" fill="#F0F7FF" stroke="#90CDF4" stroke-dasharray="4,4"/>
+<text x="451" y="74" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#2B6CB0">临时预约轨与共享时间枢纽</text>
+<rect x="266" y="336" width="370" height="326" rx="8" fill="#F2FBF6" stroke="#9AE6B4" stroke-dasharray="4,4"/>
+<text x="451" y="356" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#2E7D5B">长期合同轨与周期账目</text>
+<rect x="650" y="54" width="472" height="608" rx="8" fill="#FFFDF5" stroke="#F6E05E" stroke-dasharray="4,4"/>
+<text x="886" y="74" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#975A16">统一上门履约与双轨结算枢纽</text>
+<rect x="36" y="94" width="195" height="52" rx="6" fill="#F8FBFE" stroke="#1E4E79" stroke-width="1.7"/>
+<rect x="36" y="94" width="195" height="26" rx="5" fill="#1E4E79"/>
+<rect x="36" y="112" width="195" height="8" fill="#1E4E79"/>
+<text x="133.5" y="111" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">用户账号</text>
+<text x="133.5" y="137.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">ELDER/WORKER/ADMIN</text>
+<rect x="36" y="188" width="195" height="48" rx="6" fill="#F8FBFE" stroke="#1E4E79" stroke-width="1.7"/>
+<rect x="36" y="188" width="195" height="26" rx="5" fill="#1E4E79"/>
+<rect x="36" y="206" width="195" height="8" fill="#1E4E79"/>
+<text x="133.5" y="205" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">老人档案</text>
+<text x="133.5" y="229.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">住址/紧急备注</text>
+<rect x="36" y="276" width="195" height="48" rx="6" fill="#F8FBFE" stroke="#1E4E79" stroke-width="1.7"/>
+<rect x="36" y="276" width="195" height="26" rx="5" fill="#1E4E79"/>
+<rect x="36" y="294" width="195" height="8" fill="#1E4E79"/>
+<text x="133.5" y="293" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">劳务档案</text>
+<text x="133.5" y="317.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">服务能力载体</text>
+<rect x="36" y="396" width="195" height="52" rx="6" fill="#F8FBFE" stroke="#1E4E79" stroke-width="1.7"/>
+<rect x="36" y="396" width="195" height="26" rx="5" fill="#1E4E79"/>
+<rect x="36" y="414" width="195" height="8" fill="#1E4E79"/>
+<text x="133.5" y="413" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">服务项目</text>
+<text x="133.5" y="439.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">分类/参考时薪/上架</text>
+<rect x="36" y="514" width="195" height="52" rx="6" fill="#F8FBFE" stroke="#1E4E79" stroke-width="1.7"/>
+<rect x="36" y="514" width="195" height="26" rx="5" fill="#1E4E79"/>
+<rect x="36" y="532" width="195" height="8" fill="#1E4E79"/>
+<text x="133.5" y="531" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">劳务可用时段</text>
+<text x="133.5" y="557.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">单日可接单空档</text>
+<rect x="290" y="94" width="155" height="54" rx="6" fill="#F8FBFE" stroke="#2B6CB0" stroke-width="1.7"/>
+<rect x="290" y="94" width="155" height="26" rx="5" fill="#2B6CB0"/>
+<rect x="290" y="112" width="155" height="8" fill="#2B6CB0"/>
+<text x="367.5" y="111" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">临时预约</text>
+<text x="367.5" y="138.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">服务需求与锁价明细</text>
+<rect x="475" y="94" width="145" height="54" rx="6" fill="#F8FBFE" stroke="#2B6CB0" stroke-width="1.7"/>
+<rect x="475" y="94" width="145" height="26" rx="5" fill="#2B6CB0"/>
+<rect x="475" y="112" width="145" height="8" fill="#2B6CB0"/>
+<text x="547.5" y="111" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">派单指派</text>
+<text x="547.5" y="138.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">选人评分与退单留痕</text>
+<rect x="350" y="218" width="220" height="62" rx="6" fill="#FFEBEB" stroke="#B83B3B" stroke-width="1.7"/>
+<rect x="350" y="218" width="220" height="26" rx="5" fill="#B83B3B"/>
+<rect x="350" y="236" width="220" height="8" fill="#B83B3B"/>
+<text x="460.0" y="235" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">时间窗口占用（共享枢纽）</text>
+<text x="460.0" y="266.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">双方排他锁：临时与合同共用</text>
+<rect x="290" y="378" width="155" height="54" rx="6" fill="#F8FBFE" stroke="#2E7D5B" stroke-width="1.7"/>
+<rect x="290" y="378" width="155" height="26" rx="5" fill="#2E7D5B"/>
+<rect x="290" y="396" width="155" height="8" fill="#2E7D5B"/>
+<text x="367.5" y="395" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">长期服务合同</text>
+<text x="367.5" y="422.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">有限期双方关系</text>
+<rect x="475" y="378" width="145" height="54" rx="6" fill="#F8FBFE" stroke="#2E7D5B" stroke-width="1.7"/>
+<rect x="475" y="378" width="145" height="26" rx="5" fill="#2E7D5B"/>
+<rect x="475" y="396" width="145" height="8" fill="#2E7D5B"/>
+<text x="547.5" y="395" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">周期条款版本</text>
+<text x="547.5" y="422.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">不可变周/月规则与月薪</text>
+<rect x="290" y="492" width="155" height="54" rx="6" fill="#F8FBFE" stroke="#2E7D5B" stroke-width="1.7"/>
+<rect x="290" y="492" width="155" height="26" rx="5" fill="#2E7D5B"/>
+<rect x="290" y="510" width="155" height="8" fill="#2E7D5B"/>
+<text x="367.5" y="509" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">合同变更与双签</text>
+<text x="367.5" y="536.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">请假/改约/暂停/解除</text>
+<rect x="475" y="492" width="145" height="54" rx="6" fill="#F8FBFE" stroke="#2E7D5B" stroke-width="1.7"/>
+<rect x="475" y="492" width="145" height="26" rx="5" fill="#2E7D5B"/>
+<rect x="475" y="510" width="145" height="8" fill="#2E7D5B"/>
+<text x="547.5" y="509" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">计划上门发生项</text>
+<text x="547.5" y="536.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">合同展开至单日</text>
+<rect x="690" y="218" width="185" height="64" rx="6" fill="#FFFBEB" stroke="#B7791F" stroke-width="1.7"/>
+<rect x="690" y="218" width="185" height="26" rx="5" fill="#B7791F"/>
+<rect x="690" y="236" width="185" height="8" fill="#B7791F"/>
+<text x="782.5" y="235" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">统一履约工单（履约枢纽）</text>
+<text x="782.5" y="267.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">互斥承接临时指派或合同发生项</text>
+<rect x="925" y="110" width="175" height="54" rx="6" fill="#F8FBFE" stroke="#B7791F" stroke-width="1.7"/>
+<rect x="925" y="110" width="175" height="26" rx="5" fill="#B7791F"/>
+<rect x="925" y="128" width="175" height="8" fill="#B7791F"/>
+<text x="1012.5" y="127" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">履约实况记录</text>
+<text x="1012.5" y="154.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">签到/签退/实耗/确认</text>
+<rect x="925" y="222" width="175" height="56" rx="6" fill="#F8FBFE" stroke="#B7791F" stroke-width="1.7"/>
+<rect x="925" y="222" width="175" height="26" rx="5" fill="#B7791F"/>
+<rect x="925" y="240" width="175" height="8" fill="#B7791F"/>
+<text x="1012.5" y="239" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">异常与裁决记录</text>
+<text x="1012.5" y="267.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">异议/超时/缺勤/裁决</text>
+<rect x="925" y="336" width="175" height="52" rx="6" fill="#F8FBFE" stroke="#B7791F" stroke-width="1.7"/>
+<rect x="925" y="336" width="175" height="26" rx="5" fill="#B7791F"/>
+<rect x="925" y="354" width="175" height="8" fill="#B7791F"/>
+<text x="1012.5" y="353" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">服务评价</text>
+<text x="1012.5" y="379.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">完工后每单唯一</text>
+<rect x="690" y="410" width="175" height="56" rx="6" fill="#F8FBFE" stroke="#6B46C1" stroke-width="1.7"/>
+<rect x="690" y="410" width="175" height="26" rx="5" fill="#6B46C1"/>
+<rect x="690" y="428" width="175" height="8" fill="#6B46C1"/>
+<text x="777.5" y="427" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">按次结算账单</text>
+<text x="777.5" y="455.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">M2 独占写入</text>
+<rect x="690" y="548" width="225" height="58" rx="6" fill="#F8FBFE" stroke="#6B46C1" stroke-width="1.7"/>
+<rect x="690" y="548" width="225" height="26" rx="5" fill="#6B46C1"/>
+<rect x="690" y="566" width="225" height="8" fill="#6B46C1"/>
+<text x="802.5" y="565" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">周期月薪与复核台账</text>
+<text x="802.5" y="594.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">M4 独占写入（含差异与调整）</text>
+<path d="M 133.0,146.0 L 133.0,188.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="139" y1="153" x2="127" y2="153" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="139" y1="160" x2="127" y2="160" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="127" y1="181" x2="139" y2="181" stroke="#1E4E79" stroke-width="1.6"/>
+<circle cx="133" cy="171" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="141.0" y="157.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="156.0" y="168.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">特化</text>
+<path d="M 231.0,120.0 L 245.0,120.0 L 245.0,300.0 L 231.0,300.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="238" y1="114" x2="238" y2="126" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="245" y1="114" x2="245" y2="126" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="238" y1="294" x2="238" y2="306" stroke="#1E4E79" stroke-width="1.6"/>
+<circle cx="248" cy="300" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="233.0" y="199.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="248.0" y="210.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">特化</text>
+<path d="M 133.0,324.0 L 133.0,396.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="133" y1="336" x2="127" y2="324" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="133" y1="336" x2="139" y2="324" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="133" y1="336" x2="133" y2="324" stroke="#1E4E79" stroke-width="1.5"/>
+<circle cx="133" cy="341" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="133" y1="384" x2="139" y2="396" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="133" y1="384" x2="127" y2="396" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="133" y1="384" x2="133" y2="396" stroke="#1E4E79" stroke-width="1.5"/>
+<circle cx="133" cy="379" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="83.0" y="349.0" width="100.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="133.0" y="360.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">具备技能(M:N)</text>
+<path d="M 58.0,324.0 L 58.0,514.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="64" y1="331" x2="52" y2="331" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="64" y1="338" x2="52" y2="338" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="58" y1="502" x2="64" y2="514" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="58" y1="502" x2="52" y2="514" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="58" y1="502" x2="58" y2="514" stroke="#1E4E79" stroke-width="1.5"/>
+<circle cx="58" cy="497" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="65.0" y="471.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="80.0" y="482.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">发布</text>
+<path d="M 231.0,198.0 L 275.0,198.0 L 275.0,121.0 L 290.0,121.0" fill="none" stroke="#1E4E79" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="238" y1="192" x2="238" y2="204" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="245" y1="192" x2="245" y2="204" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="278" y1="121" x2="290" y2="115" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="278" y1="121" x2="290" y2="127" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="278" y1="121" x2="290" y2="121" stroke="#1E4E79" stroke-width="1.5"/>
+<circle cx="273" cy="121" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="259.0" y="141.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="274.0" y="152.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">提出</text>
+<path d="M 231.0,212.0 L 258.0,212.0 L 258.0,405.0 L 290.0,405.0" fill="none" stroke="#1E4E79" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="238" y1="206" x2="238" y2="218" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="245" y1="206" x2="245" y2="218" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="278" y1="405" x2="290" y2="399" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="278" y1="405" x2="290" y2="411" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="278" y1="405" x2="290" y2="405" stroke="#1E4E79" stroke-width="1.5"/>
+<circle cx="273" cy="405" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="253.0" y="334.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="268.0" y="345.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">签约</text>
+<path d="M 445.0,121.0 L 475.0,121.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="452" y1="115" x2="452" y2="127" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="459" y1="115" x2="459" y2="127" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="463" y1="121" x2="475" y2="115" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="463" y1="121" x2="475" y2="127" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="463" y1="121" x2="475" y2="121" stroke="#1E4E79" stroke-width="1.5"/>
+<circle cx="458" cy="121" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="445.0" y="97.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="460.0" y="108.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">历经</text>
+<path d="M 520.0,148.0 L 520.0,218.0" fill="none" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="526" y1="155" x2="514" y2="155" stroke="#B83B3B" stroke-width="1.6"/>
+<line x1="526" y1="162" x2="514" y2="162" stroke="#B83B3B" stroke-width="1.6"/>
+<line x1="520" y1="206" x2="526" y2="218" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="520" y1="206" x2="514" y2="218" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="520" y1="206" x2="520" y2="218" stroke="#B83B3B" stroke-width="1.5"/>
+<circle cx="520" cy="201" r="4" fill="#ffffff" stroke="#B83B3B" stroke-width="1.5"/>
+<rect x="523.0" y="174.0" width="70.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="558.0" y="185.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">占用(2条)</text>
+<path d="M 620.0,121.0 L 782.0,121.0 L 782.0,218.0" fill="none" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="627" y1="115" x2="627" y2="127" stroke="#B7791F" stroke-width="1.6"/>
+<circle cx="637" cy="121" r="4" fill="#ffffff" stroke="#B7791F" stroke-width="1.5"/>
+<line x1="776" y1="211" x2="788" y2="211" stroke="#B7791F" stroke-width="1.6"/>
+<circle cx="782" cy="201" r="4" fill="#ffffff" stroke="#B7791F" stroke-width="1.5"/>
+<rect x="695.0" y="99.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="720.0" y="110.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B7791F" font-weight="600">临时生成</text>
+<path d="M 445.0,405.0 L 475.0,405.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="452" y1="399" x2="452" y2="411" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="459" y1="399" x2="459" y2="411" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="463" y1="405" x2="475" y2="399" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="463" y1="405" x2="475" y2="411" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="463" y1="405" x2="475" y2="405" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="461" y1="411" x2="461" y2="399" stroke="#1E4E79" stroke-width="1.6"/>
+<rect x="445.0" y="381.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="460.0" y="392.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">版本</text>
+<path d="M 367.0,432.0 L 367.0,492.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="373" y1="439" x2="361" y2="439" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="373" y1="446" x2="361" y2="446" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="367" y1="480" x2="373" y2="492" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="367" y1="480" x2="361" y2="492" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="367" y1="480" x2="367" y2="492" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="361" y1="478" x2="373" y2="478" stroke="#1E4E79" stroke-width="1.6"/>
+<rect x="377.0" y="452.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="392.0" y="463.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">协商</text>
+<path d="M 547.0,432.0 L 547.0,492.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="553" y1="439" x2="541" y2="439" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="553" y1="446" x2="541" y2="446" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="547" y1="480" x2="553" y2="492" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="547" y1="480" x2="541" y2="492" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="547" y1="480" x2="547" y2="492" stroke="#1E4E79" stroke-width="1.5"/>
+<circle cx="547" cy="475" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="557.0" y="452.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="572.0" y="463.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">展开</text>
+<path d="M 475.0,505.0 L 455.0,505.0 L 455.0,280.0" fill="none" stroke="#B83B3B" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="468" y1="511" x2="468" y2="499" stroke="#B83B3B" stroke-width="1.6"/>
+<line x1="461" y1="511" x2="461" y2="499" stroke="#B83B3B" stroke-width="1.6"/>
+<line x1="455" y1="292" x2="449" y2="280" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="455" y1="292" x2="461" y2="280" stroke="#B83B3B" stroke-width="1.5"/>
+<line x1="455" y1="292" x2="455" y2="280" stroke="#B83B3B" stroke-width="1.5"/>
+<circle cx="455" cy="297" r="4" fill="#ffffff" stroke="#B83B3B" stroke-width="1.5"/>
+<rect x="381.0" y="305.0" width="70.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="416.0" y="316.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B" font-weight="600">占用(2条)</text>
+<path d="M 620.0,518.0 L 668.0,518.0 L 668.0,250.0 L 690.0,250.0" fill="none" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="627" y1="512" x2="627" y2="524" stroke="#B7791F" stroke-width="1.6"/>
+<circle cx="637" cy="518" r="4" fill="#ffffff" stroke="#B7791F" stroke-width="1.5"/>
+<line x1="683" y1="256" x2="683" y2="244" stroke="#B7791F" stroke-width="1.6"/>
+<circle cx="673" cy="250" r="4" fill="#ffffff" stroke="#B7791F" stroke-width="1.5"/>
+<rect x="641.0" y="365.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="666.0" y="376.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B7791F" font-weight="600">合同生成</text>
+<path d="M 875.0,232.0 L 900.0,232.0 L 900.0,137.0 L 925.0,137.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="882" y1="226" x2="882" y2="238" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="889" y1="226" x2="889" y2="238" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="918" y1="143" x2="918" y2="131" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="911" y1="143" x2="911" y2="131" stroke="#1E4E79" stroke-width="1.6"/>
+<rect x="866.0" y="164.0" width="60.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="896.0" y="175.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">1:1实绩</text>
+<path d="M 875.0,250.0 L 925.0,250.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="882" y1="244" x2="882" y2="256" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="889" y1="244" x2="889" y2="256" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="913" y1="250" x2="925" y2="244" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="913" y1="250" x2="925" y2="256" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="913" y1="250" x2="925" y2="250" stroke="#1E4E79" stroke-width="1.5"/>
+<circle cx="908" cy="250" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="885.0" y="228.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="900.0" y="239.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">立案</text>
+<path d="M 875.0,268.0 L 900.0,268.0 L 900.0,362.0 L 925.0,362.0" fill="none" stroke="#1E4E79" stroke-width="1.5"/>
+<line x1="882" y1="262" x2="882" y2="274" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="889" y1="262" x2="889" y2="274" stroke="#1E4E79" stroke-width="1.6"/>
+<line x1="918" y1="368" x2="918" y2="356" stroke="#1E4E79" stroke-width="1.6"/>
+<circle cx="908" cy="362" r="4" fill="#ffffff" stroke="#1E4E79" stroke-width="1.5"/>
+<rect x="885.0" y="307.0" width="30.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="900.0" y="318.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#1E4E79" font-weight="600">评价</text>
+<path d="M 605.0,148.0 L 605.0,438.0 L 690.0,438.0" fill="none" stroke="#6B46C1" stroke-width="1.5"/>
+<line x1="611" y1="155" x2="599" y2="155" stroke="#6B46C1" stroke-width="1.6"/>
+<line x1="611" y1="162" x2="599" y2="162" stroke="#6B46C1" stroke-width="1.6"/>
+<line x1="683" y1="444" x2="683" y2="432" stroke="#6B46C1" stroke-width="1.6"/>
+<circle cx="673" cy="438" r="4" fill="#ffffff" stroke="#6B46C1" stroke-width="1.5"/>
+<rect x="623.0" y="415.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="648.0" y="426.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#6B46C1" font-weight="600">按次入账</text>
+<path d="M 782.0,282.0 L 782.0,410.0" fill="none" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="788" y1="289" x2="776" y2="289" stroke="#6B46C1" stroke-width="1.6"/>
+<line x1="788" y1="296" x2="776" y2="296" stroke="#6B46C1" stroke-width="1.6"/>
+<line x1="776" y1="403" x2="788" y2="403" stroke="#6B46C1" stroke-width="1.6"/>
+<circle cx="782" cy="393" r="4" fill="#ffffff" stroke="#6B46C1" stroke-width="1.5"/>
+<rect x="790.0" y="335.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="815.0" y="346.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#6B46C1" font-weight="600">凭证依据</text>
+<path d="M 367.0,546.0 L 367.0,580.0 L 690.0,580.0" fill="none" stroke="#6B46C1" stroke-width="1.5"/>
+<line x1="373" y1="553" x2="361" y2="553" stroke="#6B46C1" stroke-width="1.6"/>
+<line x1="373" y1="560" x2="361" y2="560" stroke="#6B46C1" stroke-width="1.6"/>
+<line x1="678" y1="580" x2="690" y2="574" stroke="#6B46C1" stroke-width="1.5"/>
+<line x1="678" y1="580" x2="690" y2="586" stroke="#6B46C1" stroke-width="1.5"/>
+<line x1="678" y1="580" x2="690" y2="580" stroke="#6B46C1" stroke-width="1.5"/>
+<circle cx="673" cy="580" r="4" fill="#ffffff" stroke="#6B46C1" stroke-width="1.5"/>
+<rect x="500.0" y="559.0" width="50.0" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="525.0" y="570.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#6B46C1" font-weight="600">按月核薪</text>
+<rect x="920" y="545" width="192" height="106" rx="6" fill="#FFFFFF" stroke="#CBD5E0"/>
+<text x="932" y="565" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#1E4E79">IE 鸦脚基数图例</text>
+<text x="932" y="584" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">|| 必选唯一 (1)    o| 可选唯一 (0..1)</text>
+<text x="932" y="602" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">|&lt; 必选多 (1..N)  o&lt; 可选多 (0..N)</text>
+<text x="932" y="620" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#2D3748">实线：域内强联系  虚线：跨模块逻辑</text>
+<text x="932" y="638" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" fill="#B83B3B">注：指派与发生项互斥汇入统一工单</text>
+</svg>

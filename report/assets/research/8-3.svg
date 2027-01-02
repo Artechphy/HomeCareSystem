@@ -1,1 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="459" font-family="STHeiti, sans-serif"><rect x="9.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="247" y="63.9" fill="white" font-size="35" text-anchor="middle">输入</text><rect x="562.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="63.9" fill="white" font-size="35" text-anchor="middle">条件检查</text><rect x="1115.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1353" y="63.9" fill="white" font-size="35" text-anchor="middle">允许的输出</text><rect x="9.5" y="117.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">访问请求</text><rect x="562.5" y="117.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">识别登录身份</text><rect x="1115.5" y="117.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">角色与状态</text><path d="M485 160 L562 160" stroke="#326879" stroke-width="4"/><polygon points="562,160 547.9586790097541,152.32919138233274 547.9586790097541,167.67080861766726" fill="#326879"/><path d="M1038 160 L1115 160" stroke="#326879" stroke-width="4"/><polygon points="1115,160 1100.958679009754,152.32919138233274 1100.958679009754,167.67080861766726" fill="#326879"/><rect x="9.5" y="230.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">当前劳务和工单号</text><rect x="562.5" y="230.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">核对当日指派关系</text><rect x="1115.5" y="230.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">待上门或服务中</text><path d="M485 273 L562 273" stroke="#326879" stroke-width="4"/><polygon points="562,273 547.9586790097541,265.32919138233274 547.9586790097541,280.67080861766726" fill="#326879"/><path d="M1038 273 L1115 273" stroke="#326879" stroke-width="4"/><polygon points="1115,273 1100.958679009754,265.32919138233274 1100.958679009754,280.67080861766726" fill="#326879"/><rect x="9.5" y="343.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">符合条件的请求</text><rect x="562.5" y="343.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">提取必要联系字段</text><rect x="1115.5" y="343.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">电话、地址，禁止缓存</text><path d="M485 386 L562 386" stroke="#326879" stroke-width="4"/><polygon points="562,386 547.9586790097541,378.32919138233274 547.9586790097541,393.67080861766726" fill="#326879"/><path d="M1038 386 L1115 386" stroke="#326879" stroke-width="4"/><polygon points="1115,386 1100.958679009754,378.32919138233274 1100.958679009754,393.67080861766726" fill="#326879"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B7791F"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B46C1"/>
+  </marker>
+</defs>
+<rect width="1100" height="520" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1072" height="32" rx="6" fill="#2E7D5B"/>
+<text x="550.0" y="30.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff">图8-3 跨模块同事务原子编排与防循环依赖协作图（临时保存点重试 · 合同全期全成全滚）</text>
+<rect x="20" y="54" width="522" height="446" rx="8" fill="#F0F7FF" stroke="#2B6CB0" stroke-width="1.4"/>
+<text x="281" y="80.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#2B6CB0">（a）临时预约派单：单事务 + 候选保存点（M2 → M1/M3）</text>
+<rect x="558" y="54" width="522" height="446" rx="8" fill="#F2FBF6" stroke="#2E7D5B" stroke-width="1.4"/>
+<text x="819" y="80.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#2E7D5B">（b）长期合同生效：全期原子排程（M4 → M2 → M3）</text>
+<rect x="37" y="94" width="116" height="30" rx="5" fill="#1E4E79"/>
+<text x="95" y="112.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#ffffff">M2 派单编排</text>
+<line x1="95" y1="124" x2="95" y2="480" stroke="#A0AEC0" stroke-dasharray="4,3"/>
+<rect x="187" y="94" width="116" height="30" rx="5" fill="#1E4E79"/>
+<text x="245" y="112.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#ffffff">M1 只读底座</text>
+<line x1="245" y1="124" x2="245" y2="480" stroke="#A0AEC0" stroke-dasharray="4,3"/>
+<rect x="337" y="94" width="116" height="30" rx="5" fill="#1E4E79"/>
+<text x="395" y="112.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#ffffff">M3 履约建单</text>
+<line x1="395" y1="124" x2="395" y2="480" stroke="#A0AEC0" stroke-dasharray="4,3"/>
+<rect x="42" y="198" width="474" height="264" rx="6" fill="#FFFFFF" fill-opacity="0.55" stroke="#2B6CB0" stroke-dasharray="5,3"/>
+<text x="52" y="214" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#2B6CB0">同一 Spring 事务 (@Transactional)</text>
+<path d="M 95.0,148.0 L 245.0,148.0" fill="none" stroke="#1E4E79" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="100.6" y="129.2" width="138.8" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="170.0" y="139.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#1E4E79" font-weight="600">1. 读上架服务/技能/在职</text>
+<path d="M 95.0,178.0 L 395.0,178.0" fill="none" stroke="#B7791F" stroke-width="1.45" stroke-dasharray="5,4" marker-end="url(#arr-amber)"/>
+<rect x="143.4" y="159.2" width="203.2" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="245.0" y="169.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#B7791F" font-weight="600">2. 读 history(R/F) 并排序</text>
+<rect x="52" y="226" width="215" height="44" rx="5" fill="#EBF8FF" stroke="#2B6CB0"/>
+<text x="159" y="244.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">3. 对候选开 JDBC 保存点</text>
+<text x="159" y="259.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">锁可用段、写指派与双方双锁</text>
+<path d="M 95.0,298.0 L 395.0,298.0" fill="none" stroke="#2B6CB0" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="92.8" y="279.2" width="304.4" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="245.0" y="289.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2B6CB0" font-weight="600">4. WorkOrderFacade.create(Visit)</text>
+<path d="M 395.0,336.0 L 95.0,336.0" fill="none" stroke="#B7791F" stroke-width="1.45" stroke-dasharray="5,4" marker-end="url(#arr-amber)"/>
+<rect x="125.0" y="317.2" width="240.0" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="245.0" y="327.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#B7791F" font-weight="600">5. M3 仅经只读 Reader 反查指派与双锁</text>
+<path d="M 395.0,372.0 L 95.0,372.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="152.6" y="353.2" width="184.8" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="245.0" y="363.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2E7D5B" font-weight="600">6. 返回 orderId（同序幂等）</text>
+<rect x="52" y="396" width="452" height="54" rx="5" fill="#FFF8E6" stroke="#B7791F"/>
+<text x="278" y="418.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#744210">失败策略：劳务竞争触发 PG 23P01 → 仅回滚保存点换下一候选；</text>
+<text x="278" y="434.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#744210">老人自冲突 → 整笔拒绝(12003)；候选耗尽 → 落库 NO_CANDIDATE 保留需求</text>
+<rect x="574" y="94" width="116" height="30" rx="5" fill="#2E7D5B"/>
+<text x="632" y="112.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#ffffff">M4 合同编排</text>
+<line x1="632" y1="124" x2="632" y2="480" stroke="#A0AEC0" stroke-dasharray="4,3"/>
+<rect x="737" y="94" width="116" height="30" rx="5" fill="#2E7D5B"/>
+<text x="795" y="112.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#ffffff">M2 共享双锁</text>
+<line x1="795" y1="124" x2="795" y2="480" stroke="#A0AEC0" stroke-dasharray="4,3"/>
+<rect x="907" y="94" width="116" height="30" rx="5" fill="#2E7D5B"/>
+<text x="965" y="112.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#ffffff">M3 批量建单</text>
+<line x1="965" y1="124" x2="965" y2="480" stroke="#A0AEC0" stroke-dasharray="4,3"/>
+<rect x="580" y="182" width="474" height="280" rx="6" fill="#FFFFFF" fill-opacity="0.55" stroke="#2E7D5B" stroke-dasharray="5,3"/>
+<text x="590" y="198" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#2E7D5B">同一 Spring 事务（任一日冲突则整批回滚）</text>
+<path d="M 632.0,152.0 L 795.0,152.0" fill="none" stroke="#2B6CB0" stroke-width="1.45" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<rect x="621.6" y="133.2" width="184.8" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="714.0" y="143.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2B6CB0" font-weight="600">1. 全期日期只读预检 (check)</text>
+<rect x="590" y="210" width="185" height="40" rx="5" fill="#E6FFFA" stroke="#2E7D5B"/>
+<text x="682" y="226.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#1B2A38">2. 锁合同/变更，写第二票</text>
+<text x="682" y="240.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#1B2A38">展开全期全部 m4_occurrence</text>
+<path d="M 632.0,276.0 L 795.0,276.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="584.8" y="257.2" width="258.4" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="714.0" y="267.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2E7D5B" font-weight="600">3. TimeResource.lockAll(全期)</text>
+<path d="M 632.0,314.0 L 965.0,314.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="618.2" y="295.2" width="359.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="798.0" y="305.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2E7D5B" font-weight="600">4. WorkOrderFacade.createAll(全期 Visit)</text>
+<path d="M 965.0,352.0 L 632.0,352.0" fill="none" stroke="#B7791F" stroke-width="1.45" stroke-dasharray="5,4" marker-end="url(#arr-amber)"/>
+<rect x="673.4" y="333.2" width="249.2" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="798.0" y="343.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#B7791F" font-weight="600">5. M3 仅经只读 Reader 反查发生项与双锁</text>
+<path d="M 965.0,386.0 L 632.0,386.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="664.2" y="367.2" width="267.6" height="15.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="798.0" y="377.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10" fill="#2E7D5B" font-weight="600">6. 同序回填全部 orderId 并激活 ACTIVE</text>
+<rect x="590" y="406" width="452" height="46" rx="5" fill="#FFF5F5" stroke="#B83B3B"/>
+<text x="816" y="424.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#742A2A">原子边界：若末次发生项遇冲突(12003→14003)或任一步异常，全期双锁与工单</text>
+<text x="816" y="440.6" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.2" font-weight="normal" fill="#742A2A">整笔回滚，返回冲突日列表且不泄露对方日程，严禁前三次部分生效</text>
+</svg>

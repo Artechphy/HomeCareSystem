@@ -1,1 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="572" font-family="STHeiti, sans-serif"><rect x="9.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="247" y="63.9" fill="white" font-size="35" text-anchor="middle">调用方</text><rect x="562.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="800" y="63.9" fill="white" font-size="35" text-anchor="middle">交互方式</text><rect x="1115.5" y="14.5" width="475" height="75" rx="12" fill="#17425d" stroke="#54778a" stroke-width="2"/><text x="1353" y="63.9" fill="white" font-size="35" text-anchor="middle">接收方</text><rect x="9.5" y="117.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">React 三端页面</text><rect x="562.5" y="117.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">HTTP 接口</text><rect x="1115.5" y="117.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="171.9" fill="#12354a" font-size="35" text-anchor="middle">Spring Boot 控制器</text><path d="M485 160 L562 160" stroke="#326879" stroke-width="4"/><polygon points="562,160 547.9586790097541,152.32919138233274 547.9586790097541,167.67080861766726" fill="#326879"/><path d="M1038 160 L1115 160" stroke="#326879" stroke-width="4"/><polygon points="1115,160 1100.958679009754,152.32919138233274 1100.958679009754,167.67080861766726" fill="#326879"/><rect x="9.5" y="230.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">控制器</text><rect x="562.5" y="230.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">身份核验与参数检查</text><rect x="1115.5" y="230.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="284.9" fill="#12354a" font-size="35" text-anchor="middle">应用服务</text><path d="M485 273 L562 273" stroke="#326879" stroke-width="4"/><polygon points="562,273 547.9586790097541,265.32919138233274 547.9586790097541,280.67080861766726" fill="#326879"/><path d="M1038 273 L1115 273" stroke="#326879" stroke-width="4"/><polygon points="1115,273 1100.958679009754,265.32919138233274 1100.958679009754,280.67080861766726" fill="#326879"/><rect x="9.5" y="343.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">应用服务</text><rect x="562.5" y="343.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">Java 模块接口</text><rect x="1115.5" y="343.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="397.9" fill="#12354a" font-size="35" text-anchor="middle">同一事务内的协作服务</text><path d="M485 386 L562 386" stroke="#326879" stroke-width="4"/><polygon points="562,386 547.9586790097541,378.32919138233274 547.9586790097541,393.67080861766726" fill="#326879"/><path d="M1038 386 L1115 386" stroke="#326879" stroke-width="4"/><polygon points="1115,386 1100.958679009754,378.32919138233274 1100.958679009754,393.67080861766726" fill="#326879"/><rect x="9.5" y="456.0" width="475" height="86" rx="0" fill="#edf3f8" stroke="#54778a" stroke-width="2"/><text x="247" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">业务模块</text><rect x="562.5" y="456.0" width="475" height="86" rx="16" fill="#d8eee9" stroke="#54778a" stroke-width="2"/><text x="800" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">MyBatis-Plus</text><rect x="1115.5" y="456.0" width="475" height="86" rx="12" fill="#fff2db" stroke="#54778a" stroke-width="2"/><text x="1353" y="510.9" fill="#12354a" font-size="35" text-anchor="middle">PostgreSQL 16</text><path d="M485 499 L562 499" stroke="#326879" stroke-width="4"/><polygon points="562,499 547.9586790097541,491.32919138233274 547.9586790097541,506.67080861766726" fill="#326879"/><path d="M1038 499 L1115 499" stroke="#326879" stroke-width="4"/><polygon points="1115,499 1100.958679009754,491.32919138233274 1100.958679009754,506.67080861766726" fill="#326879"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E4E79"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D5B"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B83B3B"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#B7791F"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B46C1"/>
+  </marker>
+</defs>
+<rect width="1100" height="480" fill="#ffffff"/>
+
+<rect x="14" y="10" width="1072" height="32" rx="6" fill="#1E4E79"/>
+<text x="550.0" y="30.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" font-weight="700" fill="#ffffff">图8-2 技术栈与运行时部署架构图（前后端单一工程 · 同源事务 · 隔离 PG16 容器）</text>
+<rect x="24" y="64" width="230" height="360" rx="10" fill="#F0F7FF" stroke="#2B6CB0" stroke-width="1.8"/>
+<text x="139" y="85.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#2B6CB0">客户端浏览器</text>
+<text x="139" y="102.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#2B6CB0">（桌面 1440px / 移动 390px）</text>
+<rect x="40" y="120" width="198" height="72" rx="6" fill="#FFFFFF" stroke="#2B6CB0"/>
+<text x="139" y="143.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="normal" fill="#1B2A38">React 19.1 + TS 5.8</text>
+<text x="139" y="159.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="normal" fill="#1B2A38">Vite 6 单工程构建</text>
+<text x="139" y="175.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="normal" fill="#1B2A38">三端交互壳 + 4 LIVE 插件</text>
+<rect x="40" y="210" width="198" height="68" rx="6" fill="#FFFFFF" stroke="#2B6CB0"/>
+<text x="139" y="231.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="normal" fill="#1B2A38">公共 API Client</text>
+<text x="139" y="247.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="normal" fill="#1B2A38">Bearer JWT · 401/409处理</text>
+<text x="139" y="263.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11" font-weight="normal" fill="#1B2A38">响应式与适老化主题持久化</text>
+<rect x="40" y="296" width="198" height="106" rx="6" fill="#FFF8E6" stroke="#B7791F" stroke-dasharray="4,3"/>
+<text x="139" y="328.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#744210">课程原型边界提示：</text>
+<text x="139" y="344.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#744210">当前依赖 Vite 代理联调；</text>
+<text x="139" y="360.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#744210">断网自动回退离线 Mock</text>
+<text x="139" y="376.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#744210">风险已在第 9 章披露</text>
+<rect x="336" y="64" width="430" height="360" rx="10" fill="#F8FAFC" stroke="#1E4E79" stroke-width="1.8"/>
+<text x="551" y="94.4" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#1E4E79">单一后端应用进程（JVM · JDK 21 + Spring Boot 3.2.5）</text>
+<rect x="356" y="114" width="390" height="58" rx="6" fill="#FFFFFF" stroke="#1E4E79"/>
+<text x="551" y="138.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">Web 接入与拦截层：Controller (59 端点) · AuthInterceptor · 全局异常映射</text>
+<text x="551" y="154.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">统一响应信封 (code/message/data/timestamp/traceId) · 分段错误码 10000–14999</text>
+<rect x="356" y="188" width="390" height="86" rx="6" fill="#EBF8FF" stroke="#1E4E79"/>
+<text x="551" y="210.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">领域服务与事务编排层（@Transactional rollbackFor=Exception.class）</text>
+<text x="551" y="226.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">• 禁止跨模块内部 HTTP / 禁止 REQUIRES_NEW / 禁止异步建单</text>
+<text x="551" y="242.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">• M2 多候选竞争采用 JDBC 保存点 (PROPAGATION_NESTED)</text>
+<text x="551" y="258.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">• 跨模块通过 com.homecare.contract Java Facade 同事务直调</text>
+<rect x="356" y="290" width="188" height="56" rx="6" fill="#FFFFFF" stroke="#2E7D5B"/>
+<text x="450" y="314.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">持久层：MyBatis-Plus 3.5.6</text>
+<text x="450" y="329.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#1B2A38">27 个 Mapper · 参数化 SQL</text>
+<rect x="558" y="290" width="188" height="56" rx="6" fill="#FFF8E6" stroke="#B7791F"/>
+<text x="652" y="314.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#744210">可配置定时调度器 (M2/M3/M4)</text>
+<text x="652" y="329.2" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#744210">默认 false，按需开启维护</text>
+<rect x="356" y="362" width="390" height="44" rx="6" fill="#FFFFFF" stroke="#4A5568"/>
+<text x="551" y="387.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#2D3748">统一时区与精度：Asia/Shanghai · BigDecimal (numeric 10,2) · 可控 Clock 注入</text>
+<rect x="848" y="64" width="228" height="360" rx="10" fill="#F2FBF6" stroke="#2E7D5B" stroke-width="1.8"/>
+<text x="962" y="85.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#2E7D5B">隔离数据库容器</text>
+<text x="962" y="102.9" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#2E7D5B">Docker PostgreSQL 16</text>
+<rect x="864" y="122" width="196" height="74" rx="6" fill="#FFFFFF" stroke="#2E7D5B"/>
+<text x="962" y="146.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.8" font-weight="normal" fill="#1B2A38">27 张生产表（191 字段）</text>
+<text x="962" y="162.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.8" font-weight="normal" fill="#1B2A38">按 platform→dispatch→</text>
+<text x="962" y="178.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.8" font-weight="normal" fill="#1B2A38">fulfillment→agreement 初始化</text>
+<rect x="864" y="214" width="196" height="90" rx="6" fill="#FFEBEB" stroke="#B83B3B"/>
+<text x="962" y="238.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#742A2A">数据库级强一致性不变量：</text>
+<text x="962" y="254.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#742A2A">• btree_gist 排他双锁与版本区间</text>
+<text x="962" y="270.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#742A2A">• 5 个部分唯一索引防双活</text>
+<text x="962" y="286.7" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="normal" fill="#742A2A">• CHECK 约束 (实耗/清空摘要/金额)</text>
+<rect x="864" y="322" width="196" height="80" rx="6" fill="#FFFFFF" stroke="#2E7D5B"/>
+<text x="962" y="349.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.8" font-weight="normal" fill="#1B2A38">Harness 隔离验证底座</text>
+<text x="962" y="365.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.8" font-weight="normal" fill="#1B2A38">独立 PG16 容器 + 合成种子</text>
+<text x="962" y="381.8" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.8" font-weight="normal" fill="#1B2A38">不触碰任何外部业务库</text>
+<path d="M 254.0,152.0 L 336.0,152.0" fill="none" stroke="#1E4E79" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="246.5" y="130.8" width="96.9" height="15.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="295.0" y="141.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" fill="#1E4E79" font-weight="600">HTTP/JSON</text>
+<path d="M 336.0,232.0 L 254.0,232.0" fill="none" stroke="#2B6CB0" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="261.0" y="236.8" width="68.0" height="15.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="295.0" y="247.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" fill="#2B6CB0" font-weight="600">统一信封响应</text>
+<path d="M 766.0,240.0 L 848.0,240.0" fill="none" stroke="#2E7D5B" stroke-width="1.45" marker-end="url(#arr-green)"/>
+<rect x="763.4" y="218.8" width="87.3" height="15.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="807.0" y="229.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" fill="#2E7D5B" font-weight="600">JDBC/同事务</text>
+<path d="M 848.0,320.0 L 766.0,320.0" fill="none" stroke="#B83B3B" stroke-width="1.45" marker-end="url(#arr-red)"/>
+<rect x="768.2" y="324.8" width="77.6" height="15.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="807.0" y="335.0" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="10.5" fill="#B83B3B" font-weight="600">行锁/约束结果</text>
+<text x="550" y="456" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="11.5" fill="#4A5568">注：ADR-001 已冻结模块化单体，实装 Spring Boot 3.2.5 与原设想 3.3.x 的小版本差异已列入成员签认核对清单。</text>
+</svg>
